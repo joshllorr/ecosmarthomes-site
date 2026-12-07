@@ -1,12 +1,28 @@
 /**
  * /api/contact.js
- * Vercel Serverless Function: Inbound Lead Ingestion & Autonomous Email Drafter
+ * Vercel Serverless Function: Inbound Lead Ingestion, Email Notification & Autonomous Email Drafter
  * Powered by Google Gemini Flash (with deterministic Irish Retrofit Rule Fallback)
- * Implements 15-min spam deduplication, intent routing, and Make/HubSpot/Gmail integration.
+ * Implements 15-min spam deduplication, intent routing, Resend email alerts, and Make/HubSpot/Zapier relay.
  */
 
 // 15-Minute In-Memory Deduplication Cache
 const recentSubmissions = new Map();
+
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function normalizePhoneForWhatsApp(rawPhone) {
+  let digits = String(rawPhone || '').replace(/[^\d+]/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('+')) digits = digits.slice(1);
+  if (digits.startsWith('0')) digits = '353' + digits.slice(1);
+  return digits;
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -38,22 +54,24 @@ export default async function handler(req, res) {
     } = req.body || {};
 
     const cleanEmail = (email || '').trim().toLowerCase();
-    const leadName = fullName || name || 'Homeowner';
+    const cleanPhone = (phone || '').trim();
+    const leadName = (fullName || name || 'Homeowner').trim();
 
-    if (!cleanEmail && !phone) {
-      return res.status(400).json({ error: 'Valid email or phone is required.' });
+    if (!cleanEmail && !cleanPhone) {
+      return res.status(400).json({ error: 'Valid email or phone number is required.' });
     }
 
     // --- 1. Spam & Duplicate Suppression Filter (15-Minute Window) ---
     const now = Date.now();
-    const dedupKey = `${cleanEmail}_${phone || ''}`;
+    const timestamp = new Date(now).toISOString();
+    const dedupKey = `${cleanEmail}_${cleanPhone}`;
     if (recentSubmissions.has(dedupKey)) {
       const lastTime = recentSubmissions.get(dedupKey);
       if (now - lastTime < 15 * 60 * 1000) {
         return res.status(200).json({
           success: true,
           status: 'DUPLICATE_SUPPRESSED',
-          message: 'Thank you! Your request was already received and an advisor is reviewing it.'
+          message: 'Thank you! Your request was already received and Joe is reviewing it.'
         });
       }
     }
@@ -62,15 +80,16 @@ export default async function handler(req, res) {
     // --- 2. Intent Classification & Rule Routing ---
     const rawText = `${topic || ''} ${message || ''}`;
     const normalizedText = rawText.toLowerCase();
-    
+
     let inquiryType = 'GENERAL_QUESTION';
     let requiresHumanReview = false;
     let confidenceScore = 0.95;
     let escalationReason = null;
 
     // Check GDPR / Unsubscribe with word boundary regex (prevent false positive on 'One Stop Shop')
-    const isUnsubscribe = /\b(unsubscribe|gdpr|opt-out|remove me|forget me)\b/i.test(rawText) ||
-                          (/\bstop\b/i.test(rawText) && !/one\s*stop\s*shop/i.test(rawText));
+    const isUnsubscribe =
+      /\b(unsubscribe|gdpr|opt-out|remove me|forget me)\b/i.test(rawText) ||
+      (/\bstop\b/i.test(rawText) && !/one\s*stop\s*shop/i.test(rawText));
 
     if (isUnsubscribe) {
       inquiryType = 'ESCALATE';
@@ -80,13 +99,13 @@ export default async function handler(req, res) {
     } else if (/\b(scam|rip-off|ripping off|overcharge|overcharged|complain|dispute)\b/i.test(rawText)) {
       inquiryType = 'ESCALATE';
       requiresHumanReview = true;
-      confidenceScore = 0.40;
+      confidenceScore = 0.4;
       escalationReason = 'Negative sentiment detected: Routed directly to mobile escalation';
-    } else if (/\b(join network|registered installer|contractor network|installer network|claim leads|partner tier|b2b partner|trade account)\b/i.test(rawText)) {
+    } else if (/\b(join network|registered installer|contractor network|installer network|claim leads|partner tier|b2b partner|trade account|estate agent)\b/i.test(rawText)) {
       inquiryType = 'CONTRACTOR_B2B';
-    } else if (normalizedText.includes('€49') || normalizedText.includes('survey') || normalizedText.includes('hli') || normalizedText.includes('heat pump')) {
+    } else if (normalizedText.includes('€149') || normalizedText.includes('€49') || normalizedText.includes('survey') || normalizedText.includes('hli') || normalizedText.includes('heat pump') || normalizedText.includes('callback')) {
       inquiryType = 'HOMEOWNER_SURVEY';
-    } else if (normalizedText.includes('grant') || normalizedText.includes('quote') || normalizedText.includes('solar') || normalizedText.includes('wrap')) {
+    } else if (normalizedText.includes('grant') || normalizedText.includes('quote') || normalizedText.includes('solar') || normalizedText.includes('wrap') || normalizedText.includes('warmer homes')) {
       inquiryType = 'PRICE_GAUGE';
     }
 
@@ -97,6 +116,34 @@ export default async function handler(req, res) {
       escalationReason = 'Non-standard / Heritage architectural archetype requires engineer sign-off';
     }
 
+    // Structured lead log preserved in Vercel Runtime Logs
+    console.log(
+      '[ECOSMART_LEAD]',
+      JSON.stringify({
+        timestamp,
+        leadName,
+        phone: cleanPhone,
+        email: cleanEmail,
+        county: county || '',
+        town: town || '',
+        topic: topic || '',
+        message: message || '',
+        inquiryType,
+        source
+      })
+    );
+
+    // Build pre-filled WhatsApp handoff URL for Joe (089 981 2266)
+    const waLines = [
+      `Hi Joe, new EcoSmartHomes enquiry from ${leadName}:`,
+      cleanPhone ? `Phone: ${cleanPhone}` : null,
+      cleanEmail ? `Email: ${cleanEmail}` : null,
+      county || town ? `Location: ${town || county}` : null,
+      topic ? `Topic: ${topic}` : null,
+      message ? `Details: ${message}` : null
+    ].filter(Boolean);
+    const whatsappUrl = `https://wa.me/353899812266?text=${encodeURIComponent(waLines.join('\n'))}`;
+
     // --- 3. AI Drafting Engine: Google Gemini Flash (with Deterministic Fallback) ---
     let emailSubject = '';
     let emailBodyHtml = '';
@@ -105,7 +152,7 @@ export default async function handler(req, res) {
 
     if (geminiApiKey && !isUnsubscribe && !requiresHumanReview) {
       try {
-        const systemPrompt = `You are the Senior Energy Advisory Assistant for EcoSmartHomes Ireland (Phone: 083 966 2197, Hours: Mon-Fri 09:00 - 17:00).
+        const systemPrompt = `You are the Senior Energy Advisory Assistant for EcoSmartHomes Ireland (Phone: 089 981 2266, Hours: Mon-Fri 09:00 - 17:00).
 EcoSmartHomes is 100% independent (we do NOT install equipment, sell hardware, or take contractor commissions).
 SEAI Grant Rules (Verified): Heat Pump up to €12,500; External Wall Wrap up to €8,000; Solar PV up to €1,800; Attic up to €2,500.
 BER Scale: Official 8-band scale (A0 to G) where 'B' unlocks 3.45% Green Mortgages and 'A/A0' achieves NZEB standard.
@@ -116,7 +163,7 @@ Lead Info:
 - Location: ${town || county || 'Ireland'}
 - Dwelling: ${dwellingType || 'Residential Home'}
 - Current BER: ${currentBer || 'D'}
-- Target Upgrades: ${targetUpgrades || 'Heat Pump / Solar / Insulation'}
+- Target Upgrades: ${targetUpgrades || topic || 'Heat Pump / Solar / Insulation'}
 - Message: "${message || 'Inquiry regarding SEAI grants and independent survey'}"
 
 Output ONLY a JSON object:
@@ -164,53 +211,132 @@ Output ONLY a JSON object:
     if (!emailSubject || !emailBodyHtml) {
       if (inquiryType === 'ESCALATE' && escalationReason === 'GDPR Unsubscribe Request') {
         emailSubject = 'EcoSmartHomes Ireland · Communication Preferences Updated';
-        emailBodyHtml = `<p>Hello ${leadName},</p><p>You have been successfully opted out from EcoSmartHomes communications. Your details will no longer be contacted.</p><p>Regards,<br><strong>EcoSmartHomes Team</strong><br>083 966 2197 · hello@ecosmarthomes.ie</p>`;
+        emailBodyHtml = `<p>Hello ${escapeHtml(leadName)},</p><p>You have been successfully opted out from EcoSmartHomes communications. Your details will no longer be contacted.</p><p>Regards,<br><strong>EcoSmartHomes Team</strong><br>089 981 2266 · hello@ecosmarthomes.ie</p>`;
       } else if (inquiryType === 'HOMEOWNER_SURVEY') {
         emailSubject = `Your EcoSmartHomes Energy Survey & SEAI Grant Roadmap (${town || county || 'Ireland'})`;
-        emailBodyHtml = `<p>Hello ${leadName},</p>
+        emailBodyHtml = `<p>Hello ${escapeHtml(leadName)},</p>
 <p>Thank you for requesting an independent home energy review with <strong>EcoSmartHomes Ireland</strong>.</p>
 <p>As 100% independent energy advisors, we do not sell heat pumps, install insulation, or take contractor commissions. Our sole focus is protecting your home and maximizing your official SEAI grants (e.g. up to <strong>€12,500 for heat pumps</strong>, <strong>€8,000 for external wrap</strong>, and <strong>€1,800 for solar PV</strong> under the official 8-band BER scale).</p>
 <p><strong>Next Steps:</strong></p>
 <ul>
-  <li>Our senior technical advisor Joe will review your property details (${dwellingType || 'Domestic Home'}, BER ${currentBer || 'D'}).</li>
-  <li>To confirm your in-person technical survey and room-by-room HLI heat loss scan (€49.00), you can book directly at <a href="https://ecosmarthomes.ie/checkout/">ecosmarthomes.ie/checkout/</a>.</li>
+  <li>Our senior technical advisor Joe will review your property details (${escapeHtml(dwellingType || 'Domestic Home')}, BER ${escapeHtml(currentBer || 'D')}).</li>
+  <li>To confirm your in-person technical survey and room-by-room HLI heat loss scan, you can book directly at <a href="https://www.ecosmarthomes.ie/checkout/">ecosmarthomes.ie/checkout/</a>.</li>
 </ul>
-<p>Feel free to reply directly to this email or call our team at <strong>083 966 2197</strong> (Mon-Fri 09:00 - 17:00).</p>
+<p>Feel free to reply directly to this email or call our team at <strong>089 981 2266</strong> (Mon-Fri 09:00 - 17:00).</p>
 <p>Warm regards,<br>
-<strong>Joe H. & The Advisory Team</strong><br>
+<strong>Joe &amp; The Advisory Team</strong><br>
 EcoSmartHomes Ireland<br>
-083 966 2197 · <a href="https://ecosmarthomes.ie">ecosmarthomes.ie</a></p>`;
+089 981 2266 · <a href="https://www.ecosmarthomes.ie">ecosmarthomes.ie</a></p>`;
       } else if (inquiryType === 'CONTRACTOR_B2B') {
         emailSubject = `EcoSmartHomes Pro Network · Partnership Inquiry (${town || county || 'Ireland'})`;
-        emailBodyHtml = `<p>Hello ${leadName},</p>
-<p>Thank you for reaching out regarding our registered contractor partner network.</p>
+        emailBodyHtml = `<p>Hello ${escapeHtml(leadName)},</p>
+<p>Thank you for reaching out regarding our registered contractor &amp; partner network.</p>
 <p>EcoSmartHomes provides verified, pre-screened technical expressions of interest to registered SEAI contractors across Ireland, complete with heat loss calculations (NSAI SR50-2), BER assessments, and verified homeowner budgets.</p>
-<p>Our team is reviewing your details and will follow up with our contractor on-boarding pack and county coverage schedule.</p>
-<p>Regards,<br><strong>Contractor Operations Team</strong><br>EcoSmartHomes Ireland<br>083 966 2197</p>`;
+<p>Our team is reviewing your details and will follow up shortly.</p>
+<p>Regards,<br><strong>Contractor Operations Team</strong><br>EcoSmartHomes Ireland<br>089 981 2266</p>`;
       } else {
         emailSubject = `EcoSmartHomes · Response to Your Home Energy Inquiry`;
-        emailBodyHtml = `<p>Hello ${leadName},</p>
+        emailBodyHtml = `<p>Hello ${escapeHtml(leadName)},</p>
 <p>Thank you for contacting EcoSmartHomes Ireland. We have received your inquiry regarding energy upgrades and SEAI grant eligibility.</p>
 <p>One of our independent advisors is reviewing your request and will provide tailored guidance within 24 business hours.</p>
-<p>If your query is urgent, please call us directly on <strong>083 966 2197</strong> (Mon-Fri 09:00 - 17:00).</p>
-<p>Kind regards,<br><strong>EcoSmartHomes Advisory Team</strong><br>083 966 2197 · <a href="https://ecosmarthomes.ie">ecosmarthomes.ie</a></p>`;
+<p>If your query is urgent, please call or WhatsApp us directly on <strong>089 981 2266</strong> (Mon-Fri 09:00 - 17:00).</p>
+<p>Kind regards,<br><strong>EcoSmartHomes Advisory Team</strong><br>089 981 2266 · <a href="https://www.ecosmarthomes.ie">ecosmarthomes.ie</a></p>`;
       }
     }
 
-    // --- 4. Webhook Relay to Make.com / Zapier / HubSpot (if configured) ---
-    const makeWebhookUrl = process.env.MAKE_LEAD_WEBHOOK_URL || process.env.HUBSPOT_WEBHOOK_URL;
+    // --- 4. Resend Email Delivery (Owner Alert + Optional Homeowner Confirmation) ---
+    let emailSent = false;
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey) {
+      const ownerRecipient = process.env.CONTACT_NOTIFICATION_EMAIL || 'hello@ecosmarthomes.ie';
+      const fromAddress = process.env.RESEND_FROM_EMAIL || 'EcoSmartHomes Leads <onboarding@resend.dev>';
+      const leadWaDigits = normalizePhoneForWhatsApp(cleanPhone);
+
+      try {
+        const alertPayload = {
+          from: fromAddress,
+          to: [ownerRecipient],
+          subject: `[NEW LEAD] ${leadName} — ${topic || inquiryType}${county ? ` (${county})` : ''}`,
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden;">
+              <div style="background: #00241b; color: #ffffff; padding: 18px 22px;">
+                <h2 style="margin: 0; font-size: 18px; color: #34f5c5;">New Website Callback / Lead Request</h2>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #cbd5e1;">Source: ${escapeHtml(source)} · ${escapeHtml(timestamp)}</p>
+              </div>
+              <div style="padding: 20px 22px; background: #ffffff; color: #0f172a;">
+                <p style="margin: 0 0 8px 0;"><strong>Name:</strong> ${escapeHtml(leadName)}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Phone:</strong> ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}">${escapeHtml(cleanPhone)}</a>` : 'Not provided'}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Email:</strong> ${cleanEmail ? `<a href="mailto:${escapeHtml(cleanEmail)}">${escapeHtml(cleanEmail)}</a>` : 'Not provided'}</p>
+                <p style="margin: 0 0 8px 0;"><strong>County / Eircode:</strong> ${escapeHtml(town || county || 'Not provided')}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Service / Topic:</strong> ${escapeHtml(topic || inquiryType)}</p>
+                <p style="margin: 0 0 14px 0;"><strong>Message:</strong><br>${escapeHtml(message || 'No additional notes')}</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" style="background: #00241b; color: #34f5c5; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: bold;">Call Prospect</a>` : ''}
+                  ${leadWaDigits ? `<a href="https://wa.me/${leadWaDigits}" style="background: #25D366; color: #00241b; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: bold;">WhatsApp Prospect</a>` : ''}
+                </div>
+              </div>
+            </div>
+          `
+        };
+        if (cleanEmail) {
+          alertPayload.reply_to = cleanEmail;
+        }
+
+        const ownerRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(alertPayload)
+        });
+        if (ownerRes.ok) {
+          emailSent = true;
+        } else {
+          const errText = await ownerRes.text();
+          console.warn('Resend owner alert returned non-OK:', ownerRes.status, errText);
+        }
+
+        // Send homeowner confirmation only when a verified RESEND_FROM_EMAIL domain is configured
+        if (cleanEmail && process.env.RESEND_FROM_EMAIL && !isUnsubscribe) {
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendApiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              from: process.env.RESEND_FROM_EMAIL,
+              to: [cleanEmail],
+              subject: emailSubject,
+              html: emailBodyHtml
+            })
+          });
+        }
+      } catch (emailErr) {
+        console.warn('Resend email dispatch error:', emailErr.message);
+      }
+    }
+
+    // --- 5. Webhook Relay to Make.com / Zapier / HubSpot (if configured) ---
+    let webhookSent = false;
+    const makeWebhookUrl =
+      process.env.MAKE_LEAD_WEBHOOK_URL ||
+      process.env.HUBSPOT_WEBHOOK_URL ||
+      process.env.LEAD_WEBHOOK_URL;
     if (makeWebhookUrl) {
       try {
-        await fetch(makeWebhookUrl, {
+        const whRes = await fetch(makeWebhookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            timestamp: new Date().toISOString(),
+            timestamp,
             leadName,
             email: cleanEmail,
-            phone,
+            phone: cleanPhone,
             county,
             town,
+            topic,
             dwellingType,
             currentBer,
             targetUpgrades,
@@ -224,6 +350,7 @@ EcoSmartHomes Ireland<br>
             emailBodyHtml
           })
         });
+        if (whRes.ok) webhookSent = true;
       } catch (webhookErr) {
         console.warn('Optional Make/HubSpot webhook relay failed:', webhookErr.message);
       }
@@ -232,6 +359,12 @@ EcoSmartHomes Ireland<br>
     return res.status(200).json({
       success: true,
       status: requiresHumanReview ? 'FLAGGED_FOR_HUMAN_REVIEW' : 'DRAFT_READY',
+      delivery: {
+        logged: true,
+        emailSent,
+        webhookSent,
+        whatsappUrl
+      },
       data: {
         confidence_score: confidenceScore,
         inquiry_type: inquiryType,

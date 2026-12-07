@@ -181,7 +181,7 @@
 
     const waBtn = document.getElementById('btn-send-whatsapp-dispute');
     if (waBtn) {
-      waBtn.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      waBtn.href = `https://wa.me/353899812266?text=${encodeURIComponent(message)}`;
     }
   }
 

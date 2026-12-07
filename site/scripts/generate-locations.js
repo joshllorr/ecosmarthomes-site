@@ -32,7 +32,7 @@ function generateTownHtml(county, town, siblingTowns) {
     "name": `EcoSmartHomes Ireland - ${town.name} Advisory`,
     "description": metaDesc,
     "url": canonicalUrl,
-    "telephone": "+353899590537",
+    "telephone": "+353899812266",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": town.name,

@@ -112,7 +112,7 @@ export default async function handler(req, res) {
       const twilioSid = process.env.TWILIO_ACCOUNT_SID;
       const twilioAuth = process.env.TWILIO_AUTH_TOKEN;
       const twilioSender = process.env.TWILIO_WHATSAPP_NUMBER || 'whatsapp:+14155238886';
-      const joePhone = 'whatsapp:+353899590537';
+      const joePhone = 'whatsapp:+353899812266';
       const cleanHomeownerPhone = homeownerPhone.replace(/\s+/g, '').replace(/^0/, '+353');
       const homeownerWhatsApp = cleanHomeownerPhone.startsWith('+') ? `whatsapp:${cleanHomeownerPhone}` : `whatsapp:+353${cleanHomeownerPhone}`;
 

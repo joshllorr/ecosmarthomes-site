@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin-portal
+Disallow: /claim-lead
+Disallow: /scratch-test
+Disallow: /restored_index
+
+Sitemap: https://www.ecosmarthomes.ie/sitemap.xml

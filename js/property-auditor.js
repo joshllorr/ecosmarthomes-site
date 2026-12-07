@@ -325,7 +325,7 @@
             🎙️ Ask Aoife Roadmap →
           </button>
           <button type="button" class="btn-hero-secondary" style="justify-content: center; padding: 11px 12px; font-size: 0.82rem; text-align: center;" onclick="window.requestEircodeDossierWhatsApp()">
-            💬 WhatsApp Joe (083 449 3934) →
+            💬 WhatsApp Joe (089 981 2266) →
           </button>
         </div>
       </div>
@@ -567,7 +567,7 @@
   };
 
   window.requestEircodeDossierWhatsApp = function() {
-    const phone = '353834493934';
+    const phone = '353899812266';
     const data = currentDossierData || EIRCODE_DATABASE[0];
     const persona = document.documentElement.getAttribute('data-persona') || 'homeowner';
     const msgText = `Hi Joe! I just completed an Eircode BER Audit on EcoSmartHomes.ie:
