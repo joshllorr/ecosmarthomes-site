@@ -86,11 +86,60 @@
     .nav-links-wrap {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
       font-size: 0.82rem;
       font-weight: 600;
       overflow-x: auto;
       white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      scrollbar-width: none;
+    }
+    .nav-links-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-inner > a,
+    .nav-inner > div {
+      flex-shrink: 0;
+    }
+    .auditor-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 36px;
+    }
+    .auditor-main-grid > div {
+      min-width: 0;
+    }
+    .auditor-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .auditor-main-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .auditor-questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links-wrap {
+        display: none;
+      }
+      .top-bar-inner {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+    @media (max-width: 640px) {
+      .auditor-card-dark {
+        padding: 18px;
+      }
+      .gauge-wrapper {
+        max-width: 100%;
+      }
     }
     .nav-link-item {
       color: #cbd5e1;
@@ -252,7 +301,7 @@
     
     <div class="auditor-card-dark">
       
-      <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px;">
+      <div class="auditor-main-grid">
         
         <!-- Left Column: Archetype & Quote Inputs -->
         <div>
@@ -410,7 +459,7 @@
           Use these exact technical questions during your quote review to eliminate phantom markups and protect your SEAI grant:
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+        <div class="auditor-questions-grid">
           <div class="checklist-item">
             <span style="font-size: 1.3rem;">1️⃣</span>
             <div>

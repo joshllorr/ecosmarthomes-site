@@ -2,8 +2,11 @@
   "name": "ecosmarthomes-site",
   "private": true,
   "scripts": {
-    "preview": "powershell -ExecutionPolicy Bypass -File ./start-preview.ps1",
-    "dev": "npm run preview",
+    "dev": "node scripts/serve.js",
+    "preview": "node scripts/serve.js",
+    "preview:wrangler": "powershell -ExecutionPolicy Bypass -File ./start-preview.ps1",
+    "validate": "node scripts/run-validator.js",
+    "validate:strict": "node scripts/run-validator.js --strict",
     "build": "echo Static site - no build step required"
   }
 }

@@ -22,7 +22,11 @@
 
   // 3. Tactile Haptic UI Feedback Helper (Micro-Interactions)
   const triggerHaptic = (ms = 8) => {
-    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+    if (
+      typeof navigator !== 'undefined' &&
+      typeof navigator.vibrate === 'function' &&
+      (!navigator.userActivation || navigator.userActivation.hasBeenActive)
+    ) {
       try { navigator.vibrate(ms); } catch (e) {}
     }
   };

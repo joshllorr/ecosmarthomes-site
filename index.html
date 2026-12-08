@@ -264,6 +264,75 @@
       background: #fbbf24;
       transform: scale(1.02);
     }
+    .main-nav-bar .nav-inner > .brand-logo,
+    .main-nav-bar .nav-inner > div:last-child {
+      flex-shrink: 0;
+    }
+    .main-nav-bar .persona-filter-bar {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav-bar .persona-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+    @media (max-width: 1360px) {
+      .main-nav-bar .nav-inner {
+        gap: 8px;
+        padding: 0 12px;
+      }
+      .main-nav-bar .persona-pill {
+        padding: 5px 8px !important;
+        font-size: 0.73rem !important;
+        gap: 4px !important;
+      }
+      .main-nav-bar .btn-tools-drawer-toggle,
+      .main-nav-bar .btn-book-nav {
+        padding: 6px 10px !important;
+        font-size: 0.76rem !important;
+      }
+    }
+    @media (max-width: 1320px) {
+      .header-phone-link {
+        display: none !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .simulator-action-bar {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 100% !important;
+      }
+      .simulator-action-bar > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .aoife-briefing-player-bar {
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      .briefing-player-top-row {
+        flex-wrap: wrap !important;
+      }
+    }
+    @media (max-width: 540px) {
+      .hero-scanner-bar {
+        flex-wrap: wrap !important;
+      }
+      .hero-scanner-bar #prop-audit-input {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .hero-scanner-bar .btn-scanner-paste,
+      .hero-scanner-bar button:last-child {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+      }
+    }
     .hero-stage {
       background: radial-gradient(120% 120% at 50% -10%, #004d38 0%, #00241b 60%, #001711 100%);
       padding: 60px 20px 80px 20px;
@@ -815,7 +884,7 @@
           </span>
         </div>
         
-        <div style="display: flex; gap: 8px; background: #001711; border: 1.5px solid rgba(52,245,197,0.3); border-radius: 12px; padding: 5px; box-shadow: 0 0 15px rgba(52,245,197,0.15); align-items: center;">
+        <div class="hero-scanner-bar" style="display: flex; gap: 8px; background: #001711; border: 1.5px solid rgba(52,245,197,0.3); border-radius: 12px; padding: 5px; box-shadow: 0 0 15px rgba(52,245,197,0.15); align-items: center;">
           <input type="text" id="prop-audit-input" placeholder="Paste Daft.ie link or Eircode (e.g. P17 XY12)..." style="flex: 1; min-width: 0; background: none; border: none; color: #fff; padding: 10px 12px; font-size: 16px; outline: none; font-family: inherit;" onkeydown="if(event.key==='Enter') window.runPropertyAudit()" />
           <button type="button" class="btn-scanner-paste" onclick="window.pasteFromClipboardToAuditor()" title="Paste from Clipboard" style="background: rgba(52,245,197,0.12); border: 1px solid rgba(52,245,197,0.35); color: #34f5c5; font-weight: 700; border-radius: 8px; padding: 9px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; white-space: nowrap;">
             <span>📋</span> <span class="paste-btn-label">Paste</span>
@@ -1080,7 +1149,7 @@
             </div>
           </div>
 
-          <a href="/checkout/?tier=survey&price=149" class="btn-sim-book-survey" id="simBookSurveyBtn" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(52, 245, 197, 0.12); border: 1px solid rgba(52, 245, 197, 0.35); border-radius: 12px; padding: 12px 18px; color: #34f5c5; font-weight: 800; font-size: 0.92rem; transition: all 0.2s ease;">
+          <a href="/checkout/?tier=survey&price=149" class="btn-sim-book-survey" id="simBookSurveyBtn" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(52, 245, 197, 0.12); border: 1px solid rgba(52, 245, 197, 0.35); border-radius: 12px; padding: 12px 18px; color: #34f5c5; font-weight: 800; font-size: 0.92rem; transition: all 0.2s ease; max-width: 100%; width: 100%; box-sizing: border-box;">
             <span>💳</span>
             <span id="simBookSurveyText">Book Independent Survey (€149) →</span>
           </a>

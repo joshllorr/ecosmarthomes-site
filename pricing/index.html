@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EcoSmartHomes Pricing | 100% Independent Home Energy Advisory (2026)</title>
-  <meta name="description" content="Professional pricing framework for Irish homeowners, installers, and estate agents. Conflict-free on-site energy surveys , retrofit masterplans (€299), and digital engineering packs (€49).">
+  <meta name="description" content="Professional pricing framework for Irish homeowners, installers, and estate agents. Conflict-free on-site energy surveys (€149), retrofit masterplans (€299), and digital engineering packs (€49).">
   <link rel="canonical" href="https://www.ecosmarthomes.ie/pricing/">
   
   <!-- Fonts -->
@@ -83,11 +83,30 @@
     .nav-links-wrap {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
       font-size: 0.82rem;
       font-weight: 600;
       overflow-x: auto;
       white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      scrollbar-width: none;
+    }
+    .nav-links-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-inner > a,
+    .nav-inner > div {
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .nav-links-wrap {
+        display: none;
+      }
+      .top-bar-inner {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
     }
     .nav-link-item {
       color: #cbd5e1;
@@ -345,7 +364,7 @@
       </p>
 
       <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="#homeowner-onsite" class="btn-buy-tier btn-buy-primary" style="width: auto; padding: 12px 24px;">🏡 On-Site Surveys (Official Pricing–€299)</a>
+        <a href="#homeowner-onsite" class="btn-buy-tier btn-buy-primary" style="width: auto; padding: 12px 24px;">🏡 On-Site Surveys (€149–€299)</a>
         <a href="#digital-tools" class="btn-buy-tier btn-buy-secondary" style="width: auto; padding: 12px 24px;">📦 Digital Installer Packs (€49)</a>
         <a href="#b2b-professional" class="btn-buy-tier btn-buy-secondary" style="width: auto; padding: 12px 24px;">🧰 Estate Agent & B2B Packs (€99)</a>
       </div>
@@ -381,7 +400,7 @@
               Full on-site engineering assessment designed to slash heating bills and unlock up to €35,000 in SEAI grants.
             </p>
 
-            <div class="price-value">Official Pricing</div>
+            <div class="price-value">€149</div>
             <div class="price-period">Flat Fee · Inc. VAT · Full On-Site Visit</div>
 
             <ul class="feature-list">
@@ -395,7 +414,7 @@
             </ul>
           </div>
 
-          <a href="/checkout/?tier=survey&price=149" class="btn-buy-tier btn-buy-primary">Book On-Site Survey — Official Pricing →</a>
+          <a href="/checkout/?tier=survey&price=149" class="btn-buy-tier btn-buy-primary">Book On-Site Survey — €149 →</a>
         </div>
 
         <!-- Service B: Full Retrofit Masterplan (€299) -->
@@ -411,7 +430,7 @@
             <div class="price-period">Complete House Package · In-Person + RFP</div>
 
             <ul class="feature-list">
-              <li><span class="check-icon">✔</span> <strong>Everything included in the Official Pricing survey</strong></li>
+              <li><span class="check-icon">✔</span> <strong>Everything included in the €149 survey</strong></li>
               <li><span class="check-icon">✔</span> <strong>Solar PV yield geocoding</strong> (roof azimuth, pitch, CEG export)</li>
               <li><span class="check-icon">✔</span> <strong>Battery arbitrage financial model</strong> (night vs peak tariff savings)</li>
               <li><span class="check-icon">✔</span> <strong>Heat pump flow temperature optimisation</strong></li>
@@ -739,9 +758,9 @@
         </div>
 
         <div class="faq-accordion-box">
-          <h3 class="faq-q-title"><span>💶</span> What is the difference between the €49 pack and the Official Pricing survey?</h3>
+          <h3 class="faq-q-title"><span>💶</span> What is the difference between the €49 pack and the €149 survey?</h3>
           <p class="faq-a-body">
-            The <strong>€49 Installer Pack</strong> is a digital-only deliverable: you upload photos and room dimensions, and we return calculated radiator outputs and heat loss within 24–48 hours. The <strong>Official Pricing Home Energy Diagnostic Survey</strong> is a comprehensive, in-person on-site visit by Joe, where we perform physical thermal scans, inspect your attic and walls, check electrical supply, and create your complete 12-page SEAI grant roadmap.
+            The <strong>€49 Installer Pack</strong> is a digital-only deliverable: you upload photos and room dimensions, and we return calculated radiator outputs and heat loss within 24–48 hours. The <strong>€149 Home Energy Diagnostic Survey</strong> is a comprehensive, in-person on-site visit by Joe, where we perform physical thermal scans, inspect your attic and walls, check electrical supply, and create your complete 12-page SEAI grant roadmap.
           </p>
         </div>
 
@@ -767,7 +786,7 @@
       </p>
 
       <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="/checkout/?tier=survey&price=149" class="btn-buy-tier btn-buy-primary" style="width: auto; padding: 14px 28px; font-size: 1rem;">Book On-Site Survey — Official Pricing →</a>
+        <a href="/checkout/?tier=survey&price=149" class="btn-buy-tier btn-buy-primary" style="width: auto; padding: 14px 28px; font-size: 1rem;">Book On-Site Survey — €149 →</a>
         <a href="/checkout/?tier=masterplan&price=299" class="btn-buy-tier btn-buy-secondary" style="width: auto; padding: 14px 28px; font-size: 1rem;">Book Masterplan — €299 →</a>
         <a href="/checkout/?tier=installer&price=49" class="btn-buy-tier btn-buy-secondary" style="width: auto; padding: 14px 28px; font-size: 1rem;">Installer Pack — €49 →</a>
       </div>
