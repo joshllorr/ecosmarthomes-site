@@ -271,6 +271,15 @@
     <button class="tag-filter-btn" data-tag="Solar PV">Solar PV</button>
   </div>
 
+  <!-- Featured 2026 Guide Card -->
+  <div style="background: linear-gradient(135deg, #00241b, #003628); border: 1.5px solid #10b981; border-radius: 14px; padding: 20px 22px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; color: #ffffff;">
+    <div>
+      <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; color: #34f5c5; text-transform: uppercase; letter-spacing: 0.04em;">Featured 2026 Homeowner Guide</span>
+      <div style="font-size: 1.12rem; font-weight: 800; margin-top: 4px;">SEAI Registered Contractors List Ireland (2026): How to Verify &amp; 5 Quote Red Flags</div>
+    </div>
+    <a href="/articles/seai-registered-contractors-list" style="background: #34f5c5; color: #00241b; font-weight: 900; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 0.9rem; white-space: nowrap;">Read Contractor Guide →</a>
+  </div>
+
   <div id="articles" class="articles-grid">
     <!-- Dynamic live articles feed loaded here -->
   </div>
@@ -348,7 +357,8 @@ async function loadArticles(page = 1) {
 
     container.innerHTML = articles.map(a => {
       let tagsList = Array.isArray(a.tags) ? a.tags : ['Retrofit', 'BER'];
-      const articleLink = a.url ? a.url : (a.slug.startsWith('/') ? a.slug : (a.slug.endsWith('.html') ? `/${a.slug}` : `/${a.slug}.html`));
+      let articleLink = a.url ? a.url : (a.slug.startsWith('/') ? a.slug : `/${a.slug}`);
+      articleLink = articleLink.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 
       return `
         <div class="article-card">

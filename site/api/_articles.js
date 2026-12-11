@@ -66,8 +66,19 @@ export const SEED_ARTICLES = [
     author: "Joe H. (B.Sc. Energy Engineering)"
   },
   {
+    slug: "articles/seai-registered-contractors-list",
+    url: "/articles/seai-registered-contractors-list",
+    title: "SEAI Registered Contractors List Ireland (2026): How to Verify",
+    summary: "How to check the official list of SEAI approved and registered contractors in Ireland, measure approvals, and 5 quote red flags to avoid before paying a deposit.",
+    date: "December 2026",
+    category: "SEAI Grants",
+    tags: ["SEAI Grants", "Heat Pump", "Solar PV"],
+    hero: "/imgs/logo.svg",
+    author: "Joe H. (B.Sc. Energy Engineering)"
+  },
+  {
     slug: "warmer-homes",
-    url: "/warmer-homes/",
+    url: "/warmer-homes",
     title: "SEAI Warmer Homes Scheme: 100% Free Upgrades for Pensions & Social Welfare",
     summary: "Qualifying criteria, free insulation, heat pump, and solar PV upgrades (€0 homeowner cost) for Fuel Allowance, Working Family, Carer, and Disability recipients.",
     date: "September 2026",
