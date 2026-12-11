@@ -2059,20 +2059,21 @@ input[type="range"].mobile-spend-slider::-moz-range-track {
    ========================================================================== */
 
 @media (max-width: 768px) {
-  /* 1. Mobile Vertical Floating Toggle: Follows page on scroll on left edge */
+  /* 1. Mobile Vertical Floating Toggle: Sits lower on left edge to stay clear of hero headlines */
   #esh-side-tab-toggle {
     display: flex !important;
     position: fixed !important;
     left: 0 !important;
     right: auto !important;
-    top: 48% !important;
-    transform: translateY(-50%) !important;
+    top: auto !important;
+    bottom: 148px !important;
+    transform: none !important;
     background: rgba(0, 36, 27, 0.96) !important;
     border: 1.5px solid #34f5c5 !important;
     border-left: none !important;
     border-radius: 0 10px 10px 0 !important;
     color: #34f5c5 !important;
-    padding: 12px 5px !important;
+    padding: 8px 4px !important;
     cursor: pointer !important;
     z-index: 10000002 !important;
     box-shadow: 4px 0 20px rgba(0, 0, 0, 0.65), 0 0 12px rgba(52, 245, 197, 0.3) !important;
@@ -2083,7 +2084,7 @@ input[type="range"].mobile-spend-slider::-moz-range-track {
   }
 
   #esh-side-tab-toggle:active {
-    transform: translateY(-50%) scale(0.96) !important;
+    transform: scale(0.96) !important;
   }
 
   /* 2. Hide redundant linear persona filter bar on mobile */
@@ -2654,6 +2655,7 @@ input[type="range"].mobile-spend-slider::-moz-range-track {
 
   /* Hide static pricing link & bulky Book button from row 1 on mobile */
   .nav-inner a[href="/pricing/"],
+  .nav-inner a[href="/pricing"],
   .nav-inner .desktop-pricing-link,
   .btn-book-nav {
     display: none !important;
@@ -3281,8 +3283,8 @@ a, a:visited {
   .persona-scroll-track,
   .main-nav-bar .nav-inner .btn-book-nav,
   .nav-inner a.btn-book-nav,
-  .nav-inner a[href*="/checkout/"],
-  .nav-inner a[href*="/pricing/"],
+  .nav-inner a[href*="/checkout"],
+  .nav-inner a[href*="/pricing"],
   .nav-inner .desktop-pricing-link,
   .nav-inner > div:last-child {
     display: none !important;
@@ -5049,11 +5051,16 @@ body.floating-widgets-hidden .fab-radial-container {
   color: #64748b;
 }
 
+html {
+  scroll-padding-bottom: 90px;
+}
+
 /* 3. Floating Live Blueprint Widget */
 .eco-os-floating-blueprint {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 14px;
+  left: 16px;
+  right: auto;
   z-index: 99990;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   pointer-events: none;
@@ -5067,9 +5074,9 @@ body.floating-widgets-hidden .fab-radial-container {
   border: 1.5px solid rgba(52, 245, 197, 0.45);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(52, 245, 197, 0.25);
   border-radius: 30px;
-  padding: 7px 16px;
+  padding: 6px 12px;
   color: #f8fafc;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   backdrop-filter: blur(14px);

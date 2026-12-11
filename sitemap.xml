@@ -3,367 +3,379 @@
 
   <url>
     <loc>https://www.ecosmarthomes.ie/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/pricing</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.99</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/warmer-homes</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.98</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/ber-advisor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/ber-matrix</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/quote-auditor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/solar</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/green-mortgage</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/carbon-tax</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/wrap-simulator</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/roadmap</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/digital-twin</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/radiator-sizer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/battery-arbitrage</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/retrofit-loan</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/property-auditor</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/quote-comparator</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/tender-generator</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.88</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/whatsapp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/contractors</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.88</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.92</priority>
   </url>
 
   <url>
+    <loc>https://www.ecosmarthomes.ie/support/faq</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.ecosmarthomes.ie/support/contact</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
     <loc>https://www.ecosmarthomes.ie/privacy-policy</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.40</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/seai-grants-2026-guide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/heat-pump-suitability</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/raising-ber-g-to-a</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/retrofit-roadmap</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/solar-pv-clean-export</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/articles/carbon-tax-2026</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/cork/ballincollig</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/cork/douglas</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/cork/kinsale</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/cork/mallow</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/cork/midleton</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/blackrock</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/clontarf</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/dundrum</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/malahide</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/rathfarnham</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/swords</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/dublin/tallaght</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/galway/athenry</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/galway/knocknacarra</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/galway/oranmore</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/galway/salthill</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/kerry/killarney</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/kerry/tralee</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/kildare/maynooth</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/kildare/naas</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/kildare/newbridge</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/adare</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/annacotty</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/castletroy</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/dooradoyle</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/limerick-city</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/newcastle-west</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/limerick/raheen</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/waterford/tramore</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/waterford/waterford-city</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/wicklow/bray</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://www.ecosmarthomes.ie/locations/wicklow/greystones</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
   </url>
 

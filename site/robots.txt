@@ -3,6 +3,10 @@ Allow: /
 Disallow: /api/
 Disallow: /admin-portal
 Disallow: /claim-lead
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /ai/
+Disallow: /site/
 Disallow: /scratch-test
 Disallow: /restored_index
 

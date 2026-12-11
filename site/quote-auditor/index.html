@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contractor Quote vs Fair Market Price Speedometer & Anti-Scam Auditor | EcoSmartHomes</title>
   <meta name="description" content="Check if your heat pump or retrofit contractor quote is fair or an inflated trap. Interactive speedometer gauge, price benchmark, and 1-click negotiation counter-offer checklist.">
-  <link rel="canonical" href="https://www.ecosmarthomes.ie/quote-auditor/">
+  <link rel="canonical" href="https://www.ecosmarthomes.ie/quote-auditor" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,11 +86,60 @@
     .nav-links-wrap {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
       font-size: 0.82rem;
       font-weight: 600;
       overflow-x: auto;
       white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      scrollbar-width: none;
+    }
+    .nav-links-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-inner > a,
+    .nav-inner > div {
+      flex-shrink: 0;
+    }
+    .auditor-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 36px;
+    }
+    .auditor-main-grid > div {
+      min-width: 0;
+    }
+    .auditor-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .auditor-main-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .auditor-questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links-wrap {
+        display: none;
+      }
+      .top-bar-inner {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+    @media (max-width: 640px) {
+      .auditor-card-dark {
+        padding: 18px;
+      }
+      .gauge-wrapper {
+        max-width: 100%;
+      }
     }
     .nav-link-item {
       color: #cbd5e1;
@@ -193,7 +242,7 @@
         <span style="color: #cbd5e1; font-weight: 700;">AI Quote Red-Liner · Auditing against May 2026 Irish Retrofit Price Index & NSAI SR50-2 Rules</span>
       </div>
       <div>
-        <a href="/checkout/" target="_blank" rel="noopener" style="color: var(--color-amber); font-weight: 800; text-decoration: none;">⭐ Book Survey  →</a>
+        <a href="/checkout" target="_blank" rel="noopener" style="color: var(--color-amber); font-weight: 800; text-decoration: none;">⭐ Book Survey  →</a>
       </div>
     </div>
   </aside>
@@ -208,19 +257,19 @@
 
       <nav class="nav-links-wrap" aria-label="Main Navigation">
         <a href="/" class="nav-link-item">Home</a>
-        <a href="/pricing/" class="nav-link-item">🏷️ Pricing</a>
-        <a href="/green-mortgage/" class="nav-link-item">🏛️ Green Mortgage</a>
-        <a href="/quote-auditor/" class="nav-link-item" style="color: var(--color-mint);">🛡️ Quote Auditor</a>
-        <a href="/solar/" class="nav-link-item">☀️ Solar PV</a>
-        <a href="/carbon-tax/" class="nav-link-item">⚡ Carbon Tax</a>
-        <a href="/roadmap/" class="nav-link-item">📄 Roadmap PDF</a>
-        <a href="/locations/" class="nav-link-item">📍 Towns Hub</a>
-        <a href="/contractors/" class="nav-link-item">👔 For Installers</a>
+        <a href="/pricing" class="nav-link-item">🏷️ Pricing</a>
+        <a href="/green-mortgage" class="nav-link-item">🏛️ Green Mortgage</a>
+        <a href="/quote-auditor" class="nav-link-item" style="color: var(--color-mint);">🛡️ Quote Auditor</a>
+        <a href="/solar" class="nav-link-item">☀️ Solar PV</a>
+        <a href="/carbon-tax" class="nav-link-item">⚡ Carbon Tax</a>
+        <a href="/roadmap" class="nav-link-item">📄 Roadmap PDF</a>
+        <a href="/locations" class="nav-link-item">📍 Towns Hub</a>
+        <a href="/contractors" class="nav-link-item">👔 For Installers</a>
       </nav>
 
       <div style="display: flex; align-items: center; gap: 10px;">
         <button type="button" class="btn-tools-drawer-toggle" onclick="window.openToolsDrawer()" aria-label="Open Tools Drawer">☰ Tools</button>
-        <a href="/checkout/" target="_blank" rel="noopener" class="btn-book-nav">
+        <a href="/checkout" target="_blank" rel="noopener" class="btn-book-nav">
           💳 Book Survey Now
         </a>
       </div>
@@ -252,7 +301,7 @@
     
     <div class="auditor-card-dark">
       
-      <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px;">
+      <div class="auditor-main-grid">
         
         <!-- Left Column: Archetype & Quote Inputs -->
         <div>
@@ -393,7 +442,7 @@
           </button>
 
           <!-- Joe Independent Survey CTA -->
-          <a href="/checkout/" target="_blank" rel="noopener" style="display: block; text-align: center; background: var(--color-amber); color: #00241b; font-weight: 900; padding: 14px; border-radius: 10px; text-decoration: none; font-size: 0.98rem; box-shadow: 0 8px 24px rgba(245,158,11,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+          <a href="/checkout" target="_blank" rel="noopener" style="display: block; text-align: center; background: var(--color-amber); color: #00241b; font-weight: 900; padding: 14px; border-radius: 10px; text-decoration: none; font-size: 0.98rem; box-shadow: 0 8px 24px rgba(245,158,11,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
             ⭐ Book Independent On-Site Survey to Red-Line This Quote →
           </a>
 
@@ -410,7 +459,7 @@
           Use these exact technical questions during your quote review to eliminate phantom markups and protect your SEAI grant:
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+        <div class="auditor-questions-grid">
           <div class="checklist-item">
             <span style="font-size: 1.3rem;">1️⃣</span>
             <div>

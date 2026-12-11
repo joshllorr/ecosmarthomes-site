@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claim Pre-Assessed SEAI Retrofit Lead | EcoSmartHomes B2B Marketplace</title>
   <meta name="description" content="Exclusive SEAI registered contractor lead claim portal. Unlock pre-assessed homeowner contact and technical dossier.">
-  <link rel="canonical" href="https://www.ecosmarthomes.ie/claim-lead.html">
+  <link rel="canonical" href="https://www.ecosmarthomes.ie/claim-lead" />
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="/css/smart-nav.css?v=14">
 
@@ -37,19 +37,56 @@
     }
     .stat-pill-val { font-size: 1.4rem; font-weight: 800; color: #ffffff; }
     .stat-pill-lbl { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-top: 4px; }
+    body {
+      overflow-x: hidden;
+    }
+    .claim-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .claim-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 640px) {
+      .claim-dispatch-badge {
+        display: none;
+      }
+      .claim-header-actions {
+        gap: 8px !important;
+        flex-shrink: 0;
+      }
+      .lead-card {
+        padding: 20px;
+      }
+      .claim-contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
+  <meta name="robots" content="noindex, nofollow" />
 </head>
 <body style="background: #001711; color: #f1f5f9; min-height: 100vh; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
 
   <!-- Header -->
   <header class="main-nav-bar" style="background: rgba(0, 36, 27, 0.95); border-bottom: 1px solid rgba(52, 245, 197, 0.15); padding: 12px 0; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-      <a href="/" style="color: #fff; font-weight: 900; font-size: 1.25rem; text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em;">
-        <span>🏡</span> EcoSmart<strong style="color: #34f5c5;">Homes</strong> <span style="font-size: 0.75rem; background: rgba(52,245,197,0.2); color: #34f5c5; border: 1px solid rgba(52,245,197,0.3); padding: 2px 8px; border-radius: 12px; font-weight: 700;">CONTRACTOR DISPATCH</span>
+    <div class="container claim-header-inner">
+      <a href="/" style="color: #fff; font-weight: 900; font-size: 1.25rem; text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; min-width: 0;">
+        <span>🏡</span> EcoSmart<strong style="color: #34f5c5;">Homes</strong> <span class="claim-dispatch-badge" style="font-size: 0.75rem; background: rgba(52,245,197,0.2); color: #34f5c5; border: 1px solid rgba(52,245,197,0.3); padding: 2px 8px; border-radius: 12px; font-weight: 700;">CONTRACTOR DISPATCH</span>
       </a>
-      <div style="display: flex; gap: 15px; align-items: center;">
+      <div class="claim-header-actions" style="display: flex; gap: 15px; align-items: center;">
         <button type="button" class="btn-tools-drawer-toggle" onclick="window.openToolsDrawer()" aria-label="Open Tools Drawer">☰ Tools</button>
-        <a href="/contractors/" style="color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Partner Portal</a>
+        <a href="/contractors" style="color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Partner Portal</a>
       </div>
     </div>
   </header>
@@ -145,7 +182,7 @@
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; font-size: 0.95rem;">
+            <div class="claim-contact-grid">
               <div style="background: rgba(0, 36, 27, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); padding: 12px; border-radius: 8px;">
                 <span style="color: #94a3b8; font-size: 0.8rem; display: block; font-weight: 600;">Homeowner Name:</span>
                 <span id="locked-name-preview" class="locked-blur">John O'Connor</span>
@@ -189,7 +226,7 @@
               <span style="background: #10b981; color: #001711; font-size: 0.8rem; font-weight: 800; padding: 4px 12px; border-radius: 20px;">100% EXCLUSIVE ACCESS</span>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; font-size: 0.95rem;">
+            <div class="claim-contact-grid">
               <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 245, 197, 0.3); padding: 12px; border-radius: 8px;">
                 <span style="color: #34f5c5; font-size: 0.8rem; display: block; font-weight: 700;">Homeowner Name:</span>
                 <span id="unlocked-name" style="font-weight: 800; color: #ffffff; font-size: 1.1rem;">John O'Connor</span>
@@ -216,7 +253,7 @@
               <a id="unlocked-wa-btn" href="https://wa.me/353899812266" target="_blank" rel="noopener" class="btn-primary" style="flex: 1; min-width: 180px; text-align: center; background: #25d366; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 800;">
                 💬 WhatsApp Homeowner
               </a>
-              <a id="unlocked-dossier-btn" href="/roadmap/" target="_blank" rel="noopener" class="btn-primary" style="flex: 1; min-width: 180px; text-align: center; background: #0284c7; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 800;">
+              <a id="unlocked-dossier-btn" href="/roadmap" target="_blank" rel="noopener" class="btn-primary" style="flex: 1; min-width: 180px; text-align: center; background: #0284c7; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 800;">
                 📄 View Technical Dossier (PDF)
               </a>
             </div>

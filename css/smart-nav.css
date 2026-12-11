@@ -2655,6 +2655,7 @@ input[type="range"].mobile-spend-slider::-moz-range-track {
 
   /* Hide static pricing link & bulky Book button from row 1 on mobile */
   .nav-inner a[href="/pricing/"],
+  .nav-inner a[href="/pricing"],
   .nav-inner .desktop-pricing-link,
   .btn-book-nav {
     display: none !important;
@@ -3282,8 +3283,8 @@ a, a:visited {
   .persona-scroll-track,
   .main-nav-bar .nav-inner .btn-book-nav,
   .nav-inner a.btn-book-nav,
-  .nav-inner a[href*="/checkout/"],
-  .nav-inner a[href*="/pricing/"],
+  .nav-inner a[href*="/checkout"],
+  .nav-inner a[href*="/pricing"],
   .nav-inner .desktop-pricing-link,
   .nav-inner > div:last-child {
     display: none !important;

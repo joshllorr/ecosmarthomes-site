@@ -559,7 +559,7 @@
               </span>
             </button>
             <div id="accordion-panel-homeowner" class="drawer-accordion-panel active">
-              <a href="/warmer-homes/" class="drawer-tool-item" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 245, 197, 0.45);">
+              <a href="/warmer-homes" class="drawer-tool-item" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 245, 197, 0.45);">
                 <span class="tool-icon">❤️</span>
                 <div>
                   <div style="color: #34f5c5; font-weight: 800;">100% Free Warmer Homes Scheme</div>
@@ -587,56 +587,56 @@
                   <div style="font-size:0.72rem;color:#34f5c5;font-weight:700;">▶ 30-Sec Grants &amp; Cashflow Audio</div>
                 </div>
               </a>
-              <a href="/carbon-tax/" class="drawer-tool-item">
+              <a href="/carbon-tax" class="drawer-tool-item">
                 <span class="tool-icon">🛡️</span>
                 <div>
                   <div>Carbon Tax Shield & Bill Sizer</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Avoid €4.3k in statutory fuel hikes</div>
                 </div>
               </a>
-              <a href="/ber-advisor/" class="drawer-tool-item">
+              <a href="/ber-advisor" class="drawer-tool-item">
                 <span class="tool-icon">💶</span>
                 <div>
                   <div>€35,000 SEAI Grant Stack</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Deep retrofit & heat pump grants</div>
                 </div>
               </a>
-              <a href="/solar/" class="drawer-tool-item">
+              <a href="/solar" class="drawer-tool-item">
                 <span class="tool-icon">☀️</span>
                 <div>
                   <div>Solar PV Simulator</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Microgeneration & export income</div>
                 </div>
               </a>
-              <a href="/battery-arbitrage/" class="drawer-tool-item">
+              <a href="/battery-arbitrage" class="drawer-tool-item">
                 <span class="tool-icon">🔋</span>
                 <div>
                   <div>Battery Arbitrage Engine</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Night rate tariff optimization</div>
                 </div>
               </a>
-              <a href="/retrofit-loan/" class="drawer-tool-item">
+              <a href="/retrofit-loan" class="drawer-tool-item">
                 <span class="tool-icon">🏦</span>
                 <div>
                   <div>3.45% SBCI Retrofit Loan</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Low-cost green loan calculator</div>
                 </div>
               </a>
-              <a href="/energy-notebook/" class="drawer-tool-item">
+              <a href="/energy-notebook" class="drawer-tool-item">
                 <span class="tool-icon">📓</span>
                 <div>
                   <div>Private Energy Notebook & PDF Pack</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">1-Click Bank-Ready Green Mortgage Pack</div>
                 </div>
               </a>
-              <a href="/quote-comparator/" class="drawer-tool-item">
+              <a href="/quote-comparator" class="drawer-tool-item">
                 <span class="tool-icon">⚖️</span>
                 <div>
                   <div>Contractor Quote Comparator</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">1-Tap WhatsApp dispute generator</div>
                 </div>
               </a>
-              <a href="/tools/voice-aoife.html" class="drawer-tool-item">
+              <a href="/tools/voice-aoife" class="drawer-tool-item">
                 <span class="tool-icon">🤖</span>
                 <div>
                   <div>Aoife AI 24/7 Voice Advisor</div>
@@ -666,21 +666,21 @@
                   <div style="font-size:0.72rem;color:#cbd5e1;">Win listings, defense matrix &amp; scripts</div>
                 </div>
               </a>
-              <a href="/tools/voice-eimear.html" class="drawer-tool-item">
+              <a href="/tools/voice-eimear" class="drawer-tool-item">
                 <span class="tool-icon">🎙️</span>
                 <div>
                   <div>Ask Eimear (Real Estate AI)</div>
                   <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;">Voice advisor for property listings</div>
                 </div>
               </a>
-              <a href="/daft-hud/" class="drawer-tool-item">
+              <a href="/daft-hud" class="drawer-tool-item">
                 <span class="tool-icon">⚡</span>
                 <div>
                   <div>Daft.ie 1-Click Bookmarklet (HUD)</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Zero-install live listing overlay</div>
                 </div>
               </a>
-              <a href="/property-auditor/" class="drawer-tool-item">
+              <a href="/property-auditor" class="drawer-tool-item">
                 <span class="tool-icon">🚀</span>
                 <div>
                   <div>1-Click Daft.ie Property Auditor</div>
@@ -701,7 +701,7 @@
                   <div style="font-size:0.72rem;color:#34f5c5;font-weight:700;">Price-chipping defense matrix</div>
                 </div>
               </a>
-              <a href="/ber-matrix/" class="drawer-tool-item">
+              <a href="/ber-matrix" class="drawer-tool-item">
                 <span class="tool-icon">📊</span>
                 <div>
                   <div>Official Simplified BER Matrix</div>
@@ -715,7 +715,7 @@
                   <div style="font-size:0.72rem;color:#38bdf8;font-weight:700;">Mortgage ceiling expander (+€42k)</div>
                 </div>
               </a>
-              <a href="/checkout/?role=agent" class="drawer-tool-item">
+              <a href="/checkout?role=agent" class="drawer-tool-item">
                 <span class="tool-icon">📜</span>
                 <div>
                   <div>Pre-Listing Verification Pack</div>
@@ -738,7 +738,7 @@
               </span>
             </button>
             <div id="accordion-panel-installer" class="drawer-accordion-panel">
-              <a href="/tools/voice-declan.html" class="drawer-tool-item">
+              <a href="/tools/voice-declan" class="drawer-tool-item">
                 <span class="tool-icon">🎙️</span>
                 <div>
                   <div>Ask Declan (Installer AI)</div>
@@ -766,35 +766,35 @@
                   <div style="font-size:0.72rem;color:#38bdf8;font-weight:700;">Chadwicks / Heat Merchants pick-list</div>
                 </div>
               </a>
-              <a href="/radiator-sizer/" class="drawer-tool-item">
+              <a href="/radiator-sizer" class="drawer-tool-item">
                 <span class="tool-icon">📐</span>
                 <div>
                   <div>NSAI SR50-2 Radiator Sizer</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">55°C ΔT30 heat loss calculation</div>
                 </div>
               </a>
-              <a href="/tender-generator/" class="drawer-tool-item">
+              <a href="/tender-generator" class="drawer-tool-item">
                 <span class="tool-icon">📝</span>
                 <div>
                   <div>1-Click SEAI Tender RFP Draft</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Compliant contractor quotes</div>
                 </div>
               </a>
-              <a href="/quote-auditor/" class="drawer-tool-item">
+              <a href="/quote-auditor" class="drawer-tool-item">
                 <span class="tool-icon">🔍</span>
                 <div>
                   <div>Contractor Quote Auditor</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Buffer tank & pricing red-liner</div>
                 </div>
               </a>
-              <a href="/heat-pump-suitability.html" class="drawer-tool-item">
+              <a href="/articles/heat-pump-suitability" class="drawer-tool-item">
                 <span class="tool-icon">🌡️</span>
                 <div>
                   <div>Heat Pump Suitability Sizer</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Flow temp & kW requirements</div>
                 </div>
               </a>
-              <a href="/checkout/?role=installer" class="drawer-tool-item">
+              <a href="/checkout?role=installer" class="drawer-tool-item">
                 <span class="tool-icon">📋</span>
                 <div>
                   <div>Trade Sub-Contract Survey</div>
@@ -817,28 +817,28 @@
               </span>
             </button>
             <div id="accordion-panel-audit" class="drawer-accordion-panel">
-              <a href="/quote-auditor/" class="drawer-tool-item">
+              <a href="/quote-auditor" class="drawer-tool-item">
                 <span class="tool-icon">🛡️</span>
                 <div>
                   <div>AI Contractor Quote Red-Liner</div>
                   <div style="font-size:0.72rem;color:#34f5c5;font-weight:700;">Flag hidden markups & buffer tank omissions</div>
                 </div>
               </a>
-              <a href="/quote-comparator/" class="drawer-tool-item">
+              <a href="/quote-comparator" class="drawer-tool-item">
                 <span class="tool-icon">⚖️</span>
                 <div>
                   <div>Contractor Quote Comparator</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Compare 2-3 quotes side-by-side</div>
                 </div>
               </a>
-              <a href="/heat-pump-suitability.html" class="drawer-tool-item">
+              <a href="/articles/heat-pump-suitability" class="drawer-tool-item">
                 <span class="tool-icon">📐</span>
                 <div>
                   <div>Heat Pump Readiness & Flow Test</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50 HLI &lt; 2.0 W/K/m² check</div>
                 </div>
               </a>
-              <a href="/property-auditor/" class="drawer-tool-item">
+              <a href="/property-auditor" class="drawer-tool-item">
                 <span class="tool-icon">🔍</span>
                 <div>
                   <div>National BER Register Audit</div>
@@ -852,7 +852,7 @@
                   <div style="font-size:0.72rem;color:#94a3b8;">Zero-typing AI photo analysis</div>
                 </div>
               </a>
-              <a href="/checkout/?tier=survey&price=149" class="drawer-tool-item">
+              <a href="/checkout?tier=survey&price=149" class="drawer-tool-item">
                 <span class="tool-icon">💳</span>
                 <div>
                   <div>Book Independent In-Person Survey</div>
@@ -875,42 +875,42 @@
               </span>
             </button>
             <div id="accordion-panel-resources" class="drawer-accordion-panel">
-              <a href="/pricing/" class="drawer-tool-item">
+              <a href="/pricing" class="drawer-tool-item">
                 <span class="tool-icon">🏷️</span>
                 <div>
                   <div>2026 Pricing Framework</div>
                   <div style="font-size:0.72rem;color:#34f5c5;font-weight:700;">On-site surveys & digital packs</div>
                 </div>
               </a>
-              <a href="/roadmap/" class="drawer-tool-item">
+              <a href="/roadmap" class="drawer-tool-item">
                 <span class="tool-icon">🗺️</span>
                 <div>
                   <div>2026 Retrofit Roadmap</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Irish engineering dossiers</div>
                 </div>
               </a>
-              <a href="/locations/" class="drawer-tool-item">
+              <a href="/locations" class="drawer-tool-item">
                 <span class="tool-icon">📍</span>
                 <div>
                   <div>32-County Location Hub</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Regional installers & grants</div>
                 </div>
               </a>
-              <a href="/contractors/" class="drawer-tool-item">
+              <a href="/contractors" class="drawer-tool-item">
                 <span class="tool-icon">👷</span>
                 <div>
                   <div>SEAI Registered Contractors</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Verified installer directory</div>
                 </div>
               </a>
-              <a href="/support/faq.html" class="drawer-tool-item">
+              <a href="/support/faq" class="drawer-tool-item">
                 <span class="tool-icon">❓</span>
                 <div>
                   <div>FAQ & Help Center</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Grants, loans, and technical queries</div>
                 </div>
               </a>
-              <a href="/privacy-policy.html" class="drawer-tool-item">
+              <a href="/privacy-policy" class="drawer-tool-item">
                 <span class="tool-icon">🔒</span>
                 <div>
                   <div>Privacy & Data Security</div>
@@ -923,10 +923,10 @@
         </div>
 
         <div style="padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 8px;">
-          <a href="/checkout/?tier=survey&price=149" class="btn-hero-primary-star" style="display: block; text-align: center; padding: 12px 16px; font-size: 0.88rem; text-decoration: none;">
+          <a href="/checkout?tier=survey&price=149" class="btn-hero-primary-star" style="display: block; text-align: center; padding: 12px 16px; font-size: 0.88rem; text-decoration: none;">
             ⭐ Book On-Site Survey (€149) →
           </a>
-          <a href="/pricing/" style="display: block; text-align: center; font-size: 0.78rem; color: #34f5c5; font-weight: 700; text-decoration: none;">
+          <a href="/pricing" style="display: block; text-align: center; font-size: 0.78rem; color: #34f5c5; font-weight: 700; text-decoration: none;">
             View All Pricing Packages & Tiers →
           </a>
         </div>
@@ -2602,18 +2602,18 @@ Please reply to confirm and lock in your installation date!
     const isHome = path === '/' || path === '/index.html' || path === '';
 
     const tools = [
-      { id: 'digital-twin', label: '🏡 Digital Twin', href: '/digital-twin/' },
-      { id: 'quote-auditor', label: '🛡️ Quote Auditor', href: '/quote-auditor/' },
-      { id: 'solar', label: '☀️ Solar PV', href: '/solar/' },
-      { id: 'carbon-tax', label: '⚡ Carbon Tax', href: isHome ? '#carbon-tax-war-room' : '/carbon-tax/' },
-      { id: 'green-mortgage', label: '🏛️ Green Mortgage', href: isHome ? '#green-mortgage-ticker' : '/green-mortgage/' },
-      { id: 'roadmap', label: '📄 Roadmap PDF', href: '/roadmap/' },
-      { id: 'locations', label: '📍 Towns Hub', href: '/locations/' },
-      { id: 'contractors', label: '👔 For Installers', href: '/contractors/' },
-      { id: 'grant-matrix', label: '⚖️ Grants Matrix', href: '/ber-matrix/' },
-      { id: 'transformation', label: '📐 Transformation', href: '/digital-twin/' },
-      { id: 'pricing', label: '🏷️ Pricing', href: '/pricing/' },
-      { id: 'checkout', label: '💳 Book Survey', href: '/checkout/?tier=survey&price=149', isCta: true }
+      { id: 'digital-twin', label: '🏡 Digital Twin', href: '/digital-twin' },
+      { id: 'quote-auditor', label: '🛡️ Quote Auditor', href: '/quote-auditor' },
+      { id: 'solar', label: '☀️ Solar PV', href: '/solar' },
+      { id: 'carbon-tax', label: '⚡ Carbon Tax', href: isHome ? '#carbon-tax-war-room' : '/carbon-tax' },
+      { id: 'green-mortgage', label: '🏛️ Green Mortgage', href: isHome ? '#green-mortgage-ticker' : '/green-mortgage' },
+      { id: 'roadmap', label: '📄 Roadmap PDF', href: '/roadmap' },
+      { id: 'locations', label: '📍 Towns Hub', href: '/locations' },
+      { id: 'contractors', label: '👔 For Installers', href: '/contractors' },
+      { id: 'grant-matrix', label: '⚖️ Grants Matrix', href: '/ber-matrix' },
+      { id: 'transformation', label: '📐 Transformation', href: '/digital-twin' },
+      { id: 'pricing', label: '🏷️ Pricing', href: '/pricing' },
+      { id: 'checkout', label: '💳 Book Survey', href: '/checkout?tier=survey&price=149', isCta: true }
     ];
 
     let toggleBar = document.getElementById('mobileToolsToggleBar');
@@ -2703,7 +2703,7 @@ Please reply to confirm and lock in your installation date!
           <span class="dock-icon">📋</span>
           <span>Reports</span>
         </button>
-        <a href="/checkout/" id="mobile-dock-checkout" class="dock-item dock-checkout-trigger dock-checkout-disabled" aria-label="Checkout Survey" title="Select an advisory tier or generate a roadmap to activate checkout">
+        <a href="/checkout" id="mobile-dock-checkout" class="dock-item dock-checkout-trigger dock-checkout-disabled" aria-label="Checkout Survey" title="Select an advisory tier or generate a roadmap to activate checkout">
           <span class="dock-icon">💳</span>
           <span>Checkout</span>
           <span class="dock-checkout-badge"></span>
@@ -2714,7 +2714,7 @@ Please reply to confirm and lock in your installation date!
       // Restore active checkout state if tier previously selected
       try {
         const savedTier = sessionStorage.getItem('ESH_activeAdvisoryTier');
-        if (savedTier || window.location.pathname.includes('/checkout/')) {
+        if (savedTier || window.location.pathname.includes('/checkout')) {
           setTimeout(() => window.setDockCheckoutEnabled(true, savedTier), 100);
         }
       } catch (e) {}
@@ -2734,20 +2734,20 @@ Please reply to confirm and lock in your installation date!
           <button type="button" onclick="window.closeMobileToolSheet()" style="background: rgba(255,255,255,0.1); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer;">✕</button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <a href="/daft-hud/" class="drawer-link-item"><span class="tool-icon">⚡</span><div><div>Daft.ie 1-Click Bookmarklet (HUD)</div><div style="font-size:0.72rem;color:#94a3b8;">Zero-install live listing overlay</div></div></a>
-          <a href="/property-auditor/" class="drawer-link-item"><span class="tool-icon">🚀</span><div><div>1-Click Property Auditor</div><div style="font-size:0.72rem;color:#94a3b8;">Daft.ie & Eircode grant scanner</div></div></a>
-          <a href="/solar/" class="drawer-link-item"><span class="tool-icon">☀️</span><div><div>Solar PV & CEG Simulator</div><div style="font-size:0.72rem;color:#94a3b8;">Eircode irradiance & 24c export cash</div></div></a>
-          <a href="/battery-arbitrage/" class="drawer-link-item"><span class="tool-icon">🔋</span><div><div>Smart Battery Arbitrage</div><div style="font-size:0.72rem;color:#94a3b8;">Charge at 7c, slash 38c peak bills</div></div></a>
-          <a href="/radiator-sizer/" class="drawer-link-item"><span class="tool-icon">📐</span><div><div>Radiator Low-Flow Sizer</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50-2:2024 compliance</div></div></a>
-          <a href="/retrofit-loan/" class="drawer-link-item"><span class="tool-icon">💶</span><div><div>0% Loan & Grant Stacker</div><div style="font-size:0.72rem;color:#94a3b8;">SBCI 3.55% subsidized cashflow</div></div></a>
-          <a href="/ber-matrix/" class="drawer-link-item"><span class="tool-icon">🏡</span><div><div>Simplified BER Matrix (A0-G)</div><div style="font-size:0.72rem;color:#94a3b8;">May 2026 SEAI scale & value surge</div></div></a>
-          <a href="/tender-generator/" class="drawer-link-item"><span class="tool-icon">📋</span><div><div>Contractor Tender RFP</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50 tender spec & milestone terms</div></div></a>
+          <a href="/daft-hud" class="drawer-link-item"><span class="tool-icon">⚡</span><div><div>Daft.ie 1-Click Bookmarklet (HUD)</div><div style="font-size:0.72rem;color:#94a3b8;">Zero-install live listing overlay</div></div></a>
+          <a href="/property-auditor" class="drawer-link-item"><span class="tool-icon">🚀</span><div><div>1-Click Property Auditor</div><div style="font-size:0.72rem;color:#94a3b8;">Daft.ie & Eircode grant scanner</div></div></a>
+          <a href="/solar" class="drawer-link-item"><span class="tool-icon">☀️</span><div><div>Solar PV & CEG Simulator</div><div style="font-size:0.72rem;color:#94a3b8;">Eircode irradiance & 24c export cash</div></div></a>
+          <a href="/battery-arbitrage" class="drawer-link-item"><span class="tool-icon">🔋</span><div><div>Smart Battery Arbitrage</div><div style="font-size:0.72rem;color:#94a3b8;">Charge at 7c, slash 38c peak bills</div></div></a>
+          <a href="/radiator-sizer" class="drawer-link-item"><span class="tool-icon">📐</span><div><div>Radiator Low-Flow Sizer</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50-2:2024 compliance</div></div></a>
+          <a href="/retrofit-loan" class="drawer-link-item"><span class="tool-icon">💶</span><div><div>0% Loan & Grant Stacker</div><div style="font-size:0.72rem;color:#94a3b8;">SBCI 3.55% subsidized cashflow</div></div></a>
+          <a href="/ber-matrix" class="drawer-link-item"><span class="tool-icon">🏡</span><div><div>Simplified BER Matrix (A0-G)</div><div style="font-size:0.72rem;color:#94a3b8;">May 2026 SEAI scale & value surge</div></div></a>
+          <a href="/tender-generator" class="drawer-link-item"><span class="tool-icon">📋</span><div><div>Contractor Tender RFP</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50 tender spec & milestone terms</div></div></a>
         </div>
         <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
-          <a href="/checkout/?tier=survey&price=149" class="btn-hero-primary-star" style="width: 100%; box-sizing: border-box; text-align: center;">
+          <a href="/checkout?tier=survey&price=149" class="btn-hero-primary-star" style="width: 100%; box-sizing: border-box; text-align: center;">
             ⭐ Book On-Site Survey (€149) →
           </a>
-          <a href="/pricing/" style="text-align: center; font-size: 0.8rem; color: #34f5c5; font-weight: 700; text-decoration: none;">
+          <a href="/pricing" style="text-align: center; font-size: 0.8rem; color: #34f5c5; font-weight: 700; text-decoration: none;">
             View All Pricing Packages →
           </a>
         </div>

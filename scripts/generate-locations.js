@@ -24,7 +24,7 @@ let totalTownsCount = 0;
 function generateTownHtml(county, town, siblingTowns) {
   const pageTitle = `SEAI Grants & Heat Pump Retrofits in ${town.name}, Co. ${county.county} (2026)`;
   const metaDesc = `Claim up to €12,500 in SEAI Heat Pump & Insulation Grants in ${town.name}, Co. ${county.county}. Local average BER ${town.avgBerRating}, cut heating costs by €${town.potentialSavings}/year. Book €49 independent survey.`;
-  const canonicalUrl = `https://www.ecosmarthomes.ie/locations/${county.slug}/${town.slug}.html`;
+  const canonicalUrl = `https://www.ecosmarthomes.ie/locations/${county.slug}/${town.slug}`;
 
   const schemaLocal = {
     "@context": "https://schema.org",
@@ -85,7 +85,7 @@ function generateTownHtml(county, town, siblingTowns) {
 
   const siblingLinks = siblingTowns
     .filter(t => t.slug !== town.slug)
-    .map(t => `<a href="/locations/${county.slug}/${t.slug}.html" style="display: inline-block; background: #ffffff; border: 1px solid #cbd5e1; color: #003f2d; font-weight: 600; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; margin: 4px;">📍 ${t.name}</a>`)
+    .map(t => `<a href="/locations/${county.slug}/${t.slug}" style="display: inline-block; background: #ffffff; border: 1px solid #cbd5e1; color: #003f2d; font-weight: 600; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; margin: 4px;">📍 ${t.name}</a>`)
     .join(' ');
 
   return `<!DOCTYPE html>
@@ -137,8 +137,8 @@ function generateTownHtml(county, town, siblingTowns) {
       </a>
       <div style="display: flex; gap: 15px; align-items: center;">
         <button type="button" class="btn-tools-drawer-toggle" onclick="window.openToolsDrawer()" aria-label="Open Tools Drawer">☰ Tools</button>
-        <a href="/locations/" style="color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Town Directory</a>
-        <a href="/checkout/" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #00241b; font-weight: 800; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">Book Survey Now</a>
+        <a href="/locations" style="color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Town Directory</a>
+        <a href="/checkout" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #00241b; font-weight: 800; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">Book Survey Now</a>
       </div>
     </div>
   </header>
@@ -147,8 +147,8 @@ function generateTownHtml(county, town, siblingTowns) {
   <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-size: 0.85rem; color: #64748b;">
     <div class="container">
       <a href="/" style="color: #003f2d; text-decoration: none;">Home</a> &gt; 
-      <a href="/locations/" style="color: #003f2d; text-decoration: none;">Locations</a> &gt; 
-      <a href="/locations/#${county.slug}" style="color: #003f2d; text-decoration: none;">Co. ${county.county}</a> &gt; 
+      <a href="/locations" style="color: #003f2d; text-decoration: none;">Locations</a> &gt; 
+      <a href="/locations#${county.slug}" style="color: #003f2d; text-decoration: none;">Co. ${county.county}</a> &gt; 
       <span style="color: #00241b; font-weight: 600;">${town.name}</span>
     </div>
   </div>
@@ -183,7 +183,7 @@ function generateTownHtml(county, town, siblingTowns) {
           </div>
         </div>
 
-        <a href="/checkout/" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 1.1rem; display: inline-block;">Book ${town.name} €49 Independent Survey →</a>
+        <a href="/checkout" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 1.1rem; display: inline-block;">Book ${town.name} €49 Independent Survey →</a>
       </div>
     </div>
   </section>
@@ -292,7 +292,7 @@ function generateDirectoryIndex(counties) {
   const countySections = counties.map(c => {
     const townList = c.towns.map(t => 
       `<li style="margin-bottom: 8px;">
-        <a href="/locations/${c.slug}/${t.slug}.html" style="color: #003f2d; text-decoration: none; font-weight: 600;">📍 ${t.name}</a>
+        <a href="/locations/${c.slug}/${t.slug}" style="color: #003f2d; text-decoration: none; font-weight: 600;">📍 ${t.name}</a>
         <span style="font-size: 0.8rem; color: #64748b; margin-left: 6px;">(Avg ${t.avgBerRating} · Grants to €${t.eligibleGrant.toLocaleString()})</span>
       </li>`
     ).join('');
@@ -316,7 +316,7 @@ function generateDirectoryIndex(counties) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEAI Grants & Heat Pump Directory - All Irish Towns & Counties</title>
   <meta name="description" content="Explore SEAI Heat Pump Grants, average BER ratings, and independent retrofit survey advice across 3,000+ towns and districts in Ireland.">
-  <link rel="canonical" href="https://www.ecosmarthomes.ie/locations/">
+  <link rel="canonical" href="https://www.ecosmarthomes.ie/locations">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body style="background: #f8fafc; color: #1e293b;">
@@ -328,7 +328,7 @@ function generateDirectoryIndex(counties) {
       </a>
       <div style="display: flex; align-items: center; gap: 10px;">
         <button type="button" class="btn-tools-drawer-toggle" onclick="window.openToolsDrawer()" aria-label="Open Tools Drawer">☰ Tools</button>
-        <a href="/checkout/" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #00241b; font-weight: 800; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">Book Survey Now</a>
+        <a href="/checkout" target="_blank" rel="noopener" class="btn-primary" style="background: #f59e0b; color: #00241b; font-weight: 800; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">Book Survey Now</a>
       </div>
     </div>
   </header>
@@ -371,7 +371,7 @@ counties.forEach(county => {
     const townFile = path.join(countyDir, `${town.slug}.html`);
     fs.writeFileSync(townFile, html, 'utf8');
 
-    const locUrl = `https://www.ecosmarthomes.ie/locations/${county.slug}/${town.slug}.html`;
+    const locUrl = `https://www.ecosmarthomes.ie/locations/${county.slug}/${town.slug}`;
     allUrls.push(locUrl);
     totalTownsCount++;
   });
@@ -380,7 +380,7 @@ counties.forEach(county => {
 // Generate Directory Index
 const directoryHtml = generateDirectoryIndex(counties);
 fs.writeFileSync(path.join(LOCATIONS_DIR, 'index.html'), directoryHtml, 'utf8');
-allUrls.push('https://www.ecosmarthomes.ie/locations/');
+allUrls.push('https://www.ecosmarthomes.ie/locations');
 
 // Generate XML Sitemap for Locations
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

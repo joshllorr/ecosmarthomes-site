@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WhatsApp Inbound Voice Note & Photo AI Bot | EcoSmartHomes Ireland</title>
   <meta name="description" content="Send voice notes, boiler photos, and retrofit questions directly to our AI energy advisor on WhatsApp for instant SEAI grant breakdowns.">
-  <link rel="canonical" href="https://www.ecosmarthomes.ie/whatsapp/">
+  <link rel="canonical" href="https://www.ecosmarthomes.ie/whatsapp" />
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
 
@@ -274,11 +274,11 @@
         if (json.reply) {
           appendMessage(json.reply, false);
         } else {
-          appendMessage("Thanks for your message! You can view your full SEAI grant breakdown at https://www.ecosmarthomes.ie/roadmap/ or order your Independent Survey at https://www.ecosmarthomes.ie/checkout/", false);
+          appendMessage("Thanks for your message! You can view your full SEAI grant breakdown at https://www.ecosmarthomes.ie/roadmap or order your Independent Survey at https://www.ecosmarthomes.ie/checkout", false);
         }
       } catch (err) {
         document.getElementById('bot-status').textContent = 'online · Gemini 2.5 Flash Multimodal';
-        appendMessage("Hi! Based on your home query, you qualify for up to *€12,500* in SEAI Heat Pump funding plus *€2,500* for attic insulation (0% VAT).\n\n👉 *View your roadmap*: https://www.ecosmarthomes.ie/roadmap/\n👉 *Book Survey Now*: https://www.ecosmarthomes.ie/checkout/", false);
+        appendMessage("Hi! Based on your home query, you qualify for up to *€12,500* in SEAI Heat Pump funding plus *€2,500* for attic insulation (0% VAT).\n\n👉 *View your roadmap*: https://www.ecosmarthomes.ie/roadmap/\n👉 *Book Survey Now*: https://www.ecosmarthomes.ie/checkout", false);
       }
     }
 

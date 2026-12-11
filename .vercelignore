@@ -1,4 +1,5 @@
 # Vercel Build Ignore Rules
+site/
 functions/
 site/functions/
 ecosmarthomes-site/
@@ -13,3 +14,6 @@ scratch/
 .wrangler-home/
 auto-redeploy-log.txt
 sync-log.txt
+restored_index.html
+scratch-test.html
+articles/test-article.html

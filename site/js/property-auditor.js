@@ -312,7 +312,7 @@
         </div>
 
         <!-- Primary Star High-Conversion Action -->
-        <a href="/checkout/?tier=survey&eircode=${encodeURIComponent(data.eircode)}&address=${encodeURIComponent(data.address)}&ber=${encodeURIComponent(data.currentBer)}" 
+        <a href="/checkout?tier=survey&eircode=${encodeURIComponent(data.eircode)}&address=${encodeURIComponent(data.address)}&ber=${encodeURIComponent(data.currentBer)}" 
            class="btn-dossier-checkout-primary" 
            onclick="if(window.triggerHaptic) window.triggerHaptic(12);"
            style="display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #34f5c5 0%, #10b981 100%); color: #00241b; font-weight: 900; font-size: 0.96rem; padding: 14px 18px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 20px rgba(52,245,197,0.4); width: 100%; box-sizing: border-box; text-align: center; margin-top: 16px; transition: transform 0.15s ease;">

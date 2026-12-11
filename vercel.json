@@ -76,6 +76,60 @@
           "value": "public, max-age=86400, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/checkout(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin-portal(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/claim-lead(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/ai/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -87,6 +141,61 @@
     {
       "source": "/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/heat-pump-suitability",
+      "destination": "/articles/heat-pump-suitability",
+      "permanent": true
+    },
+    {
+      "source": "/raising-ber-g-to-a",
+      "destination": "/articles/raising-ber-g-to-a",
+      "permanent": true
+    },
+    {
+      "source": "/retrofit-roadmap",
+      "destination": "/articles/retrofit-roadmap",
+      "permanent": true
+    },
+    {
+      "source": "/seai-grants-2026-guide",
+      "destination": "/articles/seai-grants-2026-guide",
+      "permanent": true
+    },
+    {
+      "source": "/solar-pv-clean-export",
+      "destination": "/articles/solar-pv-clean-export",
+      "permanent": true
+    },
+    {
+      "source": "/carbon-tax-2026",
+      "destination": "/articles/carbon-tax-2026",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/restored_index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/scratch-test",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/test-article",
+      "destination": "/articles",
       "permanent": true
     }
   ],

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Machine Interface Code Inspector | EcoSmartHomes Private Developer Console</title>
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,6 +115,7 @@
       text-decoration: underline;
     }
   </style>
+  <link rel="canonical" href="https://www.ecosmarthomes.ie/ai/dev/endpoints" />
 </head>
 <body>
 
@@ -194,8 +195,8 @@
   "name": "EcoSmartHomes",
   "version": "1.0.0",
   "description": "Premium Home Energy Retrofit Advisory in Ireland",
-  "homepage": "https://ecosmarthomes.ie",
-  "contact": "https://ecosmarthomes.ie/#contact",
+  "homepage": "https://www.ecosmarthomes.ie/",
+  "contact": "https://www.ecosmarthomes.ie/#contact",
   "skills": [
     "retrofit-advisory",
     "BER-analysis",
@@ -210,10 +211,10 @@
     "oauth_skills": true
   },
   "endpoints": {
-    "agent_skills_page": "https://ecosmarthomes.ie/agent-skills.html",
-    "openapi_spec": "https://ecosmarthomes.ie/ai/openapi.json",
-    "mcp_manifest": "https://ecosmarthomes.ie/api/mcp/manifest.json",
-    "markdown_recommendations": "https://ecosmarthomes.ie/api/upgrades/recommendations.md"
+    "agent_skills_page": "https://www.ecosmarthomes.ie/agent-skills",
+    "openapi_spec": "https://www.ecosmarthomes.ie/ai/openapi.json",
+    "mcp_manifest": "https://www.ecosmarthomes.ie/api/mcp/manifest.json",
+    "markdown_recommendations": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md"
   }
 }</code></pre>
         </div>
@@ -241,10 +242,10 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://ecosmarthomes.ie/sitemap.xml
-AI-Manifest: https://ecosmarthomes.ie/ai/manifest.json
-MCP-Manifest: https://ecosmarthomes.ie/api/mcp/manifest.json
-Agent-Skills: https://ecosmarthomes.ie/agent-skills.html</code></pre>
+Sitemap: https://www.ecosmarthomes.ie/sitemap.xml
+AI-Manifest: https://www.ecosmarthomes.ie/ai/manifest.json
+MCP-Manifest: https://www.ecosmarthomes.ie/api/mcp/manifest.json
+Agent-Skills: https://www.ecosmarthomes.ie/agent-skills</code></pre>
         </div>
 
         <!-- Tab 3: MCP Manifest -->
@@ -312,7 +313,7 @@ export default {
         access_token: "esh_agent_live_" + Math.random().toString(36).substring(2),
         token_type: "Bearer",
         expires_in: 86400,
-        mcp_manifest: "https://ecosmarthomes.ie/api/mcp/manifest.json"
+        mcp_manifest: "https://www.ecosmarthomes.ie/api/mcp/manifest.json"
       }), { headers: { "Content-Type": "application/json", ...corsHeaders } });
     }
     return fetch(request);
