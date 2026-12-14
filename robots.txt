@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /api/articles-feed
+Allow: /api/articles-search
+Allow: /api/articles-semantic
 Disallow: /api/
 Disallow: /admin-portal
 Disallow: /claim-lead

@@ -10,10 +10,25 @@
   <link rel="stylesheet" href="/css/smart-nav.css?v=7" />
   <style>
     .article-hero { background: radial-gradient(120% 120% at 50% -10%, #004d38 0%, #00241b 60%, #001711 100%); color: #fff; padding: 60px 20px 45px 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .article-wrap { max-width: 820px; margin: 40px auto 60px; padding: 0 20px; font-size: 1.05rem; line-height: 1.8; color: #1e293b; }
-    .article-wrap h2 { color: #003f2d; font-size: 1.6rem; margin: 35px 0 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-    .article-wrap h3 { color: #065f46; font-size: 1.25rem; margin: 25px 0 10px; }
-    .grant-box { background: #ecfdf5; border-left: 5px solid #10b981; padding: 20px; border-radius: 0 10px 10px 0; margin: 25px 0; }
+    .article-wrap { max-width: 860px; margin: 32px auto 60px; padding: 0 20px; font-size: 1.05rem; line-height: 1.8; color: #1e293b; }
+    .article-wrap h2 { color: #003f2d; font-size: 1.55rem; margin: 36px 0 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .article-wrap h3 { color: #065f46; font-size: 1.2rem; margin: 24px 0 10px; }
+    .grant-box { background: #ecfdf5; border-left: 5px solid #10b981; padding: 20px; border-radius: 0 10px 10px 0; margin: 24px 0; }
+    .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #0284c7; border-radius: 10px; padding: 18px 20px; margin: 22px 0; }
+    .breadcrumb-nav { font-size: 0.88rem; color: #475569; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumb-nav a { color: #059669; text-decoration: none; font-weight: 600; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .hli-table-wrap { overflow-x: auto; margin: 22px 0; }
+    .hli-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    .hli-table th, .hli-table td { padding: 12px 14px; border: 1px solid #cbd5e1; text-align: left; vertical-align: top; }
+    .hli-table th { background: #003f2d; color: #fff; font-weight: 700; }
+    .hli-table tr:nth-child(even) { background: #f8fafc; }
+    .faq-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+    .faq-item h3 { margin: 0 0 8px 0; color: #003f2d; font-size: 1.08rem; }
+    .faq-item p { margin: 0; color: #334155; font-size: 0.97rem; line-height: 1.65; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .related-link-card { display: block; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; text-decoration: none; color: #003f2d; transition: border-color 0.15s ease, background 0.15s ease; }
+    .related-link-card:hover { border-color: #10b981; background: #ecfdf5; }
   </style>
 
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -32,12 +47,44 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ecosmarthomes.ie/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.ecosmarthomes.ie/articles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Heat Pump Suitability & HLI Test",
+          "item": "https://www.ecosmarthomes.ie/articles/heat-pump-suitability"
+        }
+      ]
+    },
+    {
       "@type": "Article",
-      "headline": "Heat Pump Suitability in Ireland: Passing the SEAI HLI ≤ 2.0 Test",
+      "headline": "Air-to-Water Heat Pump Suitability in Ireland: Passing the SEAI HLI ≤ 2.0 Test",
+      "description": "Engineering guide for Irish homeowners on passing the SEAI Heat Loss Indicator (HLI ≤ 2.0) test, using the 2.0–2.3 exemption, sizing radiators to NSAI SR50-2, and protecting your €12,500 grant.",
+      "image": "https://www.ecosmarthomes.ie/imgs/logo.svg",
+      "datePublished": "2026-06-28",
+      "dateModified": "2026-12-14",
       "url": "https://www.ecosmarthomes.ie/articles/heat-pump-suitability",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.ecosmarthomes.ie/articles/heat-pump-suitability"
+      },
       "author": {
-        "@type": "Organization",
-        "name": "EcoSmartHomes Ireland"
+        "@type": "Person",
+        "name": "Joe H.",
+        "jobTitle": "B.Sc. Energy Engineering"
       },
       "publisher": {
         "@type": "Organization",
@@ -53,7 +100,15 @@
           "name": "What does HLI ≤ 2.0 mean for an SEAI heat pump grant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "HLI stands for Heat Loss Indicator (watts of heat lost per square metre per Kelvin). To qualify for the €12,500 SEAI heat pump grant, your BER Technical Assessment must prove your home has an HLI of 2.0 W/K·m² or lower."
+            "text": "HLI stands for Heat Loss Indicator, measured in watts of heat lost per Kelvin temperature difference per square metre of treated floor area (W/K·m²). To qualify automatically for the €12,500 SEAI heat pump grant, your BER Technical Assessment must prove your home has an HLI of 2.0 W/K·m² or lower."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I still get the SEAI heat pump grant if my HLI is between 2.0 and 2.3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in some dwellings an HLI between 2.0 and 2.3 W/K·m² can qualify under the SEAI cost-benefit exemption, provided a certified BER Technical Assessor verifies that upgrading further fabric elements (such as solid floors or historic walls) is not cost-effective or technically practical."
           }
         },
         {
@@ -61,7 +116,7 @@
           "name": "Can I install a heat pump in an older 1970s or 1990s Irish house?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, provided attic and wall insulation are brought up to standard first so your HLI drops below 2.0 (or 2.3 with minor exemptions) and radiators are sized for low 45°C flow temperatures."
+            "text": "Yes. Most 1970s to 1990s Irish homes can qualify once attic insulation (300mm mineral wool) and wall insulation (cavity bead pumping or external wall insulation) are upgraded first so the HLI drops to 2.0 or below and radiators are sized for low 40°C–45°C flow temperatures."
           }
         },
         {
@@ -69,7 +124,15 @@
           "name": "Should I check my existing radiators before buying a heat pump?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Oversized quotes or undersized radiators cause sky-high electricity bills. Always verify room-by-room heat loss and NSAI SR50-2 radiator sizing independently first."
+            "text": "Yes. Traditional oil and gas boilers run at 70°C–75°C, whereas air-to-water heat pumps deliver peak Seasonal Coefficient of Performance (SCOP) at 35°C–45°C. Undersized single-panel radiators force the heat pump to run hotter, driving up electricity bills. Always insist on room-by-room NSAI SR50-2 radiator sizing before paying a deposit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who performs the SEAI heat pump Technical Assessment in Ireland?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An SEAI-registered Technical Advisor (a qualified BER Assessor with heat pump Technical Assessment registration) must complete the DEAP fabric survey and sign off the HLI calculation before you apply for grant approval or order the heat pump."
           }
         }
       ]
@@ -100,74 +163,210 @@
   </header>
 
   <div class="article-hero">
-    <div class="container" style="max-width: 800px;">
+    <div class="container" style="max-width: 820px;">
       <span style="background: #10b981; color: #00261b; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">
         Technical Guide
       </span>
-      <h1 style="font-size: 2.4rem; margin: 15px 0 10px; line-height: 1.2;">
+      <h1 style="font-size: 2.35rem; margin: 15px 0 10px; line-height: 1.2;">
         Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test
       </h1>
       <p style="color: #cbd5e1; font-size: 1rem;">
-        Published: June 28, 2026 · By Joe H. (B.Sc. Energy Engineering)
+        Published: June 28, 2026 · Updated: December 14, 2026 · By Joe H. (B.Sc. Energy Engineering)
       </p>
     </div>
   </div>
 
   <main class="article-wrap">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/articles">Articles</a> <span>/</span>
+      <span>Heat Pump Suitability (HLI ≤ 2.0)</span>
+    </nav>
+
     <div style="background: #fff; padding: 35px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.04);">
-      
+
       <p>
-        The <strong>€12,500 SEAI Heat Pump Grant</strong> is the cornerstone of Ireland's National Retrofit Plan. However, heat pumps operate at lower, high-efficiency water temperatures (35°C to 45°C) compared to traditional oil or gas burners (75°C). To ensure your radiators heat your home comfortably on sub-zero winter mornings, your home must pass the <strong>Heat Loss Indicator (HLI) check</strong>.
+        The <strong>€12,500 SEAI Heat Pump Grant</strong> (plus 0% VAT on qualifying domestic installations) is the cornerstone of Ireland's National Retrofit Plan. However, air-to-water heat pumps operate at much lower water flow temperatures (<strong>35°C to 45°C</strong>) than oil or gas boilers (<strong>70°C to 75°C</strong>). If a heat pump is bolted onto a draughty, uninsulated Irish house without a fabric check first, the compressor works overtime, indoor rooms struggle to hold 20°C on frosty January mornings, and winter electricity bills soar. That is why SEAI mandates an independent <strong>Heat Loss Indicator (HLI)</strong> check before approving the grant.
       </p>
 
-      <h2>What is the Heat Loss Indicator (HLI)?</h2>
+      <h2>What Is the Heat Loss Indicator (HLI) and How Is It Calculated?</h2>
       <p>
-        The HLI calculation (expressed in <strong>W/K/m²</strong>) quantifies how many watts of heat escape from your home for every degree difference between indoors and outdoors, divided by total floor area.
+        In Ireland's DEAP (Dwelling Energy Assessment Procedure) software, the Heat Loss Indicator measures how rapidly heat escapes through your walls, roof, floors, windows, doors, and ventilation paths relative to the size of your house. It is expressed in watts per Kelvin per square metre (<strong>W/K·m²</strong>).
       </p>
+
+      <div class="formula-box">
+        <strong>📐 DEAP Heat Loss Indicator Formula:</strong><br>
+        <code>HLI = Total Dwelling Heat Loss Coefficient (W/K) ÷ Total Treated Floor Area (m²)</code>
+        <p style="margin: 10px 0 0; font-size: 0.95rem; color: #334155;">
+          <strong>Worked Irish Example (1984 3-Bed Semi-Detached, 110 m²):</strong><br>
+          With 100mm attic insulation, unfilled cavity walls, and older double glazing, total fabric + ventilation heat loss is typically <strong>265 W/K</strong>, giving <code>265 ÷ 110 = 2.41 W/K·m²</code> (SEAI Fail). After pumping the cavity with bonded EPS bead (reducing wall U-value from ~1.6 to 0.27 W/m²K) and topping up the attic to 300mm mineral wool, total heat loss drops to roughly <strong>196 W/K</strong>, giving <code>196 ÷ 110 = 1.78 W/K·m²</code> — a clean automatic pass under 2.0.
+        </p>
+      </div>
 
       <div class="grant-box">
         <strong>🌡️ SEAI Technical Pass / Fail Thresholds:</strong>
         <ul style="margin: 8px 0 0 20px;">
-          <li><strong>HLI ≤ 2.0 W/K/m²:</strong> Automatic Pass. Eligible for direct heat pump grant approval.</li>
-          <li><strong>2.0 &lt; HLI ≤ 2.3 W/K/m²:</strong> Technical Assessment required by certified BER assessor.</li>
-          <li><strong>HLI &gt; 2.3 W/K/m²:</strong> Fail. Fabric insulation measures (attic / wall wrap) must be completed first.</li>
+          <li><strong>HLI ≤ 2.0 W/K·m²:</strong> Automatic Pass. Eligible for direct SEAI heat pump grant approval without extra fabric justification.</li>
+          <li><strong>2.0 &lt; HLI ≤ 2.3 W/K·m²:</strong> Conditional Pass via Technical Assessment. An SEAI-registered Technical Advisor must document why reducing HLI further is not practical or cost-effective.</li>
+          <li><strong>HLI &gt; 2.3 W/K·m²:</strong> Fail. Fabric insulation measures (attic, wall wrap, cavity bead, or glazing) must be completed before a heat pump grant can be claimed.</li>
         </ul>
       </div>
 
-      <h2>How to Reduce Your HLI Score Fast</h2>
+      <h2>HLI Benchmarks by Irish Housing Era</h2>
       <p>
-        If your home currently scores between 2.4 and 3.2 W/K/m², you do not need a complete whole-house rebuild. Typically, two targeted measures bring 90% of Irish homes under the 2.0 limit:
+        While every home must be surveyed individually in DEAP 4.2.2, Irish residential stock follows predictable thermal patterns based on the year of construction and wall type:
+      </p>
+
+      <div class="hli-table-wrap">
+        <table class="hli-table">
+          <thead>
+            <tr>
+              <th>Irish Construction Era</th>
+              <th>Typical Wall &amp; Roof Build</th>
+              <th>Typical Starting HLI</th>
+              <th>Measures Usually Needed to Hit HLI ≤ 2.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pre-1970</strong></td>
+              <td>Solid brick / stone / mass concrete, minimal attic wool</td>
+              <td>3.0 – 4.5 W/K·m²</td>
+              <td>External or internal wall insulation (€8,000 wrap grant), 300mm attic (€2,500), draught-proofing &amp; modern A-rated glazing.</td>
+            </tr>
+            <tr>
+              <td><strong>1970s – 1980s</strong></td>
+              <td>Unfilled 100mm cavity block or hollow block walls</td>
+              <td>2.3 – 3.2 W/K·m²</td>
+              <td>Cavity wall pumping (€1,700) or external wrap on hollow block (€8,000) + 300mm attic top-up (€2,500).</td>
+            </tr>
+            <tr>
+              <td><strong>1990s – 2002</strong></td>
+              <td>Partial-fill cavity (40mm–50mm board), 150mm attic</td>
+              <td>1.9 – 2.5 W/K·m²</td>
+              <td>Often passes with 300mm attic top-up, chimney/attic hatch sealing, and cavity top-up or secondary glazing upgrades.</td>
+            </tr>
+            <tr>
+              <td><strong>2003 – 2010</strong></td>
+              <td>Better cavity insulation, double glazing, 200mm attic</td>
+              <td>1.5 – 2.1 W/K·m²</td>
+              <td>Frequently passes as-is or with minor attic top-up and airtightness / ventilation balancing.</td>
+            </tr>
+            <tr>
+              <td><strong>Post-2011 (Part L)</strong></td>
+              <td>High-spec insulation, low-E glazing, airtight membrane</td>
+              <td>1.1 – 1.5 W/K·m²</td>
+              <td>Automatic HLI pass; verify radiator Delta-T output before swapping gas/oil boiler to heat pump.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The HLI 2.0 to 2.3 Cost-Benefit Exemption Explained</h2>
+      <p>
+        Many 1980s and 1990s Irish homes with uninsulated concrete ground floors land at <strong>2.05 to 2.25 W/K·m²</strong> even after attic and cavity wall upgrades. Digging up solid concrete floors across an occupied house just to install underfloor insulation can cost €15,000+ for a small 0.2 HLI gain. Under SEAI Technical Assessment rules, if your home scores between 2.0 and 2.3 W/K·m² and a certified Technical Advisor proves that further fabric measures fail a reasonable payback or disruption test, you can still qualify for the €12,500 heat pump grant. However, you should pair that exemption with slightly higher radiator output margins so the system still runs efficiently in winter.
+      </p>
+
+      <h2>Low-Temperature Radiator Sizing (NSAI SR50-2 &amp; Delta-T 30)</h2>
+      <p>
+        Passing the HLI test only confirms your building shell holds heat; it does <strong>not</strong> guarantee your existing radiators can transfer enough kilowatts at low flow temperatures. Standard oil and gas boilers circulate water at ~75°C (giving a Mean Water-to-Room Delta-T of roughly 50°C). An air-to-water heat pump achieves high efficiency (SCOP of 3.8 to 4.5) when circulating water at <strong>40°C to 45°C</strong> (Delta-T 20–25°C).
+      </p>
+      <p>
+        At 45°C flow temperature, an old single-panel (K1) radiator outputs less than <strong>45% of its rated 75°C heat output</strong>. Upgrading key living room and bedroom emitters to double-convector (K2) or triple-convector (K3) steel radiators—calculated room by room under <strong>NSAI SR50-2</strong>—is far cheaper than oversizing the outdoor heat pump unit. You can model your own room heat loss and emitter sizing using our free <a href="/radiator-sizer" style="color: #059669; font-weight: 700;">NSAI SR50-2 Radiator Sizing Calculator</a>.
+      </p>
+
+      <h2>How to Reduce Your HLI Score Fast (Before Booking an Installer)</h2>
+      <p>
+        If your home currently scores between 2.4 and 3.2 W/K/m², you rarely need a €60,000 whole-house rebuild. Typically, two targeted fabric measures bring most standard Irish cavity-wall homes under the 2.0 limit:
       </p>
       <ol style="margin-left: 20px; margin-bottom: 20px;">
-        <li><strong>Attic Top-Up to 300mm:</strong> Reduces roof U-value from 0.44 to 0.13 W/m²K (€2,500 grant).</li>
-        <li><strong>Cavity Wall Pumping or External Wrap:</strong> Reduces wall transmission by up to 70% (€8,000 grant).</li>
+        <li><strong>Attic Top-Up to 300mm Mineral Wool:</strong> Reduces roof U-value from ~0.44 to 0.13 W/m²K (up to €2,500 SEAI grant), cutting up to 30% of conductive heat loss.</li>
+        <li><strong>Cavity Wall Pumping or External Wall Wrap:</strong> Cuts wall heat loss by up to 70% (€1,700–€1,800 cavity grant or €8,000 external wrap grant on solid/hollow block walls).</li>
+        <li><strong>Ventilation &amp; Draught Control:</strong> Sealing open unused chimneys, fitting insulated attic hatches, and balancing wall vents prevents uncontrolled air-change penalties in DEAP.</li>
       </ol>
 
-      <div style="background: #003f2d; color: #fff; padding: 30px; border-radius: 12px; text-align: center; margin: 40px 0;">
+      <h2>5-Step Homeowner Checklist Before Signing Any Heat Pump Quote</h2>
+      <ol style="margin-left: 20px; margin-bottom: 24px;">
+        <li><strong>Get an independent BER Technical Assessment first:</strong> Never rely on a salesperson's verbal assurance that "your house will be grand." Demand the signed DEAP HLI calculation before paying a deposit.</li>
+        <li><strong>Demand an NSAI SR50-2 room-by-room heat loss schedule:</strong> Every bedroom and living area should list required watts at -3°C outdoor design temperature and the proposed radiator dimensions.</li>
+        <li><strong>Watch out for oversized heat pump quotes:</strong> A well-insulated 110 m² semi-D rarely needs a 12 kW or 16 kW unit; oversizing causes compressor short-cycling and higher ESB bills.</li>
+        <li><strong>Check SEAI Contractor Registration:</strong> Verify the company's exact SEAI ID for <em>Heat Pump Systems</em> using our <a href="/articles/seai-registered-contractors-list" style="color: #059669; font-weight: 700;">SEAI Registered Contractors Checklist</a>.</li>
+        <li><strong>Compare individual grants vs One-Stop-Shop:</strong> Check whether managing attic + cavity + heat pump directly via individual grants saves €3,000–€8,000 compared to turnkey One-Stop-Shop pricing, or verify your eligibility for <a href="/warmer-homes" style="color: #059669; font-weight: 700;">100% free Warmer Homes upgrades</a>.</li>
+      </ol>
+
+      <div style="background: #003f2d; color: #fff; padding: 30px; border-radius: 12px; text-align: center; margin: 36px 0;">
         <h3 style="color: #10b981; font-size: 1.4rem; margin: 0 0 10px 0;">Check Your Heat Pump Suitability Today</h3>
         <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 20px;">
-          Get your independent HLI calculation, radiator sizing check, and SEAI grant roadmap for just €49.
+          Get your independent HLI calculation, radiator sizing check, and SEAI grant roadmap for just €49 — with zero installer kickbacks.
         </p>
         <a href="/checkout" class="btn-primary" style="background: #f59e0b; color: #000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 1rem; display: inline-block;">
           💳 Book Your €49 Independent Assessment →
         </a>
       </div>
 
-
       <h2>SEAI Heat Pump Grant Ireland (€12,500) &amp; Home Insulation Assessment</h2>
       <p>
-        Before applying for the €12,500 SEAI heat pump grant in Ireland, every homeowner should arrange an independent home insulation assessment. Jumping straight to a boiler swap without checking fabric performance often leads to higher electricity bills or grant refusal. Pair your fabric audit with our <a href="/radiator-sizer" style="color: #059669; font-weight: 700;">NSAI SR50-2 radiator sizing calculator</a> and verify your installer on our <a href="/articles/seai-registered-contractors-list" style="color: #059669; font-weight: 700;">SEAI registered contractors checklist</a>.
+        Before applying for the €12,500 SEAI heat pump grant in Ireland, every homeowner should arrange an independent home insulation assessment. Jumping straight to a boiler swap without checking fabric performance often leads to higher electricity bills or grant refusal. Compare our <a href="/pricing" style="color: #059669; font-weight: 700;">independent survey &amp; quote audit pricing</a> or use the <a href="/ber-advisor" style="color: #059669; font-weight: 700;">BER Advisor Simulator</a> to map your home's upgrade sequence.
       </p>
 
-      <h2>HLI for Heat Pump: Heat Loss Indicator &amp; BER Technical Assessment</h2>
-      <p>
-        Your BER for SEAI grant approval hinges on the Heat Loss Indicator (HLI) measured during a Technical Assessment. Passing HLI ≤ 2.0 (or ≤ 2.3 with eligible cost-benefit exemptions) confirms your home retains heat cleanly enough for a 40°C–45°C heat pump flow temperature. Unsure where your house stands? View our <a href="/pricing" style="color: #059669; font-weight: 700;">independent survey &amp; quote audit pricing</a> or request a free callback below.
-      </p>
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>What does HLI ≤ 2.0 mean for an SEAI heat pump grant?</h3>
+        <p>HLI stands for Heat Loss Indicator, measured in watts of heat lost per Kelvin temperature difference per square metre of treated floor area (W/K·m²). To qualify automatically for the €12,500 SEAI heat pump grant, your BER Technical Assessment must prove your home has an HLI of 2.0 W/K·m² or lower.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I still get the SEAI heat pump grant if my HLI is between 2.0 and 2.3?</h3>
+        <p>Yes, in some dwellings an HLI between 2.0 and 2.3 W/K·m² can qualify under the SEAI cost-benefit exemption, provided a certified BER Technical Assessor verifies that upgrading further fabric elements (such as solid floors or historic walls) is not cost-effective or technically practical.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I install a heat pump in an older 1970s or 1990s Irish house?</h3>
+        <p>Yes. Most 1970s to 1990s Irish homes can qualify once attic insulation (300mm mineral wool) and wall insulation (cavity bead pumping or external wall insulation) are upgraded first so the HLI drops to 2.0 or below and radiators are sized for low 40°C–45°C flow temperatures.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Should I check my existing radiators before buying a heat pump?</h3>
+        <p>Yes. Traditional oil and gas boilers run at 70°C–75°C, whereas air-to-water heat pumps deliver peak Seasonal Coefficient of Performance (SCOP) at 35°C–45°C. Undersized single-panel radiators force the heat pump to run hotter, driving up electricity bills. Always insist on room-by-room NSAI SR50-2 radiator sizing before paying a deposit.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Who performs the SEAI heat pump Technical Assessment in Ireland?</h3>
+        <p>An SEAI-registered Technical Advisor (a qualified BER Assessor with heat pump Technical Assessment registration) must complete the DEAP fabric survey and sign off the HLI calculation before you apply for grant approval or order the heat pump.</p>
+      </div>
+
+      <h2>Related Guides &amp; Calculators</h2>
+      <div class="related-grid">
+        <a href="/articles/seai-grants-2026-guide" class="related-link-card">
+          <strong>💶 2026 SEAI Grants Guide →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Full €50,000 grant caps &amp; 0% VAT rules</span>
+        </a>
+        <a href="/articles/raising-ber-g-to-a" class="related-link-card">
+          <strong>📈 Raising BER G to A0 →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Step-by-step deep retrofit blueprint</span>
+        </a>
+        <a href="/articles/seai-registered-contractors-list" class="related-link-card">
+          <strong>👷 SEAI Contractors Checklist →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Verify registration &amp; spot 5 quote red flags</span>
+        </a>
+        <a href="/radiator-sizer" class="related-link-card">
+          <strong>🌡️ SR50-2 Radiator Sizer →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Check room kW output at 45°C flow</span>
+        </a>
+        <a href="/ber-advisor" class="related-link-card">
+          <strong>🏠 BER Advisor Simulator →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Model your BER rating jump &amp; savings</span>
+        </a>
+        <a href="/articles" class="related-link-card">
+          <strong>📚 All Retrofit Guides →</strong><br>
+          <span style="font-size: 0.85rem; color: #475569;">Browse all Irish home energy articles</span>
+        </a>
+      </div>
 
     </div>
   </main>
 
-  
   <!-- Free Callback & Direct Contact Strip -->
   <section id="free-callback-section" aria-label="Speak directly with Joe or request a free callback" style="max-width: 1080px; margin: 48px auto; padding: 0 20px;">
     <style>

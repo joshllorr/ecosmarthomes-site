@@ -309,7 +309,7 @@
         id: 'heat-pump-suitability',
         title: 'Heat Pump Suitability & Heat Loss Indicator Index',
         shortTitle: 'Heat Pump Check',
-        url: '/heat-pump-suitability.html',
+        url: '/articles/heat-pump-suitability',
         icon: '❄️',
         badge: 'HLI Sizer',
         category: 'installer',

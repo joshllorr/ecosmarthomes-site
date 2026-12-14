@@ -223,8 +223,7 @@ async function handleContactForm(request: Request, env: any): Promise<Response> 
   }
 }
 
-export default {
-  async fetch(request: Request, env: any, ctx: any): Promise<Response> {
+async function handleFetch(request: Request, env: any, ctx: any): Promise<Response> {
     const url = new URL(request.url);
     const method = request.method;
 
@@ -2793,6 +2792,46 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
     }
 
     return new Response('Not Found', { status: 404, headers: corsHeaders });
+}
+
+export default {
+  async fetch(request: Request, env: any, ctx: any): Promise<Response> {
+    const url = new URL(request.url);
+    const isApiHost = url.hostname === 'api.ecosmarthomes.ie' || url.hostname.endsWith('.workers.dev');
+
+    if (isApiHost && url.pathname === '/robots.txt' && request.method === 'GET') {
+      return new Response("User-agent: *\nAllow: /\n", {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=0, must-revalidate'
+        }
+      });
+    }
+
+    const response = await handleFetch(request, env, ctx);
+    const headers = new Headers(response.headers);
+
+    if (
+      isApiHost ||
+      url.pathname.startsWith('/api/') ||
+      url.pathname.startsWith('/data/') ||
+      url.pathname.startsWith('/claim-lead')
+    ) {
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (url.pathname === '/sitemap.xml') {
+      headers.set('X-Robots-Tag', 'noindex, follow');
+    }
+
+    if (isApiHost) {
+      headers.delete('Link');
+    }
+
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers
+    });
   },
 
   async scheduled(event: any, env: any, ctx: any): Promise<void> {
