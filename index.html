@@ -142,17 +142,20 @@
   }
   </script>
   
-  <!-- Google Fonts -->
+  <!-- Google Fonts (Non-Render-Blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css?v=5" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <link rel="stylesheet" href="css/voice-advisor.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/voice-advisor.css?v=12" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/voice-advisor.css?v=12" /></noscript>
   <link rel="stylesheet" href="css/dashboard.css" />
-  <link rel="stylesheet" href="css/whatsapp-widget.css?v=11" />
+  <link rel="stylesheet" href="css/whatsapp-widget.css?v=11" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/whatsapp-widget.css?v=11" /></noscript>
 
   <style>
     :root {
@@ -629,11 +632,12 @@
   <script src="js/calculator-data-core.js" defer></script>
   <script src="js/property-auditor.js?v=14" defer></script>
   <script src="js/aoife-audio-briefing.js?v=1" defer></script>
-  <script src="js/smart-nav.js?v=19" defer></script>
+  <script src="js/smart-nav.js?v=20" defer></script>
   <script src="js/esh-os.js?v=1" defer></script>
   <script src="js/homeowner-guide.js?v=2" defer></script>
   <link rel="stylesheet" href="css/smart-nav.css?v=19">
-  <link rel="stylesheet" href="css/homeowner-guide.css?v=2">
+  <link rel="stylesheet" href="css/homeowner-guide.css?v=2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/homeowner-guide.css?v=2"></noscript>
 </head>
 <body>
 <div id="mobile-app-container" class="mobile-app-wrapper">
@@ -777,14 +781,14 @@
         </div>
       </div>
 
-      <div class="persona-filter-bar" role="tablist" aria-label="Audience Persona Filter">
-        <nav class="persona-scroll-track" style="padding: 0; margin: 0; display: flex; gap: 6px;">
-          <button type="button" class="persona-pill persona-chip active active-homeowner" data-persona="homeowner" onclick="window.handlePersonaTabClick('homeowner')">🏠 Homeowner</button>
-          <button type="button" class="persona-pill persona-chip" data-persona="agent" onclick="window.handlePersonaTabClick('agent')">💼 Estate Agent</button>
-          <button type="button" class="persona-pill persona-chip" data-persona="installer" onclick="window.handlePersonaTabClick('installer')">⚡ Installer</button>
-          <button type="button" class="persona-pill persona-chip" data-persona="audit" onclick="window.handlePersonaTabClick('audit')">🛡️ Audit & Review</button>
-          <button type="button" class="persona-pill persona-chip" data-persona="all" onclick="window.handlePersonaTabClick('all')">🔍 View All</button>
-        </nav>
+      <div class="persona-filter-bar">
+        <div class="persona-scroll-track" role="tablist" aria-label="Audience Persona Filter" style="padding: 0; margin: 0; display: flex; gap: 6px;">
+          <button type="button" role="tab" aria-selected="true" class="persona-pill persona-chip active active-homeowner" data-persona="homeowner" onclick="window.handlePersonaTabClick('homeowner')">🏠 Homeowner</button>
+          <button type="button" role="tab" aria-selected="false" class="persona-pill persona-chip" data-persona="agent" onclick="window.handlePersonaTabClick('agent')">💼 Estate Agent</button>
+          <button type="button" role="tab" aria-selected="false" class="persona-pill persona-chip" data-persona="installer" onclick="window.handlePersonaTabClick('installer')">⚡ Installer</button>
+          <button type="button" role="tab" aria-selected="false" class="persona-pill persona-chip" data-persona="audit" onclick="window.handlePersonaTabClick('audit')">🛡️ Audit & Review</button>
+          <button type="button" role="tab" aria-selected="false" class="persona-pill persona-chip" data-persona="all" onclick="window.handlePersonaTabClick('all')">🔍 View All</button>
+        </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -811,7 +815,7 @@
       </button>
     </div>
     <nav class="mobile-top-menu-slider" id="mobileTopMenuSlider" aria-label="Mobile Quick Tools Navigation">
-      <a href="javascript:void(0)" onclick="if(window.openUniversalGuide) window.openUniversalGuide();" class="mobile-nav-slider-chip" style="background: rgba(52, 245, 197, 0.18); border: 1px solid #34f5c5; color: #34f5c5; font-weight: 800; cursor: pointer;">💡 Guide: What is this?</a>
+      <button type="button" onclick="if(window.openUniversalGuide) window.openUniversalGuide();" class="mobile-nav-slider-chip" style="background: rgba(52, 245, 197, 0.18); border: 1px solid #34f5c5; color: #34f5c5; font-weight: 800; cursor: pointer;">💡 Guide: What is this?</button>
       <a href="/digital-twin" class="mobile-nav-slider-chip" data-tool="digital-twin">🏡 Digital Twin</a>
       <a href="/quote-auditor" class="mobile-nav-slider-chip" data-tool="quote-auditor">🛡️ Quote Auditor</a>
       <a href="/solar" class="mobile-nav-slider-chip" data-tool="solar">☀️ Solar PV</a>
@@ -973,9 +977,9 @@
               ● SEAI May 2026 & Carbon Tax Escalator Model
             </span>
           </div>
-          <h3 style="color: #ffffff; font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 800; margin: 0 0 6px 0;">
+          <h2 style="color: #ffffff; font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 800; margin: 0 0 6px 0;">
             Calculate Your 2026 Upgrade Yield & Penalty Shield
-          </h3>
+          </h2>
           <p style="color: #94a3b8; font-size: 0.86rem; margin: 0 0 18px 0; line-height: 1.45;">
             Select your property type and primary heating fuel to instantly calculate your grant entitlement and voice-consult Aoife.
           </p>
@@ -1463,7 +1467,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span class="archetype-badge">⚡ 1-CLICK ARCHETYPE CALIBRATOR</span>
-              <h4 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #ffffff;">Recognize Your Irish House Archetype</h4>
+              <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #ffffff;">Recognize Your Irish House Archetype</h3>
             </div>
             <span style="font-size: 0.75rem; color: #34f5c5; font-family: 'IBM Plex Mono', monospace; font-weight: 700;">
               Instant Dossier, Grants &amp; Heat Loss Calibration
@@ -1525,7 +1529,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span class="archetype-badge">🎙️ VOICE-FIRST TRUST ENGINE</span>
-              <h4 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #ffffff;">Aoife AI 30-Second Audio Briefing Studio</h4>
+              <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #ffffff;">Aoife AI 30-Second Audio Briefing Studio</h3>
             </div>
             <span style="font-size: 0.75rem; color: #34f5c5; font-family: 'IBM Plex Mono', monospace; font-weight: 700;">
               Authentic Voice Synthesis · Zero Sales Pitch
@@ -3659,12 +3663,12 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
     <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
       <div>
         <span style="font-size: 1.2rem; font-weight: 900; color: #ffffff;">EcoSmart<strong style="color: #34f5c5;">Homes</strong></span>
-        <p style="margin-top: 12px; line-height: 1.6; color: #64748b;">
+        <p style="margin-top: 12px; line-height: 1.6; color: #94a3b8;">
           100% Conflict-Free Home Energy Upgrade Advisory. No contractor kickbacks. Serving all 32 Irish counties.
         </p>
       </div>
       <div>
-        <h4 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Tools</h4>
+        <h2 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Tools</h2>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <a href="/warmer-homes" style="color: #94a3b8; text-decoration: none;">Free Warmer Homes (€0)</a>
           <a href="/radiator-sizer" style="color: #94a3b8; text-decoration: none;">SR50-2 Radiator Sizer</a>
@@ -3677,7 +3681,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         </div>
       </div>
       <div>
-        <h4 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Regional Hubs &amp; Guides</h4>
+        <h2 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Regional Hubs &amp; Guides</h2>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <a href="/articles/seai-registered-contractors-list" style="color: #94a3b8; text-decoration: none;">SEAI Contractors Checklist</a>
           <a href="/articles/heat-pump-suitability" style="color: #94a3b8; text-decoration: none;">Heat Pump HLI ≤ 2.0 Guide</a>
@@ -3688,11 +3692,11 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         </div>
       </div>
       <div>
-        <h4 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Get Started &amp; Contact</h4>
-        <p style="color: #64748b; margin-bottom: 12px;">Book an independent on-site diagnostic survey or speak directly with Joe (Mon–Fri 09:00–17:00).</p>
+        <h2 style="color: #ffffff; font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Get Started &amp; Contact</h2>
+        <p style="color: #94a3b8; margin-bottom: 12px;">Book an independent on-site diagnostic survey or speak directly with Joe (Mon–Fri 09:00–17:00).</p>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
           <a href="tel:+353899812266" style="color: #34f5c5; text-decoration: none; font-weight: 800;">📞 089 981 2266</a>
-          <a href="https://wa.me/353899812266?text=Hi%20Joe%2C%20I%27d%20like%20independent%20advice%20on%20my%20home%20energy%20upgrades." target="_blank" rel="noopener" style="color: #25D366; text-decoration: none; font-weight: 700;">💬 WhatsApp Joe</a>
+          <a href="https://wa.me/353899812266?text=Hi%20Joe%2C%20I%27d%20like%20independent%20advice%20on%20SEAI%20grants%20and%20home%20energy%20upgrades." target="_blank" rel="noopener" style="color: #25D366; text-decoration: none; font-weight: 700;">💬 WhatsApp Joe</a>
           <a href="mailto:hello@ecosmarthomes.ie" style="color: #cbd5e1; text-decoration: none; font-weight: 600;">✉️ hello@ecosmarthomes.ie</a>
         </div>
         <a href="/pricing" target="_blank" rel="noopener" style="display: inline-block; background: #f59e0b; color: #00241b; font-weight: 800; padding: 10px 18px; border-radius: 8px; text-decoration: none;">
@@ -3700,7 +3704,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         </a>
       </div>
     </div>
-    <div style="max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; color: #475569; font-size: 0.75rem;">
+    <div style="max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; color: #94a3b8; font-size: 0.75rem;">
       © 2026 EcoSmartHome Ireland. All rights reserved. 100% Independent Retrofitting Counsel.
     </div>
   </footer>

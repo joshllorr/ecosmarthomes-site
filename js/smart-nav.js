@@ -245,7 +245,11 @@
 
     // Update Pill Active States
     document.querySelectorAll('.persona-pill').forEach(pill => {
-      pill.classList.toggle('active', pill.getAttribute('data-persona') === currentPersona);
+      const isSelected = pill.getAttribute('data-persona') === currentPersona;
+      pill.classList.toggle('active', isSelected);
+      if (pill.getAttribute('role') === 'tab') {
+        pill.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      }
     });
 
     // Sync persona-chips
@@ -430,7 +434,7 @@
   };
 
   // 5. Drawer & Smart Scroll
-  let lastScrollY = window.scrollY;
+  let lastScrollY = 0;
   let ticking = false;
   const SCROLL_THRESHOLD = 50;
 
@@ -566,13 +570,13 @@
                   <div style="font-size:0.72rem;color:#cbd5e1;">€0 Energy upgrades for fuel allowance &amp; pensions</div>
                 </div>
               </a>
-              <a href="javascript:void(0)" class="drawer-tool-item" onclick="window.closeToolsDrawer(); if(window.openHomeownerGuide) window.openHomeownerGuide();" style="background: rgba(52, 245, 197, 0.08); border: 1px solid rgba(52, 245, 197, 0.3);">
+              <button type="button" class="drawer-tool-item" onclick="window.closeToolsDrawer(); if(window.openHomeownerGuide) window.openHomeownerGuide();" style="width: 100%; text-align: left; cursor: pointer; font-family: inherit; background: rgba(52, 245, 197, 0.08); border: 1px solid rgba(52, 245, 197, 0.3);">
                 <span class="tool-icon">💡</span>
                 <div>
                   <div style="color: #34f5c5; font-weight: 800;">Homeowner Explainer Guide</div>
                   <div style="font-size:0.72rem;color:#cbd5e1;">What am I looking at? Jargon buster &amp; triage</div>
                 </div>
-              </a>
+              </button>
               <a href="#heroGrantSimulator" class="drawer-tool-item" onclick="window.selectArchetypeFastPick('bungalow'); window.closeToolsDrawer();">
                 <span class="tool-icon">⚡</span>
                 <div>
@@ -659,13 +663,13 @@
               </span>
             </button>
             <div id="accordion-panel-agent" class="drawer-accordion-panel">
-              <a href="javascript:void(0)" class="drawer-tool-item" onclick="window.closeToolsDrawer(); if(window.openAgentGuide) window.openAgentGuide();" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4);">
+              <button type="button" class="drawer-tool-item" onclick="window.closeToolsDrawer(); if(window.openAgentGuide) window.openAgentGuide();" style="width: 100%; text-align: left; cursor: pointer; font-family: inherit; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4);">
                 <span class="tool-icon">💼</span>
                 <div>
                   <div style="color: #fbbf24; font-weight: 800;">Estate Agent Field Guide</div>
                   <div style="font-size:0.72rem;color:#cbd5e1;">Win listings, defense matrix &amp; scripts</div>
                 </div>
-              </a>
+              </button>
               <a href="/tools/voice-eimear" class="drawer-tool-item">
                 <span class="tool-icon">🎙️</span>
                 <div>
@@ -2963,7 +2967,8 @@ Please reply to confirm and lock in your installation date!
       return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || (container ? container.scrollTop : 0) || 0;
     }
 
-    let lastScrollY = getScrollY();
+    let lastScrollY = 0;
+    let hasInitializedScroll = false;
     let ticking = false;
     const SCROLL_DELTA_THRESHOLD = 8;
     const HERO_SUPPRESSION_THRESHOLD = 220;
@@ -3009,6 +3014,10 @@ Please reply to confirm and lock in your installation date!
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = getScrollY();
+          if (!hasInitializedScroll) {
+            lastScrollY = currentScrollY;
+            hasInitializedScroll = true;
+          }
           const delta = currentScrollY - lastScrollY;
           const docHeight = Math.max(
             document.body.scrollHeight, document.documentElement.scrollHeight,

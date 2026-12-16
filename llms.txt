@@ -1,0 +1,40 @@
+# EcoSmartHomes Ireland
+
+> 100% independent, conflict-free home energy upgrade advisory across all 32 counties in Ireland. We provide SEAI grant eligibility guidance (up to €35,000 and 100% funded Warmer Homes checks), on-site home energy and heat loss surveys, contractor quote red-line audits, and G-to-A0 BER upgrade roadmaps with zero contractor kickbacks.
+
+## Core Services & Pricing
+- [On-Site Home Energy & Heat Loss Survey (€149)](https://www.ecosmarthomes.ie/pricing): 32-county on-site diagnostic inspection, NSAI SR50-2 radiator sizing, Heat Loss Indicator (HLI) assessment, and 12-page retrofit roadmap.
+- [Independent Contractor Quote Audit (€199)](https://www.ecosmarthomes.ie/quote-auditor): Conflict-free technical and pricing review of One-Stop-Shop, heat pump, and solar PV quotes.
+- [Free Warmer Homes Scheme Checker (€0)](https://www.ecosmarthomes.ie/warmer-homes): Eligibility screening for 100% SEAI-funded insulation and heating upgrades.
+- [Book a Survey or Consultation](https://www.ecosmarthomes.ie/checkout?tier=survey&price=149): Direct booking and scheduling for independent surveys and audits.
+
+## Interactive Tools & Calculators
+- [Irish Home Digital Twin Simulator](https://www.ecosmarthomes.ie/digital-twin): Simulate fabric, heating, and solar upgrades by house archetype.
+- [SEAI Grants & BER Upgrade Matrix](https://www.ecosmarthomes.ie/ber-matrix): Compare G-to-A0 BER upgrade pathways and 2026 SEAI grant caps.
+- [BER Advisor](https://www.ecosmarthomes.ie/ber-advisor): Deep retrofit and heat pump grant stack estimator.
+- [SR50-2 Radiator & Heat Pump Sizer](https://www.ecosmarthomes.ie/radiator-sizer): Room-by-room emitter flow temperature and heat pump readiness calculator.
+- [Solar PV & Clean Export Guarantee Estimator](https://www.ecosmarthomes.ie/solar): Eircode-calibrated solar generation and export revenue modelling.
+- [Smart Meter & Battery Arbitrage Engine](https://www.ecosmarthomes.ie/battery-arbitrage): Night-rate tariff and home battery payback simulator.
+- [Carbon Tax Liability Ticker](https://www.ecosmarthomes.ie/carbon-tax): Model statutory Irish carbon tax escalator exposure to 2030.
+- [SBCI 3.55% Retrofit Loan Stacker](https://www.ecosmarthomes.ie/retrofit-loan): Low-cost green home energy loan cashflow calculator.
+- [Green Mortgage Arbitrage](https://www.ecosmarthomes.ie/green-mortgage): Compare green mortgage interest rate savings against BER upgrade targets.
+- [Contractor Quote Comparator](https://www.ecosmarthomes.ie/quote-comparator): Side-by-side quote comparison and technical checklist.
+- [Contractor Tender RFP Generator](https://www.ecosmarthomes.ie/tender-generator): Generate standardized scope-of-works tenders for installers.
+- [1-Click Retrofit Roadmap PDF](https://www.ecosmarthomes.ie/roadmap): Export a structured homeowner retrofit plan.
+
+## Regional Hubs & Guides
+- [32-County Towns Energy Hub](https://www.ecosmarthomes.ie/locations): Localised SEAI grant, climate, and retrofit guides across Ireland.
+- [Heat Pump HLI ≤ 2.0 Suitability Guide](https://www.ecosmarthomes.ie/articles/heat-pump-suitability): Technical guidance on Heat Loss Indicator thresholds.
+- [SEAI Registered Contractors Checklist](https://www.ecosmarthomes.ie/articles/seai-registered-contractors-list): How to vet SEAI-registered installers and One-Stop-Shops.
+- [FAQ & Technical Support](https://www.ecosmarthomes.ie/support/faq): Answers on grants, BER assessments, and independent surveys.
+
+## Contact
+- Website: https://www.ecosmarthomes.ie/
+- Phone / WhatsApp: +353 89 981 2266 (Mon–Fri 09:00–17:00)
+- Email: hello@ecosmarthomes.ie
+- Address: 12 Butterfield Avenue, Limerick, Ireland
+
+## Machine-Readable Agent & API Endpoints
+- [AI Manifest](https://www.ecosmarthomes.ie/ai/manifest.json): Capabilities, MCP server metadata, and Markdown endpoints.
+- [OpenAPI Specification](https://www.ecosmarthomes.ie/ai/openapi.json): Structured API schema for EcoSmartHomes advisory endpoints.
+- [Agent Skills Directory](https://www.ecosmarthomes.ie/agent-skills.html): Overview of agent-accessible retrofit advisory tools.
