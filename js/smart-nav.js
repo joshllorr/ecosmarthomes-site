@@ -3172,6 +3172,8 @@ Please reply to confirm and lock in your installation date!
 
     if (!container || !triggerBtn) return;
 
+    const fabItems = [btnWhatsApp, btnCamera, btnAoife].filter(Boolean);
+
     // Ensure FAB is active, visible, and interactive
     container.classList.remove('scroll-hidden', 'context-suppressed');
 
@@ -3179,7 +3181,11 @@ Please reply to confirm and lock in your installation date!
       container.classList.add('is-open');
       if (backdrop) backdrop.classList.add('is-active');
       triggerBtn.setAttribute('aria-expanded', 'true');
-      if (actions) actions.setAttribute('aria-hidden', 'false');
+      if (actions) {
+        actions.removeAttribute('inert');
+        actions.setAttribute('aria-hidden', 'false');
+      }
+      fabItems.forEach(item => item.setAttribute('tabindex', '0'));
       triggerHaptic(12);
     }
 
@@ -3187,7 +3193,11 @@ Please reply to confirm and lock in your installation date!
       container.classList.remove('is-open');
       if (backdrop) backdrop.classList.remove('is-active');
       triggerBtn.setAttribute('aria-expanded', 'false');
-      if (actions) actions.setAttribute('aria-hidden', 'true');
+      if (actions) {
+        actions.setAttribute('inert', '');
+        actions.setAttribute('aria-hidden', 'true');
+      }
+      fabItems.forEach(item => item.setAttribute('tabindex', '-1'));
       triggerHaptic(6);
     }
 
@@ -3545,7 +3555,7 @@ Please reply to confirm and lock in your installation date!
     }
     if (!document.querySelector('script[src*="homeowner-guide.js"]')) {
       const guideScript = document.createElement('script');
-      guideScript.src = '/js/homeowner-guide.js?v=2';
+      guideScript.src = '/js/homeowner-guide.js?v=3';
       guideScript.defer = true;
       document.head.appendChild(guideScript);
     }

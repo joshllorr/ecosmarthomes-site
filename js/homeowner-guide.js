@@ -1051,9 +1051,9 @@
         const target = document.querySelector(sel);
         if (target && !target.querySelector(`.esh-badge-${key}`)) {
           const header = target.querySelector('h2, h3, .section-title-wrapper') || target;
-          const badge = document.createElement('a');
+          const badge = document.createElement('button');
+          badge.type = 'button';
           badge.className = `esh-context-help-trigger esh-badge-${key}`;
-          badge.href = 'javascript:void(0)';
           badge.setAttribute('title', `Explain: ${sec.title}`);
           badge.innerHTML = `<span>ℹ️ Explain</span>`;
           badge.onclick = (e) => {
@@ -1074,12 +1074,12 @@
         const target = document.querySelector(sel);
         if (target && !target.querySelector(`.esh-badge-${key}`)) {
           const header = target.querySelector('h2, h3, .agent-defense-badge, .agent-step-badge, .agent-defense-header') || target;
-          const badge = document.createElement('a');
+          const badge = document.createElement('button');
+          badge.type = 'button';
           badge.className = `esh-context-help-trigger esh-badge-${key}`;
           badge.style.background = 'rgba(245, 158, 11, 0.18)';
           badge.style.borderColor = '#f59e0b';
           badge.style.color = '#fbbf24';
-          badge.href = 'javascript:void(0)';
           badge.setAttribute('title', `Agent Guide: ${sec.title}`);
           badge.innerHTML = `<span>💼 Agent Tip</span>`;
           badge.onclick = (e) => {
