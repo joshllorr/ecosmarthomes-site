@@ -8,10 +8,27 @@
   <link rel="canonical" href="https://www.ecosmarthomes.ie/quote-comparator" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/css/styles.css?v=6">
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
   <style>
+    @font-face {
+      font-family: 'Inter Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 107%;
+      ascent-override: 90%;
+      descent-override: 22%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono Fallback';
+      src: local('Consolas'), local('Courier New'), local('Liberation Mono');
+      size-adjust: 100%;
+      ascent-override: 102%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+    }
     .comparator-hero {
       padding: 40px 20px 24px 20px;
       text-align: center;
@@ -206,7 +223,7 @@
             <span style="font-size: 0.78rem; font-weight: 800; color: #ef4444; font-family: 'IBM Plex Mono', monospace;">QUOTE A (HIGH RISK)</span>
             <span class="badge-warn">⚠️ Gaps Detected</span>
           </div>
-          <h3 id="card-a-contractor" style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin: 0 0 16px 0;">Contractor A</h3>
+          <h2 id="card-a-contractor" style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin: 0 0 16px 0;">Contractor A</h2>
 
           <div class="price-row">
             <span style="color: #94a3b8;">Gross Quote Price:</span>
@@ -238,7 +255,7 @@
             <span style="font-size: 0.78rem; font-weight: 800; color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">QUOTE B (ENGINEER RECOMMENDED)</span>
             <span class="badge-ok">✓ 100% NSAI Compliant</span>
           </div>
-          <h3 id="card-b-contractor" style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin: 0 0 16px 0;">Contractor B</h3>
+          <h2 id="card-b-contractor" style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin: 0 0 16px 0;">Contractor B</h2>
 
           <div class="price-row">
             <span style="color: #94a3b8;">Gross Quote Price:</span>
@@ -270,9 +287,9 @@
       <div style="background: rgba(0, 24, 18, 0.95); border: 2px solid #34f5c5; border-radius: 18px; padding: 24px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
           <div>
-            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 900; color: #ffffff;">
+            <h2 style="margin: 0; font-size: 1.15rem; font-weight: 900; color: #ffffff;">
               ⚖️ Side-by-Side Statutory Regulatory Matrix
-            </h3>
+            </h2>
             <div style="font-size: 0.74rem; color: #34f5c5; font-family: 'IBM Plex Mono', monospace; margin-top: 2px;">
               Audited against 2026 Irish Building Regulations & NSAI SR50-2:2024 Standards
             </div>
@@ -364,7 +381,7 @@
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 1.5rem;">💬</span>
             <div>
-              <h3 style="margin: 0; font-size: 1.1rem; font-weight: 900; color: #ffffff;">1-Tap WhatsApp Contractor Negotiation Script</h3>
+              <h2 style="margin: 0; font-size: 1.1rem; font-weight: 900; color: #ffffff;">1-Tap WhatsApp Contractor Negotiation Script</h2>
               <div style="font-size: 0.74rem; color: #f59e0b; font-family: 'IBM Plex Mono', monospace;">Cites NSAI SR50-2:2024 standards & statutory SEAI grant formulas</div>
             </div>
           </div>
@@ -396,7 +413,7 @@
 
   <script src="/js/contact-form.js"></script>
   <script src="/js/calculator-data-core.js"></script>
-  <script src="/js/smart-nav.js"></script>
+  <script src="/js/smart-nav.js?v=21"></script>
   <script src="/js/quote-comparator.js"></script>
 </body>
 </html>

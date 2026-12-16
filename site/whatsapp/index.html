@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-3013797648"></script>
+  <!-- Global Tag (Deferred Loading to Protect Mobile Main-Thread TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-3013797648', {'allow_enhanced_conversions': true});
+    (function() {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-3013797648';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(loadGtag, 3500);
+      }, { once: true });
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -372,6 +388,6 @@
     }
   </script>
 
-  <script src="/js/smart-nav.js" defer></script>
+  <script src="/js/smart-nav.js?v=21" defer></script>
 </body>
 </html>

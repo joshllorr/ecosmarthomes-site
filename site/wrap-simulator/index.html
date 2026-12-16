@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-3013797648"></script>
+  <!-- Global Tag (Deferred Loading to Protect Mobile Main-Thread TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-3013797648', {'allow_enhanced_conversions': true});
+    (function() {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-3013797648';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(loadGtag, 3500);
+      }, { once: true });
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,8 +31,9 @@
   <title>External Wall Wrap & Insulation Simulator | EcoSmartHomes Ireland</title>
   <link rel="canonical" href="https://www.ecosmarthomes.ie/wrap-simulator" />
   <link rel="icon" type="image/svg+xml" href="../imgs/logo.svg" />
-  <link rel="stylesheet" href="../css/styles.css?v=2" />
-  <link rel="stylesheet" href="../css/voice-advisor.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=6" />
+  <link rel="stylesheet" href="../css/voice-advisor.css?v=12" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="../css/voice-advisor.css?v=12" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=7" />
   <style>
     :root {
@@ -123,7 +140,7 @@
 
       <!-- Before & After Photorealistic Visual Comparison Card -->
       <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 24px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.04);">
-        <h3 style="color: #003f2d; font-size: 1.3rem; margin-top: 0; margin-bottom: 8px;">Visual Transformation Preview</h3>
+        <h2 style="color: #003f2d; font-size: 1.3rem; margin-top: 0; margin-bottom: 8px;">Visual Transformation Preview</h2>
         <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 16px;">Slide to inspect the visual contrast between a 1980s pebbledash finish and a modern NSAI Agrément external wall insulation wrap.</p>
 
         <div id="before-after-container" style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; user-select: none; touch-action: pan-y; background: #00241b;">
@@ -314,6 +331,6 @@
       });
     }
   </script>
-  <script src="/js/smart-nav.js" defer></script>
+  <script src="/js/smart-nav.js?v=21" defer></script>
 </body>
 </html>

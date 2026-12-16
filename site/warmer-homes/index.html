@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-3013797648"></script>
+  <!-- Global Tag (Deferred Loading to Protect Mobile Main-Thread TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-3013797648', {'allow_enhanced_conversions': true});
+    (function() {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-3013797648';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(loadGtag, 3500);
+      }, { once: true });
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -19,15 +35,32 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="../css/styles.css?v=5">
-  <link rel="stylesheet" href="../css/style.css?v=5">
-  <link rel="stylesheet" href="/css/whatsapp-widget.css?v=11">
+  <link rel="stylesheet" href="../css/styles.css?v=6">
+  <link rel="stylesheet" href="/css/whatsapp-widget.css?v=11" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/whatsapp-widget.css?v=11" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=18">
 
   <style>
+    @font-face {
+      font-family: 'Inter Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 107%;
+      ascent-override: 90%;
+      descent-override: 22%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono Fallback';
+      src: local('Consolas'), local('Courier New'), local('Liberation Mono');
+      size-adjust: 100%;
+      ascent-override: 102%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+    }
     :root {
       --bg-dark: #001711;
       --bg-surface: #00241b;
@@ -43,7 +76,7 @@
     body {
       background-color: var(--bg-dark);
       color: var(--color-text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
@@ -913,7 +946,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">1</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Check Your Paperwork</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Check Your Paperwork</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               You will need: (a) Your Department of Social Protection (DSP) allowance letter or Fuel Allowance receipt slip, (b) proof of ownership (such as a recent Local Property Tax LPT statement), and (c) a recent electricity bill showing your MPRN.
             </p>
@@ -924,7 +957,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">2</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Fill Out the Official SEAI Application Form</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Fill Out the Official SEAI Application Form</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               Download the official 4-page SEAI Warmer Homes Scheme Application Form or submit via SEAI’s online portal. If applying on paper, your local Intreo/Social Welfare office can stamp section 3 to confirm your payment.
             </p>
@@ -935,7 +968,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">3</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">SEAI Allocates an Independent Surveyor</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">SEAI Allocates an Independent Surveyor</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               SEAI reviews your documents and assigns an official energy surveyor to visit your home. The surveyor conducts a full technical assessment and drafts the works order.
             </p>
@@ -946,7 +979,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">4</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">You Receive and Approve the Tailored Works Package</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">You Receive and Approve the Tailored Works Package</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               SEAI sends you a detailed schedule of the free works approved for your home (e.g., wrap insulation, heat pump, attic, solar). You review and sign to confirm approval.
             </p>
@@ -957,7 +990,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">5</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Approved Contractors Complete the Works</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Approved Contractors Complete the Works</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               An SEAI registered installer contacts you to schedule the installation. Works are carried out cleanly and professionally with €0 billed to you.
             </p>
@@ -968,7 +1001,7 @@
         <div class="roadmap-step-item">
           <div class="roadmap-num">6</div>
           <div>
-            <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Final Quality Inspection &amp; Updated BER Certificate</h4>
+            <h3 style="color: #ffffff; font-size: 1rem; font-weight: 800; margin: 0 0 4px 0;">Final Quality Inspection &amp; Updated BER Certificate</h3>
             <p style="color: #cbd5e1; font-size: 0.86rem; margin: 0;">
               An independent assessor completes a post-works quality audit and registers your new A or B BER energy rating on the national SEAI register.
             </p>
@@ -1154,7 +1187,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="/js/smart-nav.js?v=19"></script>
+  <script src="/js/smart-nav.js?v=21"></script>
   <script>
     // State for Eligibility Checker
     const state = {

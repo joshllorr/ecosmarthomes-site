@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-3013797648"></script>
+  <!-- Global Tag (Deferred Loading to Protect Mobile Main-Thread TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-3013797648', {'allow_enhanced_conversions': true});
+    (function() {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-3013797648';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(loadGtag, 3500);
+      }, { once: true });
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,19 +34,35 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/styles.css?v=5">
-  <link rel="stylesheet" href="/css/style.css?v=5">
-  <link rel="stylesheet" href="/css/dashboard.css">
-  <link rel="stylesheet" href="/css/whatsapp-widget.css">
+  <link rel="stylesheet" href="/css/styles.css?v=6">
+  <link rel="stylesheet" href="/css/whatsapp-widget.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/whatsapp-widget.css" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
   
   <!-- jsPDF for instant Client-Side Radiator Schedule PDF Download -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
+    @font-face {
+      font-family: 'Inter Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 107%;
+      ascent-override: 90%;
+      descent-override: 22%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono Fallback';
+      src: local('Consolas'), local('Courier New'), local('Liberation Mono');
+      size-adjust: 100%;
+      ascent-override: 102%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+    }
     :root {
       --bg-dark: #001711;
       --bg-card: #00241b;
@@ -44,7 +76,7 @@
     body {
       background-color: var(--bg-dark);
       color: #f8fafc;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
@@ -709,6 +741,6 @@
     });
   </script>
 
-  <script src="/js/smart-nav.js" defer></script>
+  <script src="/js/smart-nav.js?v=21" defer></script>
 </body>
 </html>

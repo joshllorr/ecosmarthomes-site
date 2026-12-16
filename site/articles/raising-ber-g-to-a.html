@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-3013797648"></script>
+  <!-- Global Tag (Deferred Loading to Protect Mobile Main-Thread TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-3013797648', {'allow_enhanced_conversions': true});
+    (function() {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-3013797648';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() {
+        setTimeout(loadGtag, 3500);
+      }, { once: true });
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +33,7 @@
   <!-- Harbor SEO Snippet -->
   <script data-harbor-site="nd7d6rtk4d1dcz0q1ha3ppx77x8ap9zc" src="https://outgoing-oyster-428.convex.site/api/harbor-seo.js?siteId=nd7d6rtk4d1dcz0q1ha3ppx77b8ap9zc" async></script>
   <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg" />
-  <link rel="stylesheet" href="/css/styles.css?v=2" />
+  <link rel="stylesheet" href="/css/styles.css?v=6" />
   <script src="/js/contact-form.js" defer></script>
 
   <style>
@@ -46,7 +62,7 @@
       margin: 0 0 40px 0;
       border-radius: 8px;
     }
-    .summary-box h3 {
+    .summary-box h2, .summary-box h3 {
       margin-top: 0;
       color: #003f2d;
     }
@@ -61,7 +77,7 @@
       text-align: center;
       border: 1px dashed #00a86b;
     }
-    .inline-cta h4 {
+    .inline-cta h3, .inline-cta h4 {
       color: #003f2d;
       font-size: 1.3rem;
       margin-top: 0;
@@ -99,7 +115,7 @@
       border-top: 5px solid #00a86b;
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
-    .sticky-sidebar h4 {
+    .sticky-sidebar h3, .sticky-sidebar h4 {
       color: #003f2d;
       margin-top: 0;
       font-size: 1.2rem;
@@ -295,7 +311,7 @@
   </div>
 
 <div class="summary-box">
-  <h3>Key Takeaways</h3>
+  <h2>Key Takeaways</h2>
   <ul>
   <li><strong>Order matters more than budget.</strong> Fabric first (insulation, airtightness), then heating system, then renewables. Skip the order and you overpay.</li>
   <li><strong>G-rated homes qualify for the largest grants.</strong> Up to €50,000 through SEAI's deep retrofit supports, more than any other starting BER.</li>
@@ -334,7 +350,7 @@
 <p>We've watched this play out on real jobs, including an external insulation retrofit in Bohola and another completed in Belmont. Same starting point, low BER, same first move: fix the walls before touching the heating system.</p>
 
 <div class="inline-cta">
-  <h4>Will Your Home Pass the Heat Pump Test?</h4>
+  <h3>Will Your Home Pass the Heat Pump Test?</h3>
   <p>Don't buy a heat pump until you know if your home is ready for it. Find out before you spend thousands.</p>
   <a href="/#details3">Learn About the Heat Pump Test</a>
 </div>
@@ -401,7 +417,7 @@
 <p>The Irish Building Energy Rating (BER) framework uses an official 8-band primary energy scale from G up to A0 (consolidated from the legacy 15-band sub-divisions by SEAI). Transforming a home from a G rating up to A or A0 achieves compliance with Ireland's Nearly Zero Energy Building (NZEB) zero-emission standard.</p>
 
 <div class="callout-box" style="background-color: #f0fdf4; border-left: 5px solid #10b981; padding: 20px; margin: 25px 0; border-radius: 8px;">
-  <h4 style="margin-top: 0; color: #003f2d; font-size: 1.15rem;">📐 Official Irish Part L / NZEB Compliance Criteria (A2 Standard)</h4>
+  <h3 style="margin-top: 0; color: #003f2d; font-size: 1.15rem;">📐 Official Irish Part L / NZEB Compliance Criteria (A2 Standard)</h3>
   <ul style="margin-bottom: 0; padding-left: 20px; font-size: 0.95rem; color: #166534;">
     <li><strong>Energy Performance Coefficient (EPC):</strong> ≤ 0.30 (70% reduction in primary energy compared to 2005 baseline)</li>
     <li><strong>Carbon Performance Coefficient (CPC):</strong> ≤ 0.35 (65% reduction in regulated CO₂ emissions)</li>
@@ -502,7 +518,7 @@
 </div>
 
 <aside class="sticky-sidebar">
-  <h4>Will Your Home Pass the Heat Pump Test?</h4>
+  <h3>Will Your Home Pass the Heat Pump Test?</h3>
   <p>Don't buy a heat pump until you know if your home is ready for it. Find out before you spend thousands.</p>
   <a href="/#details3" class="btn">Learn About the Heat Pump Test</a>
 </aside>
@@ -580,6 +596,6 @@
   </div>
 </footer>
 
-  <script src="/js/smart-nav.js" defer></script>
+  <script src="/js/smart-nav.js?v=21" defer></script>
 </body>
 </html>

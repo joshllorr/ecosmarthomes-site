@@ -8,10 +8,27 @@
   <link rel="canonical" href="https://www.ecosmarthomes.ie/energy-notebook" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/css/styles.css?v=6">
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
   <style>
+    @font-face {
+      font-family: 'Inter Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 107%;
+      ascent-override: 90%;
+      descent-override: 22%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono Fallback';
+      src: local('Consolas'), local('Courier New'), local('Liberation Mono');
+      size-adjust: 100%;
+      ascent-override: 102%;
+      descent-override: 27%;
+      line-gap-override: 0%;
+    }
     .notebook-container {
       max-width: 1100px;
       margin: 0 auto 50px auto;
@@ -113,7 +130,7 @@
       body {
         background: #ffffff !important;
         color: #000000 !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'Inter', 'Inter Fallback', sans-serif !important;
       }
       .top-emergency-bar, .main-nav-bar, .notebook-form-card, footer, #esh-mobile-dock, #esh-side-drawer, #esh-drawer-overlay, .btn-print-hide {
         display: none !important;
@@ -410,7 +427,7 @@
 
   <script src="/js/contact-form.js"></script>
   <script src="/js/calculator-data-core.js"></script>
-  <script src="/js/smart-nav.js"></script>
+  <script src="/js/smart-nav.js?v=21"></script>
   <script src="/js/energy-notebook.js"></script>
 </body>
 </html>

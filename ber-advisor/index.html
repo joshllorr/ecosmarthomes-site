@@ -9,12 +9,14 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"></noscript>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=6">
   <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="/css/whatsapp-widget.css">
+  <link rel="stylesheet" href="/css/whatsapp-widget.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/whatsapp-widget.css" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
   <script src="../js/energy-metrics.js"></script>
   
@@ -35,6 +37,14 @@
   </script>
   
   <style>
+    @font-face {
+      font-family: 'Inter Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+      size-adjust: 107%;
+      ascent-override: 90%;
+      descent-override: 22%;
+      line-gap-override: 0%;
+    }
     /* BER Specific Scale & Layout Styles */
     .ber-layout-grid {
       display: grid;
@@ -651,6 +661,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-  <script src="/js/smart-nav.js" defer></script>
+  <script src="/js/smart-nav.js?v=21" defer></script>
 </body>
 </html>
