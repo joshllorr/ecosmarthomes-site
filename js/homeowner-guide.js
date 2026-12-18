@@ -67,7 +67,7 @@
         { name: 'CEG Export Tariff', desc: 'Clean Export Guarantee: Irish energy suppliers pay you 21c to 24c per kWh for surplus electricity sent back to the grid.' },
         { name: 'Battery Storage', desc: 'Stores daytime solar for evening use and can charge overnight on cheap night rates (e.g. 8c–10c EV tariffs).' }
       ],
-      advice: 'Solar PV in Ireland now qualifies for 0% VAT and up to €2,100 in SEAI microgeneration grants.',
+      advice: 'Solar PV in Ireland now qualifies for 0% VAT and up to €1,800 in SEAI microgeneration grants.',
       targetSelector: '#solar-pv, #solarSection, #solarHarvestMap, #solarYield'
     },
     'ber-matrix': {

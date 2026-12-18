@@ -19,7 +19,7 @@ No sales. No commissions. No installers. Just clear, conflict-free advice that p
 Build your Carbon Tax Shield. Protect your wallet from rising levies and plan the smartest upgrade path from G/D ratings up to A-rated NZEB standards.
 
 ### 2. Grant Maximisation Planning
-Ensure you receive every euro you're entitled to through SEAI grants (€1,500 attic, €1,700 cavity, €6,500 heat pump, €2,100 solar PV).
+Ensure you receive every euro you're entitled to through SEAI grants (€1,500 attic, €1,700 cavity, €6,500 heat pump, €1,800 solar PV).
 
 ### 3. Heat Pump Readiness Test
 Pass/fail evaluation of your home's Heat Loss Indicator (HLI ≤ 2.0 W/K/m²) and radiator flow temperatures before spending thousands on hardware.

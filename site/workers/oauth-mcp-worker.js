@@ -295,7 +295,7 @@ Agent-Skills: https://ecosmarthomes.ie/agent-skills.html`;
             breakdown: {
               heat_pump: 6500,
               attic_insulation: 1500,
-              solar_pv: 2100,
+              solar_pv: 1800,
               technical_assessment: 200,
               oss_bonus: 900
             }

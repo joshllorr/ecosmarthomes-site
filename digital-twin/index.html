@@ -428,7 +428,7 @@
       <div class="twin-telemetry-hud">
         <div class="hud-stat-box">
           <div class="hud-stat-label">💶 SEAI Grants Cash</div>
-          <div class="hud-stat-value text-mint" id="hudGrantCash">€2,100</div>
+          <div class="hud-stat-value text-mint" id="hudGrantCash">€1,800</div>
           <span style="font-size: 0.7rem; color: #94a3b8;">100% Direct Rebate</span>
         </div>
 
@@ -467,7 +467,7 @@
           <span style="font-size: 1.8rem;">☀️</span>
           <div>
             <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">6kW Solar PV + 10kWh Battery</div>
-            <div style="font-size: 0.75rem; color: #34f5c5;">+€2,100 SEAI Grant · 5,970 kWh/yr Solar Harvest</div>
+            <div style="font-size: 0.75rem; color: #34f5c5;">+€1,800 SEAI Grant · 5,970 kWh/yr Solar Harvest</div>
           </div>
         </div>
         <div class="switch-pill"></div>
@@ -595,7 +595,7 @@
 
         // 1. Solar PV
         if (state.solar) {
-          totalGrants += 2100;
+          totalGrants += 1800;
           billSavings += 1250;
           equitySurge += 12000;
           berScore += 1;
@@ -753,7 +753,7 @@
         if (state.windows) selected.push('Triple Glazed Windows');
         if (state.ev) selected.push('Smart EV Charger (7c Night Rate)');
 
-        const grantCash = document.getElementById('hudGrantCash')?.innerText || '€2,100';
+        const grantCash = document.getElementById('hudGrantCash')?.innerText || '€1,800';
         const bill = document.getElementById('hudAnnualBill')?.innerText || '€3,600/yr';
 
         const upgradeList = selected.map(s => '- ' + s).join('\n');
@@ -800,7 +800,7 @@
 
         doc.setFontSize(10);
         doc.setTextColor(203, 213, 225);
-        if (state.solar) { doc.text("● 6kW Rooftop Solar PV & 10kWh Battery (+€2,100 SEAI Grant)", 25, y); y += 8; }
+        if (state.solar) { doc.text("● 6kW Rooftop Solar PV & 10kWh Battery (+€1,800 SEAI Grant)", 25, y); y += 8; }
         if (state.hp) { doc.text("● Air-to-Water Heat Pump & NSAI SR50 Sizing (+€6,500 SEAI Grant)", 25, y); y += 8; }
         if (state.insulation) { doc.text("● External Wall Insulation (EWI) Wrap & 300mm Attic (+€9,500 SEAI Grant)", 25, y); y += 8; }
         if (state.windows) { doc.text("● Acoustic Triple Glazed Windows & Airtight Membrane (+€4,000 SEAI Grant)", 25, y); y += 8; }

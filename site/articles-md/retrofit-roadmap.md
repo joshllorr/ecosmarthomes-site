@@ -34,5 +34,5 @@ Focus on reducing heat demand before sizing heating systems:
 - **Cavity Wall Insulation**: Up to €1,700
 - **External Wall Insulation**: Up to €8,000
 - **Heat Pump System**: Up to €6,500
-- **Solar PV System**: Up to €2,100
+- **Solar PV System**: Up to €1,800
 - **Total Combined Grant Value**: Up to €19,800+

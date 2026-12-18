@@ -310,7 +310,7 @@
     "category": "Solar, Batteries & Diverters",
     "question": "Solar sizing",
     "speechText": "4 to 6 kWp suits most homes. I\u2019ll check shading and pitch.",
-    "displayText": "### \u2600\ufe0f Solar PV Array Sizing\n\n\u2022 **Standard Array**: 10 to 14 panels (4.4 kWp \u2013 6.0 kWp).\n\u2022 **Annual Generation**: 4,200 to 5,500 kWh/year under Irish irradiance.\n\u2022 **Grant**: \u20ac2,100 SEAI Solar PV grant available.",
+    "displayText": "### \u2600\ufe0f Solar PV Array Sizing\n\n\u2022 **Standard Array**: 10 to 14 panels (4.4 kWp \u2013 6.0 kWp).\n\u2022 **Annual Generation**: 4,200 to 5,500 kWh/year under Irish irradiance.\n\u2022 **Grant**: \u20ac1,800 SEAI Solar PV grant available.",
     "citation": "SEAI Solar PV Scheme May 2026",
     "recommendedAction": "Solar Yield Simulator"
   },

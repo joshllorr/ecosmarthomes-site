@@ -32,5 +32,5 @@ Upgrading a G-rated home to an A-rating requires a structured, sequence-driven s
 
 ### Step 5: Solar PV Micro-Generation (B1 ➔ A2 Jump)
 - **Target**: 4.5 kWp Solar PV array + 5 kWh battery storage.
-- **SEAI Grant**: €2,100
+- **SEAI Grant**: €1,800
 - **Result**: BER A2 NZEB Rating achieved.

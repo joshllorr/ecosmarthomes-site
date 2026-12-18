@@ -259,7 +259,7 @@
         badge: 'Zero VAT',
         category: 'homeowner',
         personas: ['homeowner', 'installer'],
-        description: 'Model roof orientation, kW output, zero-VAT savings, and €2,100 SEAI grants.'
+        description: 'Model roof orientation, kW output, zero-VAT savings, and €1,800 SEAI grants.'
       },
       {
         id: 'wrap-simulator',

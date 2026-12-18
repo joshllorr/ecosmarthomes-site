@@ -184,7 +184,7 @@
     "category": "Grants & Upgrade Options",
     "question": "SEAI grants overview",
     "speechText": "There are excellent grants available \u2014 up to \u20ac35,000 for deep retrofits as of May 2026.",
-    "displayText": "### \ud83d\udcb6 May 2026 SEAI Grant Framework\n\n\u2022 **Deep Retrofit**: Up to **\u20ac35,000** for multi-measure B2/A upgrades.\n\u2022 **Individual Measures**: Heat Pump (\u20ac6,500\u2013\u20ac12,500), External Wrap (\u20ac8,000), Solar PV (\u20ac2,100), Controls (\u20ac700).",
+    "displayText": "### \ud83d\udcb6 May 2026 SEAI Grant Framework\n\n\u2022 **Deep Retrofit**: Up to **\u20ac35,000** for multi-measure B2/A upgrades.\n\u2022 **Individual Measures**: Heat Pump (\u20ac6,500\u2013\u20ac12,500), External Wrap (\u20ac8,000), Solar PV (\u20ac1,800), Controls (\u20ac700).",
     "citation": "SEAI National Retrofit Grant Scheme",
     "recommendedAction": "Explore Grants"
   },
@@ -201,8 +201,8 @@
     "id": 23,
     "category": "Grants & Upgrade Options",
     "question": "Solar grant",
-    "speechText": "Solar PV has a \u20ac2,100 grant \u2014 great for reducing bills and boosting BER.",
-    "displayText": "### \u2600\ufe0f Solar PV Grant Structure\n\n\u2022 **Grant Value**: Up to **\u20ac2,100** towards domestic solar photovoltaic arrays.\n\u2022 **Impact**: Cuts daytime electricity bills by 60% and increases BER score by 1\u20132 sub-bands.",
+    "speechText": "Solar PV has a \u20ac1,800 grant \u2014 great for reducing bills and boosting BER.",
+    "displayText": "### \u2600\ufe0f Solar PV Grant Structure\n\n\u2022 **Grant Value**: Up to **\u20ac1,800** towards domestic solar photovoltaic arrays.\n\u2022 **Impact**: Cuts daytime electricity bills by 60% and increases BER score by 1\u20132 sub-bands.",
     "citation": "SEAI Domestic Solar PV Scheme",
     "recommendedAction": "Solar Yield Tool"
   },

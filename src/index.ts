@@ -562,7 +562,7 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
           {
             slug: "articles/solar-pv-clean-export",
             title: "Solar PV & Clean Export Guarantee: Monetising Microgeneration in Ireland",
-            summary: "How to size your residential rooftop solar PV system, secure the €2,100 SEAI grant, and earn up to 24c/kWh exporting excess electricity back to the grid.",
+            summary: "How to size your residential rooftop solar PV system, secure the €1,800 SEAI grant, and earn up to 24c/kWh exporting excess electricity back to the grid.",
             date: "April 20, 2026",
             category: "Solar PV",
             tags: ["Solar PV", "SEAI Grants", "BER Rating"],

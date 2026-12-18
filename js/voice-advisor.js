@@ -647,7 +647,7 @@
     </div>
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">Solar PV + Battery Storage</strong>
-      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">€2,100 Grant + 24c/kWh Export</span>
+      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">€1,800 Grant + 24c/kWh Export</span>
       <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Cuts electricity bills by 60% with day/night arbitrage.</p>
     </div>
     <div class="grant-card">

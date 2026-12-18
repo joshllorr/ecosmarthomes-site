@@ -291,8 +291,8 @@
     "id": 33,
     "category": "Solar PV & Batteries",
     "question": "What's the solar grant now?",
-    "speechText": "\u20ac2,100 as of May 2026.",
-    "displayText": "### \ud83d\udcb6 Solar PV Grant (May 2026)\n\n\u2022 **Grant**: \u20ac2,100 towards domestic rooftop solar installation.",
+    "speechText": "\u20ac1,800 as of May 2026.",
+    "displayText": "### \ud83d\udcb6 Solar PV Grant (May 2026)\n\n\u2022 **Grant**: \u20ac1,800 towards domestic rooftop solar installation.",
     "citation": "SEAI Solar Grant Schedule",
     "recommendedAction": "Check Solar Grants"
   },
