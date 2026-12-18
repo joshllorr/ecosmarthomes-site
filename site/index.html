@@ -151,6 +151,22 @@
               "@type": "Answer",
               "text": "You can request a free 10-minute callback directly on ecosmarthomes.ie, or call or WhatsApp Joe directly on 089 981 2266 (Mon-Fri 09:00-17:00)."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the €149 On-Site Home Energy & Heat Loss Survey?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our €149 on-site survey covers all 32 counties and includes a full fabric and attic thermal bypass inspection, Heat Loss Indicator (HLI) heat pump readiness check, room-by-room NSAI SR50-2 radiator sizing, SEAI grant eligibility calculation, and a 12-page conflict-free retrofit roadmap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use an SEAI One-Stop-Shop or claim individual SEAI grants?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An SEAI One-Stop-Shop manages whole-house B2+ deep retrofits and deducts grants upfront, while individual SEAI grants let you hire separate SEAI-registered contractors for attic insulation, cavity wall pumping, solar PV, or heat pumps—often saving €3,000 to €8,000 in project management margins when you only need 2 or 3 measures."
+            }
           }
         ]
       }
@@ -651,6 +667,75 @@
         gap: 0;
       }
     }
+    .hero-quick-links {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin: 0 auto 24px auto;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .home-faq-section {
+      background: #001711;
+      border-top: 1px solid rgba(52, 245, 197, 0.16);
+      padding: 68px 20px;
+    }
+    .home-faq-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .home-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .home-faq-item {
+      background: rgba(0, 36, 27, 0.72);
+      border: 1px solid rgba(52, 245, 197, 0.22);
+      border-radius: 14px;
+      padding: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .home-faq-item[open] {
+      border-color: rgba(52, 245, 197, 0.5);
+      background: rgba(0, 36, 27, 0.92);
+    }
+    .home-faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      line-height: 1.4;
+    }
+    .home-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .home-faq-item summary::after {
+      content: "+";
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #34f5c5;
+      flex-shrink: 0;
+    }
+    .home-faq-item[open] summary::after {
+      content: "−";
+    }
+    .home-faq-answer {
+      padding: 0 22px 18px 22px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .home-faq-answer p {
+      margin: 0;
+    }
   </style>
 
   <script src="js/contact-form.js" defer></script>
@@ -880,35 +965,34 @@
         </span>
       </div>
 
-      <!-- Secondary Horizontal Swipeable Ticker Row -->
-      <div class="hero-secondary-badge-row" role="region" aria-label="Key Energy Advisory Highlights">
-        <a href="/warmer-homes" class="badge-pill" style="background: rgba(16, 185, 129, 0.16); border: 1.5px solid #10b981; color: #34f5c5; font-weight: 800;">
-          ❤️ 100% Free Warmer Homes (€0 Cost)
-        </a>
-        <a href="/green-mortgage" class="badge-pill" style="background: rgba(52, 245, 197, 0.1); border: 1px solid rgba(52, 245, 197, 0.3); color: #6ee7b7;">
-          💼 3.45% Green Mortgage Slasher
-        </a>
-        <a href="/solar" class="badge-pill" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #fcd34d;">
-          ⚡ 24c/kWh Clean Export (CEG)
-        </a>
-        <a href="/ber-advisor" class="badge-pill" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd;">
-          💶 Up to €35,000 SEAI Grants
-        </a>
-        <a href="/quote-auditor" class="badge-pill" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #d8b4fe;">
-          🛡️ AI Quote Red-Liner
-        </a>
-      </div>
-
       <h1 class="hero-h1">
         Independent SEAI Grant Advice, Home Energy Surveys &amp; Quote Audits in Ireland.
       </h1>
 
-      <p class="hero-sub">
+      <p class="hero-sub" style="margin-bottom: 24px;">
         Cut heating bills, unlock up to €35,000 in SEAI grants, and avoid overpriced heat pump or solar quotes. 100% independent engineering advice across all 32 counties — zero contractor commissions.
       </p>
 
+      <div class="hero-cta-row" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
+        <a href="#free-callback-section" onclick="const el=document.getElementById('free-callback-section'); if(el){el.scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('cf-name')?.focus(), 450); return false;}" class="btn-hero-primary">
+          📞 Request Free 10-Min Callback →
+        </a>
+        <a href="https://wa.me/353899812266?text=Hi%20Joe%2C%20I%27d%20like%20independent%20advice%20on%20SEAI%20grants%20and%20home%20energy%20upgrades." target="_blank" rel="noopener" class="btn-hero-secondary" style="background: #25D366; color: #00241b; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);">
+          💬 WhatsApp Joe (089 981 2266)
+        </a>
+        <a href="/pricing" class="btn-hero-ghost-secondary">
+          ⭐ View Pricing &amp; Surveys →
+        </a>
+      </div>
+
+      <p class="hero-quick-links">
+        <a href="#heroGrantSimulator" onclick="const el=document.getElementById('heroGrantSimulator'); if(el){el.scrollIntoView({behavior:'smooth'}); return false;}" style="color: #34f5c5; font-weight: 700; text-decoration: underline;">Calculate SEAI grants below ↓</a>
+        <span style="margin: 0 6px; color: #64748b;">·</span>
+        <a href="/warmer-homes" style="color: #cbd5e1; font-weight: 600; text-decoration: underline;">Check 100% Free Warmer Homes (€0) →</a>
+      </p>
+
       <!-- 🚀 1-CLICK DAFT.IE & EIRCODE PROPERTY AUDITOR HERO SCANNER -->
-      <div class="hero-scanner-card" style="background: rgba(0, 24, 18, 0.85); border: 2px solid #34f5c5; border-radius: 20px; padding: 20px; margin: 24px auto 36px auto; max-width: 780px; box-shadow: 0 10px 40px rgba(52, 245, 197, 0.25);">
+      <div class="hero-scanner-card" style="background: rgba(0, 24, 18, 0.85); border: 2px solid #34f5c5; border-radius: 20px; padding: 20px; margin: 0 auto 36px auto; max-width: 780px; box-shadow: 0 10px 40px rgba(52, 245, 197, 0.25);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
           <span style="font-size: 0.8rem; font-weight: 800; color: #34f5c5; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.04em;">
             🚀 1-Click Daft.ie & Eircode Grant Unpacker
@@ -983,18 +1067,6 @@
         </div>
 
         <div id="prop-audit-results" style="display: none; margin-top: 20px;"></div>
-      </div>
-
-      <div class="hero-cta-row" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
-        <a href="#free-callback-section" onclick="const el=document.getElementById('free-callback-section'); if(el){el.scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('cf-name')?.focus(), 450); return false;}" class="btn-hero-primary">
-          📞 Request Free 10-Min Callback →
-        </a>
-        <a href="https://wa.me/353899812266?text=Hi%20Joe%2C%20I%27d%20like%20independent%20advice%20on%20SEAI%20grants%20and%20home%20energy%20upgrades." target="_blank" rel="noopener" class="btn-hero-secondary" style="background: #25D366; color: #00241b; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);">
-          💬 WhatsApp Joe (089 981 2266)
-        </a>
-        <a href="/pricing" class="btn-hero-ghost-secondary">
-          ⭐ View Pricing &amp; Surveys →
-        </a>
       </div>
 
       
@@ -3684,6 +3756,75 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
 <!-- ========================================================================= -->
 <!-- END #system-view-container                                                -->
 <!-- ========================================================================= -->
+
+  <section id="home-faq" class="home-faq-section" aria-label="Frequently Asked Questions">
+    <div class="home-faq-inner">
+      <div style="text-align: center;">
+        <span style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 800; color: #34f5c5; background: rgba(52, 245, 197, 0.12); border: 1px solid rgba(52, 245, 197, 0.35); border-radius: 9999px; padding: 5px 14px; text-transform: uppercase;">
+          Homeowner FAQ
+        </span>
+        <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.25rem); font-weight: 900; color: #ffffff; margin: 14px 0 10px 0; line-height: 1.2;">
+          Frequently Asked Questions About SEAI Grants &amp; Independent Surveys
+        </h2>
+        <p style="color: #94a3b8; font-size: 0.96rem; max-width: 660px; margin: 0 auto; line-height: 1.6;">
+          Clear, conflict-free answers before you commit to a heat pump, insulation contractor, or One-Stop-Shop quote.
+        </p>
+      </div>
+
+      <div class="home-faq-list">
+        <details class="home-faq-item" open>
+          <summary>How much can I claim in SEAI home energy grants in Ireland?</summary>
+          <div class="home-faq-answer">
+            <p>Eligible Irish homeowners can claim up to €35,000 in direct SEAI grants across heat pumps (up to €12,500), external wall insulation (up to €8,000), attic insulation, and solar PV (€1,800), or 100% funded upgrades through the Warmer Homes Scheme.</p>
+          </div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary>How is EcoSmartHomes different from a contractor or One-Stop-Shop?</summary>
+          <div class="home-faq-answer">
+            <p>EcoSmartHomes is 100% independent and conflict-free. We do not sell boilers, heat pumps, or solar hardware and take zero contractor commissions, so our survey and quote audit protects your budget.</p>
+          </div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary>Can I qualify for the 100% free SEAI Warmer Homes Scheme?</summary>
+          <div class="home-faq-answer">
+            <p>If you own and live in your home built before 2006 and receive qualifying Department of Social Protection payments such as Fuel Allowance, Working Family Payment, or Carer's Allowance, you may qualify for €0 funded insulation and heating upgrades.</p>
+          </div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary>How do I book a free callback or an independent energy survey?</summary>
+          <div class="home-faq-answer">
+            <p>You can request a free 10-minute callback directly on ecosmarthomes.ie, or call or WhatsApp Joe directly on 089 981 2266 (Mon-Fri 09:00-17:00).</p>
+          </div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary>What is included in the €149 On-Site Home Energy &amp; Heat Loss Survey?</summary>
+          <div class="home-faq-answer">
+            <p>Our €149 on-site survey covers all 32 counties and includes a full fabric and attic thermal bypass inspection, Heat Loss Indicator (HLI) heat pump readiness check, room-by-room NSAI SR50-2 radiator sizing, SEAI grant eligibility calculation, and a 12-page conflict-free retrofit roadmap.</p>
+          </div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary>Should I use an SEAI One-Stop-Shop or claim individual SEAI grants?</summary>
+          <div class="home-faq-answer">
+            <p>An SEAI One-Stop-Shop manages whole-house B2+ deep retrofits and deducts grants upfront, while individual SEAI grants let you hire separate SEAI-registered contractors for attic insulation, cavity wall pumping, solar PV, or heat pumps—often saving €3,000 to €8,000 in project management margins when you only need 2 or 3 measures.</p>
+          </div>
+        </details>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px;">
+        <a href="/support/faq" style="background: rgba(52, 245, 197, 0.14); border: 1px solid rgba(52, 245, 197, 0.4); color: #34f5c5; font-weight: 800; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 0.9rem;">
+          Browse Full FAQ &amp; Technical Support →
+        </a>
+        <a href="#free-callback-section" onclick="const el=document.getElementById('free-callback-section'); if(el){el.scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('cf-name')?.focus(), 450); return false;}" style="background: #f59e0b; color: #00241b; font-weight: 900; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 0.9rem;">
+          Ask Joe Directly →
+        </a>
+      </div>
+    </div>
+  </section>
   </main>
 
   
