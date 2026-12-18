@@ -42,53 +42,59 @@
         "@type": "ItemList",
         "@id": "https://www.ecosmarthomes.ie/articles#itemlist",
         "name": "EcoSmartHomes Ireland Retrofit & SEAI Grant Guides",
-        "numberOfItems": 8,
+        "numberOfItems": 9,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://www.ecosmarthomes.ie/articles/identifying-thermal-bypass-attic-insulation",
+            "name": "Identifying Thermal Bypass: Where Your Attic Insulation Is Failing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "url": "https://www.ecosmarthomes.ie/articles/heat-pump-suitability",
             "name": "Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "url": "https://www.ecosmarthomes.ie/articles/seai-grants-2026-guide",
             "name": "May 2026 SEAI Grants Complete Master Guide (€50,000 Total Funding)"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "url": "https://www.ecosmarthomes.ie/articles/raising-ber-g-to-a",
             "name": "Raising BER G to A0: The Definitive Irish Deep Retrofit Guide"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "url": "https://www.ecosmarthomes.ie/articles/retrofit-roadmap",
             "name": "Complete Irish Home Retrofit Roadmap 2026: Order of Works"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
             "url": "https://www.ecosmarthomes.ie/articles/solar-pv-clean-export",
             "name": "Solar PV & Clean Export Guarantee: Monetising Microgeneration in Ireland"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "url": "https://www.ecosmarthomes.ie/articles/carbon-tax-2026",
             "name": "Carbon Tax 2026: Protect Your Home from Rising Fuel Levies"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 8,
             "url": "https://www.ecosmarthomes.ie/articles/seai-registered-contractors-list",
             "name": "SEAI Registered Contractors List Ireland (2026): How to Verify"
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 9,
             "url": "https://www.ecosmarthomes.ie/warmer-homes",
             "name": "SEAI Warmer Homes Scheme: 100% Free Upgrades for Pensions & Social Welfare"
           }
@@ -393,6 +399,7 @@
   <!-- Tag Filter Bar -->
   <div id="tag-filter" class="tag-filter-bar">
     <button class="tag-filter-btn active" data-tag="">All</button>
+    <button class="tag-filter-btn" data-tag="Attic Insulation">Attic Insulation</button>
     <button class="tag-filter-btn" data-tag="BER Rating">BER Rating</button>
     <button class="tag-filter-btn" data-tag="Retrofit Roadmap">Retrofit Roadmap</button>
     <button class="tag-filter-btn" data-tag="SEAI Grants">SEAI Grants</button>
@@ -412,6 +419,20 @@
 
   <!-- Pre-rendered Canonical Articles Grid (enhanced dynamically when live feed is available) -->
   <div id="articles" class="articles-grid">
+    <article class="article-card">
+      <img src="/imgs/logo.svg" alt="Identifying Thermal Bypass: Where Your Attic Insulation Is Failing" class="article-hero-img">
+      <h2><a href="/articles/identifying-thermal-bypass-attic-insulation">Identifying Thermal Bypass: Where Your Attic Insulation Is Failing</a></h2>
+      <p style="color:#555; font-size:0.95rem; margin-bottom:12px; line-height:1.5;">How air moving through insulation renders 300mm of glass wool ineffective without airtight membranes, eaves wind baffles, and cavity wall-head sealing.</p>
+      <div class="meta">Published: December 18, 2026</div>
+      <div class="tags">
+        <span class="tag-badge" onclick="filterByTag('Attic Insulation')">Attic Insulation</span>
+        <span class="tag-badge" onclick="filterByTag('SEAI Grants')">SEAI Grants</span>
+        <span class="tag-badge" onclick="filterByTag('Retrofit Roadmap')">Retrofit Roadmap</span>
+        <span class="tag-badge" onclick="filterByTag('BER Rating')">BER Rating</span>
+      </div>
+      <a href="/articles/identifying-thermal-bypass-attic-insulation" style="color:#00a86b; font-weight:700; text-decoration:none; margin-top:auto; font-size: 0.95rem;">Read Article →</a>
+    </article>
+
     <article class="article-card">
       <img src="/imgs/logo.svg" alt="Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test" class="article-hero-img">
       <h2><a href="/articles/heat-pump-suitability">Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test</a></h2>
@@ -576,6 +597,17 @@
 
 <script>
 const STATIC_ARTICLES = [
+  {
+    slug: "articles/identifying-thermal-bypass-attic-insulation",
+    url: "/articles/identifying-thermal-bypass-attic-insulation",
+    title: "Identifying Thermal Bypass: Where Your Attic Insulation Is Failing",
+    summary: "How air moving through insulation renders 300mm of glass wool ineffective without airtight membranes, eaves wind baffles, and cavity wall-head sealing.",
+    date: "December 18, 2026",
+    category: "Attic Insulation",
+    tags: ["Attic Insulation", "SEAI Grants", "Retrofit Roadmap", "BER Rating"],
+    hero: "/imgs/logo.svg",
+    author: "Joe H. (B.Sc. Energy Engineering)"
+  },
   {
     slug: "articles/heat-pump-suitability",
     title: "Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test",

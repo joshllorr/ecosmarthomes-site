@@ -25,6 +25,7 @@
 ## Regional Hubs & Guides
 - [32-County Towns Energy Hub](https://www.ecosmarthomes.ie/locations): Localised SEAI grant, climate, and retrofit guides across Ireland.
 - [Heat Pump HLI ≤ 2.0 Suitability Guide](https://www.ecosmarthomes.ie/articles/heat-pump-suitability): Technical guidance on Heat Loss Indicator thresholds.
+- [Identifying Attic Thermal Bypass & Insulation Failure](https://www.ecosmarthomes.ie/articles/identifying-thermal-bypass-attic-insulation): Why wind-washing and missing airtight membranes ruin 300mm attic wool, plus SEAI contractor checklist.
 - [SEAI Registered Contractors Checklist](https://www.ecosmarthomes.ie/articles/seai-registered-contractors-list): How to vet SEAI-registered installers and One-Stop-Shops.
 - [FAQ & Technical Support](https://www.ecosmarthomes.ie/support/faq): Answers on grants, BER assessments, and independent surveys.
 

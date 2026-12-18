@@ -509,6 +509,17 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
         // 2. Canonical seed articles
         const seedArticles = [
           {
+            slug: "articles/identifying-thermal-bypass-attic-insulation",
+            url: "/articles/identifying-thermal-bypass-attic-insulation",
+            title: "Identifying Thermal Bypass: Where Your Attic Insulation Is Failing",
+            summary: "How air moving through insulation renders 300mm of glass wool ineffective without airtight membranes, eaves wind baffles, and cavity wall-head sealing.",
+            date: "December 18, 2026",
+            category: "Attic Insulation",
+            tags: ["Attic Insulation", "SEAI Grants", "Retrofit Roadmap", "BER Rating"],
+            hero: "/imgs/logo.svg",
+            author: "Joe H. (B.Sc. Energy Engineering)"
+          },
+          {
             slug: "articles/heat-pump-suitability",
             title: "Air-to-Water Heat Pump Suitability: Passing the HLI ≤ 2.0 Test",
             summary: "What Irish homeowners must check before applying for the €12,500 SEAI heat pump grant: Heat Loss Indicator (HLI) thresholds, radiator sizing, and fabric-first rules.",
