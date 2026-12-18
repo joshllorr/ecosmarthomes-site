@@ -736,6 +736,91 @@
     .home-faq-answer p {
       margin: 0;
     }
+    .trust-credentials-strip {
+      max-width: 1100px;
+      margin: 0 auto 28px auto;
+      padding: 0 20px;
+    }
+    .trust-credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .trust-credential-card {
+      background: rgba(0, 36, 27, 0.78);
+      border: 1px solid rgba(52, 245, 197, 0.24);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grant-value-section {
+      background: linear-gradient(180deg, #00241b 0%, #001711 100%);
+      border-top: 1px solid rgba(52, 245, 197, 0.16);
+      padding: 68px 20px;
+    }
+    .grant-value-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .grant-value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .grant-value-card {
+      background: rgba(0, 20, 15, 0.88);
+      border: 1px solid rgba(52, 245, 197, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .grant-value-card:hover {
+      border-color: #34f5c5;
+      transform: translateY(-2px);
+    }
+    .grant-value-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .grant-value-amount {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #34f5c5;
+      white-space: nowrap;
+    }
+    .grant-vat-pill {
+      display: inline-block;
+      width: fit-content;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(52, 245, 197, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 245, 197, 0.28);
+    }
+    .independent-edge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .independent-edge-card {
+      background: rgba(0, 36, 27, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+    }
   </style>
 
   <script src="js/contact-form.js" defer></script>
@@ -1287,6 +1372,27 @@
           <div style="font-size: 0.95rem; font-weight: 800; color: #ffffff;">Eircode Solar Geocoding</div>
           <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">980+ kWh/kWp regional yield</div>
         </a>
+      </div>
+    </section>
+
+    <section id="trust-credentials-bar" class="trust-credentials-strip" aria-label="Independent Engineering Standards and Credentials">
+      <div class="trust-credentials-grid">
+        <div class="trust-credential-card">
+          <strong style="color: #ffffff; font-size: 0.94rem;">🎓 B.Sc. Energy Engineering Led</strong>
+          <span style="color: #cbd5e1; font-size: 0.82rem; line-height: 1.45;">Direct advice from Joe H. — never a commissioned call-centre sales script.</span>
+        </div>
+        <div class="trust-credential-card">
+          <strong style="color: #34f5c5; font-size: 0.94rem;">🛡️ 0% Installer Kickbacks</strong>
+          <span style="color: #cbd5e1; font-size: 0.82rem; line-height: 1.45;">We don't sell heat pumps, wrap, or solar panels. Every quote review works solely for you.</span>
+        </div>
+        <div class="trust-credential-card">
+          <strong style="color: #ffffff; font-size: 0.94rem;">📐 DEAP 4.2.2 · NSAI SR50-2 &amp; S.R. 54</strong>
+          <span style="color: #cbd5e1; font-size: 0.82rem; line-height: 1.45;">Technical HLI ≤ 2.0 heat loss checks, radiator sizing &amp; attic thermal bypass audits.</span>
+        </div>
+        <div class="trust-credential-card">
+          <strong style="color: #fbbf24; font-size: 0.94rem;">📍 All 32 Irish Counties</strong>
+          <span style="color: #cbd5e1; font-size: 0.82rem; line-height: 1.45;">Limerick-based advisory offering on-site surveys (€149) and nationwide quote audits (€199).</span>
+        </div>
       </div>
     </section>
 
@@ -3756,6 +3862,126 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
 <!-- ========================================================================= -->
 <!-- END #system-view-container                                                -->
 <!-- ========================================================================= -->
+
+  <section id="seai-grants-value-props" class="grant-value-section" aria-label="2026 SEAI Grant Breakdown and Independent Advisory Value">
+    <div class="grant-value-inner">
+      <div style="text-align: center;">
+        <span style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 800; color: #34f5c5; background: rgba(52, 245, 197, 0.12); border: 1px solid rgba(52, 245, 197, 0.35); border-radius: 9999px; padding: 5px 14px; text-transform: uppercase;">
+          2026 SEAI Grant Schedule · Conflict-Free Breakdown
+        </span>
+        <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 900; color: #ffffff; margin: 14px 0 10px 0; line-height: 1.2;">
+          2026 SEAI Home Energy Grants at a Glance — And the Catches Installers Skip
+        </h2>
+        <p style="color: #cbd5e1; font-size: 0.96rem; max-width: 760px; margin: 0 auto; line-height: 1.6;">
+          Grant caps are only half the story. Passing HLI ≤ 2.0, stopping attic wind-washing, and checking quote markups decide whether your retrofit actually cuts winter heating bills.
+        </p>
+      </div>
+
+      <div class="grant-value-grid">
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Air-to-Water Heat Pump</h3>
+            <span class="grant-value-amount">Up to €12,500</span>
+          </div>
+          <span class="grant-vat-pill">0% VAT · Built pre-2021</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            Requires verified <strong>HLI ≤ 2.0</strong> and room-by-room NSAI SR50-2 radiator sizing at 40°C–45°C flow.
+          </p>
+          <a href="/articles/heat-pump-suitability" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Check HLI ≤ 2.0 Eligibility →</a>
+        </div>
+
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">External Wall Insulation (Wrap)</h3>
+            <span class="grant-value-amount">Up to €8,000</span>
+          </div>
+          <span class="grant-vat-pill">13.5% VAT · Solid / Hollow Block</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            Second wall grants are permitted in 2026; always verify window reveal detailing and wall ventilation specs on quotes.
+          </p>
+          <a href="/articles/seai-grants-2026-guide" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">View Full 2026 Grant Caps →</a>
+        </div>
+
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Attic Insulation (300mm)</h3>
+            <span class="grant-value-amount">€2,000–€2,500</span>
+          </div>
+          <span class="grant-vat-pill">13.5% VAT · U ≤ 0.13 W/m²K</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            300mm glass wool fails in windy roofs without eaves wind baffles, airtight downlight hoods &amp; draught-stripped hatches.
+          </p>
+          <a href="/articles/identifying-thermal-bypass-attic-insulation" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Spot Attic Thermal Bypass →</a>
+        </div>
+
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Cavity Wall Bead Pumping</h3>
+            <span class="grant-value-amount">€1,700–€1,800</span>
+          </div>
+          <span class="grant-vat-pill">13.5% VAT · Built pre-2011</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            Confirm bonded bead fill reaches full wall-plate height and the cavity head is capped cleanly at the attic junction.
+          </p>
+          <a href="/articles/identifying-thermal-bypass-attic-insulation" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Check Cavity-to-Attic Junction →</a>
+        </div>
+
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Rooftop Solar PV</h3>
+            <span class="grant-value-amount">Up to €1,800</span>
+          </div>
+          <span class="grant-vat-pill">0% VAT · Up to 24c/kWh CEG</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            Avoid oversized battery bundles; size your kWp array to your real Eircode solar yield and smart night-rate tariff.
+          </p>
+          <a href="/solar" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Model Eircode Solar Payback →</a>
+        </div>
+
+        <div class="grant-value-card">
+          <div class="grant-value-top">
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">SEAI Warmer Homes Scheme</h3>
+            <span class="grant-value-amount">100% Free (€0)</span>
+          </div>
+          <span class="grant-vat-pill">€0 Outlay · Pre-2006 Homes</span>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+            Qualifying Fuel Allowance, Working Family, Carer &amp; Disability recipients should check €0 funding before paying privately.
+          </p>
+          <a href="/warmer-homes" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Check Free Eligibility →</a>
+        </div>
+      </div>
+
+      <div class="independent-edge-grid">
+        <div class="independent-edge-card">
+          <h3 style="margin: 0 0 6px 0; font-size: 0.98rem; font-weight: 900; color: #fbbf24;">1. Red-Line Hidden Markups (€1,500–€8,000)</h3>
+          <p style="margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55;">
+            Compare turnkey One-Stop-Shop margins against hiring 2–3 SEAI-registered trades directly before locking in your budget.
+          </p>
+        </div>
+        <div class="independent-edge-card">
+          <h3 style="margin: 0 0 6px 0; font-size: 0.98rem; font-weight: 900; color: #34f5c5;">2. Prevent Grant Rejection &amp; Cold Rooms</h3>
+          <p style="margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55;">
+            Verify HLI ≤ 2.0 compliance, SR50-2 radiator output, and attic airtightness <em>before</em> paying a contractor deposit.
+          </p>
+        </div>
+        <div class="independent-edge-card">
+          <h3 style="margin: 0 0 6px 0; font-size: 0.98rem; font-weight: 900; color: #ffffff;">3. Verify Every SEAI Contractor</h3>
+          <p style="margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55;">
+            Check exact measure-specific SEAI registration, tax clearance, and NSAI S.R. 54 scope of works in writing.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px;">
+        <a href="/pricing" style="background: #10b981; color: #00241b; font-weight: 900; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-size: 0.92rem;">
+          Compare €149 Survey &amp; €199 Quote Audit →
+        </a>
+        <a href="/articles/seai-registered-contractors-list" style="background: rgba(52, 245, 197, 0.14); border: 1px solid rgba(52, 245, 197, 0.4); color: #34f5c5; font-weight: 800; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-size: 0.92rem;">
+          SEAI Contractor Verification Checklist →
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section id="home-faq" class="home-faq-section" aria-label="Frequently Asked Questions">
     <div class="home-faq-inner">
