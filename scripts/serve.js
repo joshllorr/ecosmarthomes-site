@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 8080;
@@ -62,7 +63,45 @@ function resolveCandidate(urlPath) {
   return null;
 }
 
-const server = http.createServer((req, res) => {
+let eircodeHandlerPromise = null;
+function getEircodeHandler() {
+  if (!eircodeHandlerPromise) {
+    const handlerPath = path.join(ROOT, 'api', 'eircode-lookup.js');
+    eircodeHandlerPromise = import(pathToFileURL(handlerPath).href).then(m => m.default);
+  }
+  return eircodeHandlerPromise;
+}
+
+const server = http.createServer(async (req, res) => {
+  const reqUrl = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+  if (reqUrl.pathname === '/api/eircode-lookup') {
+    try {
+      const handler = await getEircodeHandler();
+      const query = Object.fromEntries(reqUrl.searchParams.entries());
+      const vercelReq = { method: req.method, query, headers: req.headers, url: req.url };
+      let statusCode = 200;
+      const vercelRes = {
+        setHeader(k, v) { res.setHeader(k, v); return vercelRes; },
+        status(code) { statusCode = code; return vercelRes; },
+        json(obj) {
+          if (!res.headersSent) res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(obj));
+          return vercelRes;
+        },
+        end(body) {
+          if (!res.headersSent) res.writeHead(statusCode);
+          res.end(body);
+          return vercelRes;
+        }
+      };
+      await handler(vercelReq, vercelRes);
+    } catch (err) {
+      if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, errorCode: 'LOCAL_API_ERROR', message: String(err && err.message || err) }));
+    }
+    return;
+  }
+
   const filePath = resolveCandidate(req.url || '/');
   if (!filePath) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

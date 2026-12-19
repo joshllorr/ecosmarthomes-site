@@ -38,7 +38,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/styles.css?v=6">
+  <link rel="stylesheet" href="/css/styles.css?v=8">
   <link rel="stylesheet" href="/css/whatsapp-widget.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/css/whatsapp-widget.css" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
@@ -182,8 +182,8 @@
 
     <!-- Search Box -->
     <div class="scanner-search-box">
-      <input type="text" id="prop-audit-input" class="scanner-search-input" placeholder="Paste Daft.ie URL or Eircode (e.g. P17 XY12)..." onkeydown="if(event.key==='Enter') window.runPropertyAudit()" />
-      <button type="button" class="scanner-search-btn" onclick="window.runPropertyAudit()">
+      <input type="text" id="prop-audit-input" class="scanner-search-input" placeholder="Enter Eircode (e.g. V94 HN2T), Irish address, or Daft.ie link..." onkeydown="if(event.key==='Enter') window.runPropertyAudit()" />
+      <button type="button" class="scanner-search-btn btn-scanner-audit" onclick="window.runPropertyAudit()">
         <span>⚡ AUDIT</span>
       </button>
     </div>
@@ -204,6 +204,7 @@
 
   <script src="/js/calculator-data-core.js" defer></script>
   <script src="/js/smart-nav.js?v=21" defer></script>
-  <script src="/js/property-auditor.js" defer></script>
+  <script src="/js/seai-benchmarks.js?v=1" defer></script>
+  <script src="/js/property-auditor.js?v=16" defer></script>
 </body>
 </html>

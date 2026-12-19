@@ -38,7 +38,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/styles.css?v=6">
+  <link rel="stylesheet" href="/css/styles.css?v=8">
   <link rel="stylesheet" href="/css/whatsapp-widget.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/css/whatsapp-widget.css" /></noscript>
   <link rel="stylesheet" href="/css/smart-nav.css?v=7">
@@ -444,6 +444,17 @@
         <div id="satellite-scan-status" style="margin-top: 8px; font-size: 0.82rem; color: #6ee7b7; font-weight: 600; font-family: 'IBM Plex Mono', monospace;">
           🛰️ High-Resolution Irish Solar Mesh Active · Orientation: 32° South
         </div>
+        <div id="seai-solar-benchmark-strip" style="margin-top: 14px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 245, 197, 0.3); border-radius: 12px; padding: 12px 16px; display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem;">
+          <div style="color: #a7f3d0; font-weight: 700;">
+            <span id="seai-solar-badge" style="font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; background: #003f2d; color: #34f5c5; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(52,245,197,0.4); margin-right: 6px;">SEAI REGISTER</span>
+            <span id="seai-solar-summary">Loading county Solar PV benchmarks…</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: #e2e8f0;">
+            <span>Median Output: <strong id="seai-solar-output" style="color: #34f5c5;">—</strong></span>
+            <span>Median Array: <strong id="seai-solar-array" style="color: #ffffff;">—</strong></span>
+            <span>Battery Share: <strong id="seai-solar-battery" style="color: #38bdf8;">—</strong></span>
+          </div>
+        </div>
       </div>
 
       <div class="solar-main-grid">
@@ -496,14 +507,32 @@
             <div>
               <label for="solar-county-select" style="display: block; font-weight: 700; color: #94a3b8; font-size: 0.8rem; margin-bottom: 6px;">County / Micro-Climate:</label>
               <select id="solar-county-select" aria-label="Select your county" style="width: 100%; padding: 10px; background: #001711; color: #ffffff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 0.9rem;">
-                <option value="Limerick" selected>Limerick (980 kWh/kWp)</option>
-                <option value="Dublin">Dublin (1,005 kWh/kWp)</option>
+                <option value="Carlow">Carlow (1,015 kWh/kWp)</option>
+                <option value="Cavan">Cavan (950 kWh/kWp)</option>
+                <option value="Clare">Clare (970 kWh/kWp)</option>
                 <option value="Cork">Cork (1,025 kWh/kWp)</option>
-                <option value="Wexford">Wexford (1,060 kWh/kWp)</option>
-                <option value="Waterford">Waterford (1,045 kWh/kWp)</option>
+                <option value="Donegal">Donegal (920 kWh/kWp)</option>
+                <option value="Dublin">Dublin (1,005 kWh/kWp)</option>
                 <option value="Galway">Galway (960 kWh/kWp)</option>
-                <option value="Kildare">Kildare (990 kWh/kWp)</option>
                 <option value="Kerry">Kerry (1,010 kWh/kWp)</option>
+                <option value="Kildare">Kildare (990 kWh/kWp)</option>
+                <option value="Kilkenny">Kilkenny (1,005 kWh/kWp)</option>
+                <option value="Laois">Laois (980 kWh/kWp)</option>
+                <option value="Leitrim">Leitrim (935 kWh/kWp)</option>
+                <option value="Limerick" selected>Limerick (980 kWh/kWp)</option>
+                <option value="Longford">Longford (955 kWh/kWp)</option>
+                <option value="Louth">Louth (980 kWh/kWp)</option>
+                <option value="Mayo">Mayo (940 kWh/kWp)</option>
+                <option value="Meath">Meath (990 kWh/kWp)</option>
+                <option value="Monaghan">Monaghan (950 kWh/kWp)</option>
+                <option value="Offaly">Offaly (975 kWh/kWp)</option>
+                <option value="Roscommon">Roscommon (955 kWh/kWp)</option>
+                <option value="Sligo">Sligo (925 kWh/kWp)</option>
+                <option value="Tipperary">Tipperary (990 kWh/kWp)</option>
+                <option value="Waterford">Waterford (1,045 kWh/kWp)</option>
+                <option value="Westmeath">Westmeath (965 kWh/kWp)</option>
+                <option value="Wexford">Wexford (1,060 kWh/kWp)</option>
+                <option value="Wicklow">Wicklow (1,015 kWh/kWp)</option>
               </select>
             </div>
             <div>
@@ -655,7 +684,8 @@
     <p>© 2026 EcoSmartHomes.ie · All rights reserved.</p>
   </footer>
 
-  <script src="/js/solar-estimator.js"></script>
+  <script src="/js/seai-benchmarks.js?v=1" defer></script>
+  <script src="/js/solar-estimator.js?v=2" defer></script>
   <script src="/js/whatsapp-widget.js" defer></script>
   <script src="/js/smart-nav.js?v=21" defer></script>
   <script src="/js/contact-form.js" defer></script>

@@ -3696,6 +3696,272 @@ a, a:visited {
   padding: 12px 14px;
 }
 
+.eircode-source-badge {
+  font-size: 0.64rem;
+  font-weight: 800;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+  margin-left: 8px;
+}
+
+.eircode-source-badge.badge-exact {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34f5c5;
+  border: 1px solid #10b981;
+}
+
+.eircode-source-badge.badge-eircode {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+}
+
+.eircode-source-badge.badge-area {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+.eircode-source-badge.badge-sample {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+.eircode-source-badge.badge-address {
+  background: rgba(52, 245, 197, 0.14);
+  color: #34f5c5;
+  border: 1px solid rgba(52, 245, 197, 0.45);
+}
+
+.btn-edit-dossier-addr {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(52, 245, 197, 0.3);
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-edit-dossier-addr:hover {
+  background: rgba(52, 245, 197, 0.15);
+  border-color: #34f5c5;
+  color: #ffffff;
+}
+
+.dossier-address-refine-bar {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.dossier-refine-input-wrap {
+  position: relative;
+}
+
+.dossier-refine-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.dossier-refine-input {
+  flex: 1;
+  min-width: 180px;
+  background: #001711;
+  border: 1.5px solid rgba(52, 245, 197, 0.35);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  padding: 9px 12px;
+  outline: none;
+  font-family: inherit;
+}
+
+.dossier-refine-input:focus {
+  border-color: #34f5c5;
+  box-shadow: 0 0 0 2px rgba(52, 245, 197, 0.18);
+}
+
+.btn-dossier-lock-addr {
+  background: rgba(52, 245, 197, 0.18);
+  border: 1px solid #34f5c5;
+  color: #34f5c5;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-dossier-lock-addr:hover {
+  background: #34f5c5;
+  color: #00241b;
+}
+
+.dossier-refine-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #001f17;
+  border: 1.5px solid #34f5c5;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+  z-index: 10006;
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+}
+
+.dossier-refine-dropdown.open {
+  display: block;
+}
+
+.dossier-refine-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.dossier-refine-item:last-child {
+  border-bottom: none;
+}
+
+.dossier-refine-item:hover {
+  background: rgba(52, 245, 197, 0.14);
+}
+
+.dossier-candidates-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dossier-candidate-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(52, 245, 197, 0.28);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dossier-candidate-chip:hover {
+  background: rgba(52, 245, 197, 0.15);
+  border-color: #34f5c5;
+  color: #ffffff;
+}
+
+.dossier-archetype-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dossier-archetype-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dossier-archetype-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dossier-archetype-chip:hover {
+  border-color: #34f5c5;
+  color: #ffffff;
+}
+
+.dossier-archetype-chip.active {
+  background: rgba(52, 245, 197, 0.2);
+  border-color: #34f5c5;
+  color: #34f5c5;
+}
+
+.dossier-seai-telemetry {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 245, 197, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.seai-telemetry-header {
+  font-size: 0.72rem;
+  color: #a7f3d0;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.seai-telemetry-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seai-telemetry-pill {
+  background: rgba(0, 23, 17, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.73rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.seai-telemetry-pill.pill-good {
+  border-color: rgba(52, 245, 197, 0.5);
+  color: #34f5c5;
+}
+
+.seai-telemetry-pill.pill-warn {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+}
+
+@media (max-width: 560px) {
+  .dossier-refine-input-row {
+    flex-direction: column;
+  }
+  .btn-dossier-lock-addr {
+    width: 100%;
+  }
+}
+
 
 /* =========================================================
    Live Green Mortgage Bank Ticker & Comparative Widget

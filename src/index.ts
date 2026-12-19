@@ -223,6 +223,390 @@ async function handleContactForm(request: Request, env: any): Promise<Response> 
   }
 }
 
+const EIRCODE_ROUTING_KEYS: Record<string, { town: string; county: string }> = {
+  A41: { town: 'Ballyboughal', county: 'Dublin' }, A42: { town: 'Garristown', county: 'Dublin' },
+  A45: { town: 'Oldtown', county: 'Dublin' }, A63: { town: 'Greystones / Delgany', county: 'Wicklow' },
+  A67: { town: 'Wicklow / Rathnew', county: 'Wicklow' }, A75: { town: 'Castleblayney / Ballybay', county: 'Monaghan' },
+  A81: { town: 'Carrickmacross', county: 'Monaghan' }, A82: { town: 'Kells / Virginia', county: 'Meath' },
+  A83: { town: 'Enfield / Summerhill', county: 'Meath' }, A84: { town: 'Ashbourne', county: 'Meath' },
+  A85: { town: 'Dunshaughlin / Ratoath', county: 'Meath' }, A86: { town: 'Dunboyne', county: 'Meath' },
+  A91: { town: 'Dundalk', county: 'Louth' }, A92: { town: 'Drogheda / Ardee', county: 'Louth' },
+  A94: { town: 'Blackrock / Booterstown', county: 'Dublin' }, A96: { town: 'Glenageary / Dún Laoghaire', county: 'Dublin' },
+  A98: { town: 'Bray', county: 'Wicklow' }, C15: { town: 'Navan', county: 'Meath' },
+  D01: { town: 'Dublin 1', county: 'Dublin' }, D02: { town: 'Dublin 2', county: 'Dublin' },
+  D03: { town: 'Dublin 3', county: 'Dublin' }, D04: { town: 'Dublin 4', county: 'Dublin' },
+  D05: { town: 'Dublin 5', county: 'Dublin' }, D06: { town: 'Dublin 6', county: 'Dublin' },
+  D07: { town: 'Dublin 7', county: 'Dublin' }, D08: { town: 'Dublin 8', county: 'Dublin' },
+  D09: { town: 'Dublin 9', county: 'Dublin' }, D10: { town: 'Dublin 10', county: 'Dublin' },
+  D11: { town: 'Dublin 11', county: 'Dublin' }, D12: { town: 'Dublin 12', county: 'Dublin' },
+  D13: { town: 'Dublin 13', county: 'Dublin' }, D14: { town: 'Dublin 14', county: 'Dublin' },
+  D15: { town: 'Dublin 15', county: 'Dublin' }, D16: { town: 'Dublin 16', county: 'Dublin' },
+  D17: { town: 'Dublin 17', county: 'Dublin' }, D18: { town: 'Dublin 18', county: 'Dublin' },
+  D20: { town: 'Dublin 20', county: 'Dublin' }, D22: { town: 'Dublin 22', county: 'Dublin' },
+  D24: { town: 'Dublin 24', county: 'Dublin' }, D6W: { town: 'Dublin 6W', county: 'Dublin' },
+  E21: { town: 'Cahir', county: 'Tipperary' }, E25: { town: 'Cashel', county: 'Tipperary' },
+  E32: { town: 'Carrick-on-Suir', county: 'Tipperary' }, E34: { town: 'Tipperary', county: 'Tipperary' },
+  E41: { town: 'Thurles', county: 'Tipperary' }, E45: { town: 'Nenagh', county: 'Tipperary' },
+  E53: { town: 'Roscrea', county: 'Tipperary' }, E91: { town: 'Clonmel', county: 'Tipperary' },
+  F12: { town: 'Claremorris', county: 'Mayo' }, F23: { town: 'Castlebar', county: 'Mayo' },
+  F26: { town: 'Ballina', county: 'Mayo' }, F28: { town: 'Westport', county: 'Mayo' },
+  F31: { town: 'Ballinrobe', county: 'Mayo' }, F35: { town: 'Ballyhaunis', county: 'Mayo' },
+  F42: { town: 'Roscommon', county: 'Roscommon' }, F45: { town: 'Castlerea', county: 'Roscommon' },
+  F52: { town: 'Boyle', county: 'Roscommon' }, F56: { town: 'Ballymote', county: 'Sligo' },
+  F91: { town: 'Sligo', county: 'Sligo' }, F92: { town: 'Letterkenny', county: 'Donegal' },
+  F93: { town: 'Lifford', county: 'Donegal' }, F94: { town: 'Donegal', county: 'Donegal' },
+  H12: { town: 'Cavan', county: 'Cavan' }, H14: { town: 'Belturbet', county: 'Cavan' },
+  H16: { town: 'Cootehill', county: 'Cavan' }, H18: { town: 'Monaghan', county: 'Monaghan' },
+  H23: { town: 'Clones', county: 'Monaghan' }, H53: { town: 'Ballinasloe', county: 'Galway' },
+  H54: { town: 'Tuam', county: 'Galway' }, H62: { town: 'Loughrea', county: 'Galway' },
+  H65: { town: 'Athenry', county: 'Galway' }, H71: { town: 'Clifden', county: 'Galway' },
+  H91: { town: 'Galway', county: 'Galway' },
+  K32: { town: 'Balbriggan', county: 'Dublin' }, K34: { town: 'Skerries', county: 'Dublin' },
+  K36: { town: 'Malahide', county: 'Dublin' }, K45: { town: 'Lusk', county: 'Dublin' },
+  K56: { town: 'Rush', county: 'Dublin' }, K67: { town: 'Swords', county: 'Dublin' },
+  K78: { town: 'Lucan', county: 'Dublin' },
+  N37: { town: 'Athlone', county: 'Westmeath' }, N39: { town: 'Longford', county: 'Longford' },
+  N41: { town: 'Carrick-on-Shannon', county: 'Leitrim' }, N91: { town: 'Mullingar', county: 'Westmeath' },
+  P12: { town: 'Macroom', county: 'Cork' }, P14: { town: 'Crookstown', county: 'Cork' },
+  P17: { town: 'Kinsale', county: 'Cork' }, P24: { town: 'Cobh', county: 'Cork' },
+  P25: { town: 'Midleton', county: 'Cork' }, P31: { town: 'Ballincollig', county: 'Cork' },
+  P32: { town: 'Donoughmore', county: 'Cork' }, P36: { town: 'Youghal', county: 'Cork' },
+  P43: { town: 'Carrigaline', county: 'Cork' }, P47: { town: 'Dunmanway', county: 'Cork' },
+  P51: { town: 'Mallow', county: 'Cork' }, P56: { town: 'Charleville', county: 'Cork' },
+  P61: { town: 'Fermoy', county: 'Cork' }, P67: { town: 'Mitchelstown', county: 'Cork' },
+  P72: { town: 'Bandon', county: 'Cork' }, P75: { town: 'Bantry', county: 'Cork' },
+  P81: { town: 'Skibbereen', county: 'Cork' }, P85: { town: 'Clonakilty', county: 'Cork' },
+  R14: { town: 'Athy', county: 'Kildare' }, R21: { town: 'Muine Bheag', county: 'Carlow' },
+  R32: { town: 'Portlaoise', county: 'Laois' }, R35: { town: 'Tullamore', county: 'Offaly' },
+  R42: { town: 'Birr', county: 'Offaly' }, R45: { town: 'Edenderry', county: 'Offaly' },
+  R51: { town: 'Kildare', county: 'Kildare' }, R56: { town: 'Curragh Camp', county: 'Kildare' },
+  R93: { town: 'Carlow', county: 'Carlow' }, R95: { town: 'Kilkenny', county: 'Kilkenny' },
+  T12: { town: 'Cork City South & Centre', county: 'Cork' }, T23: { town: 'Cork City North', county: 'Cork' },
+  T34: { town: 'Whitechurch', county: 'Cork' }, T45: { town: 'Little Island / Glanmire', county: 'Cork' },
+  T56: { town: 'Watergrasshill', county: 'Cork' },
+  V14: { town: 'Shannon', county: 'Clare' }, V15: { town: 'Kilrush', county: 'Clare' },
+  V23: { town: 'Caherciveen', county: 'Kerry' }, V31: { town: 'Listowel', county: 'Kerry' },
+  V35: { town: 'Kilmallock', county: 'Limerick' }, V42: { town: 'Newcastle West', county: 'Limerick' },
+  V92: { town: 'Tralee', county: 'Kerry' }, V93: { town: 'Killarney', county: 'Kerry' },
+  V94: { town: 'Limerick', county: 'Limerick' }, V95: { town: 'Ennis', county: 'Clare' },
+  W12: { town: 'Newbridge', county: 'Kildare' }, W23: { town: 'Maynooth / Celbridge / Leixlip', county: 'Kildare' },
+  W34: { town: 'Monasterevin', county: 'Kildare' }, W91: { town: 'Naas', county: 'Kildare' },
+  X35: { town: 'Dungarvan', county: 'Waterford' }, X42: { town: 'Kilmacthomas', county: 'Waterford' },
+  X91: { town: 'Waterford', county: 'Waterford' },
+  Y14: { town: 'Arklow', county: 'Wicklow' }, Y21: { town: 'Enniscorthy', county: 'Wexford' },
+  Y25: { town: 'Gorey', county: 'Wexford' }, Y34: { town: 'New Ross', county: 'Wexford' },
+  Y35: { town: 'Wexford', county: 'Wexford' }
+};
+
+const EIRCODE_STRICT_RE = /^(D6W|[AC-FHKNPRTV-Y][0-9]{2})([0-9AC-FHKNPRTV-Y]{4})$/;
+const EIRCODE_LIKE_RE = /^[A-Z][0-9A-Z]{2}[0-9A-Z]{4}$/;
+const EIRCODE_DISALLOWED_RE = /[BGIJLMOQSUZ]/;
+const EIRCODE_UA = 'EcoSmartHomes-Ireland/1.0 (https://www.ecosmarthomes.ie)';
+
+function cleanIrishPostcode(raw: string): string {
+  return String(raw || '').toUpperCase().replace(/[\s-]+/g, '').trim();
+}
+
+function stripIrishCounty(county: string): string {
+  return String(county || '').replace(/^County\s+/i, '').replace(/^Co\.?\s+/i, '').trim();
+}
+
+function parseIrishEircode(raw: string) {
+  const clean = cleanIrishPostcode(raw);
+  if (!clean) return { valid: false, looksLikeEircode: false, reason: '', clean: '', formatted: '', routingKey: '', uniqueId: '', routing: null as any };
+  const m = clean.match(EIRCODE_STRICT_RE);
+  if (m) {
+    const routingKey = m[1];
+    const uniqueId = m[2];
+    const routing = EIRCODE_ROUTING_KEYS[routingKey];
+    if (routing) {
+      return { valid: true, looksLikeEircode: true, reason: '', clean, formatted: `${routingKey} ${uniqueId}`, routingKey, uniqueId, routing };
+    }
+    return { valid: false, looksLikeEircode: true, clean, formatted: '', routingKey, uniqueId, routing: null as any, reason: `"${routingKey}" is not an official An Post Eircode routing key. Check the first 3 characters or search by street address.` };
+  }
+  if (clean.length === 7 && EIRCODE_LIKE_RE.test(clean)) {
+    const badChars = Array.from(new Set(clean.split('').filter(ch => EIRCODE_DISALLOWED_RE.test(ch))));
+    if (badChars.length > 0) {
+      return { valid: false, looksLikeEircode: true, clean, formatted: '', routingKey: '', uniqueId: '', routing: null as any, reason: `Irish Eircodes never contain the letter${badChars.length > 1 ? 's' : ''} ${badChars.join(', ')}. Check for typos (e.g. 0 vs O, 1 vs I) or search by street address.` };
+    }
+    return { valid: false, looksLikeEircode: true, clean, formatted: '', routingKey: '', uniqueId: '', routing: null as any, reason: `"${raw}" does not match the official Irish Eircode format (e.g. V94 HN2T or D02 X285). Try searching by street address instead.` };
+  }
+  return { valid: false, looksLikeEircode: false, clean, formatted: '', routingKey: '', uniqueId: '', routing: null as any, reason: '' };
+}
+
+async function fetchEircodeJson(url: string, headers: Record<string, string>, timeoutMs: number): Promise<any> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { headers, signal: controller.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildWorkerOsmStreet(addr: any, fallbackName: string): string {
+  if (!addr) return '';
+  const hr = [addr.house_number, addr.road || addr.pedestrian || addr.footway].filter(Boolean).join(' ').trim();
+  if (hr) return hr;
+  if (addr.building && addr.residential) return `${addr.building}, ${addr.residential}`;
+  if (addr.amenity && addr.residential) return `${addr.amenity}, ${addr.residential}`;
+  if (addr.residential) return addr.residential;
+  if (addr.building) return addr.building;
+  if (addr.estate) return addr.estate;
+  if (addr.amenity) return addr.amenity;
+  if (fallbackName && !EIRCODE_STRICT_RE.test(cleanIrishPostcode(fallbackName))) {
+    const p0 = String(fallbackName).split(',')[0]?.trim() || '';
+    if (p0 && !/^(County\s|Éire|Ireland)/i.test(p0)) return p0;
+  }
+  return '';
+}
+
+function workerOsmHasStreet(addr: any): boolean {
+  return Boolean(addr && (addr.house_number || addr.road || addr.residential || addr.pedestrian || addr.building || addr.amenity || addr.estate));
+}
+
+function formatWorkerOsmHit(hit: any, fallback: { routingKey: string; town: string; county: string } | null) {
+  const addr = hit?.address || {};
+  const pcRaw = cleanIrishPostcode(addr.postcode);
+  const pc = pcRaw ? parseIrishEircode(pcRaw) : { valid: false, formatted: '', routingKey: '' };
+  const locality = addr.suburb || addr.neighbourhood || addr.quarter || addr.village || addr.town || '';
+  const cityOrTown = addr.city || addr.town || addr.village || fallback?.town || '';
+  const county = stripIrishCounty(addr.county) || fallback?.county || '';
+  const street = buildWorkerOsmStreet(addr, hit?.name || '');
+  const parts: string[] = [];
+  if (street) parts.push(street);
+  if (locality && locality.toLowerCase() !== street.toLowerCase()) parts.push(locality);
+  if (cityOrTown && !parts.some(p => p.toLowerCase() === cityOrTown.toLowerCase())) parts.push(cityOrTown);
+  return {
+    address: parts.join(', ') || (hit?.display_name ? String(hit.display_name).split(',').slice(0, 3).join(', ').trim() : ''),
+    street,
+    locality,
+    town: cityOrTown || locality || county,
+    county,
+    eircode: pc.valid ? pc.formatted : '',
+    routingKey: pc.valid ? pc.routingKey : (fallback?.routingKey || ''),
+    lat: hit?.lat ? parseFloat(hit.lat) : null,
+    lng: hit?.lon ? parseFloat(hit.lon) : null,
+    hasStreet: workerOsmHasStreet(addr)
+  };
+}
+
+async function tryWorkerNominatimExact(parsed: ReturnType<typeof parseIrishEircode>) {
+  const url = `https://nominatim.openstreetmap.org/search?postalcode=${encodeURIComponent(parsed.formatted)}&countrycodes=ie&format=jsonv2&addressdetails=1&limit=3`;
+  const results = await fetchEircodeJson(url, { 'User-Agent': EIRCODE_UA, Accept: 'application/json' }, 4500);
+  if (!Array.isArray(results) || results.length === 0) return null;
+  const exactHits = results.filter((h: any) => cleanIrishPostcode(h?.address?.postcode) === parsed.clean);
+  if (exactHits.length === 0) return null;
+  const formatted = exactHits.map((h: any) => formatWorkerOsmHit(h, { routingKey: parsed.routingKey, town: parsed.routing.town, county: parsed.routing.county }));
+  const best = formatted.find((h: any) => h.hasStreet) || formatted[0];
+  if (best.hasStreet && best.address) {
+    return {
+      ok: true, matchType: 'exact', provider: 'osm', exactAddressFound: true,
+      eircode: parsed.formatted, routingKey: parsed.routingKey, address: best.address,
+      town: best.town || parsed.routing.town, county: best.county || parsed.routing.county,
+      lat: best.lat, lng: best.lng
+    };
+  }
+  const loc = best.locality || best.town || parsed.routing.town;
+  return {
+    ok: true, matchType: 'locality', provider: 'osm', exactAddressFound: false,
+    eircode: parsed.formatted, routingKey: parsed.routingKey,
+    address: `${loc} (${parsed.routingKey} Routing Area)`,
+    town: best.town || parsed.routing.town, county: best.county || parsed.routing.county,
+    lat: best.lat, lng: best.lng,
+    note: 'Eircode verified in Irish postal district. Confirm your street address below to lock your exact property dossier.'
+  };
+}
+
+async function handleEircodeLookup(url: URL, env: any): Promise<Response> {
+  const baseHeaders: Record<string, string> = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'X-Robots-Tag': 'noindex, nofollow',
+    ...corsHeaders
+  };
+  const jsonResp = (body: any, status = 200, cache = false) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: cache ? { ...baseHeaders, 'Cache-Control': 'public, max-age=3600' } : baseHeaders
+    });
+
+  const rawQuery = (url.searchParams.get('q') || '').trim();
+  const mode = (url.searchParams.get('mode') || 'resolve').toLowerCase();
+  const countyHint = stripIrishCounty(url.searchParams.get('county') || '');
+
+  if (!rawQuery) return jsonResp({ ok: false, errorCode: 'EMPTY_QUERY', message: 'Query parameter q is required.' }, 400);
+  if (rawQuery.length > 200) return jsonResp({ ok: false, errorCode: 'QUERY_TOO_LONG', message: 'Query is too long.' }, 400);
+
+  try {
+    if (mode === 'suggest') {
+      if (rawQuery.length < 2) return jsonResp({ ok: true, suggestions: [] }, 200, true);
+      const parsed = parseIrishEircode(rawQuery);
+      if (parsed.valid) {
+        const suggestions: any[] = [];
+        const osmHit = await tryWorkerNominatimExact(parsed);
+        if (osmHit && osmHit.exactAddressFound) {
+          suggestions.push({ eircode: osmHit.eircode, routingKey: osmHit.routingKey, address: osmHit.address, town: osmHit.town, county: osmHit.county, matchType: 'exact', exactAddressFound: true, badge: 'EXACT' });
+        }
+        suggestions.push({ eircode: parsed.formatted, routingKey: parsed.routingKey, address: `${parsed.routing.town} (${parsed.routingKey} Routing Area)`, town: parsed.routing.town, county: parsed.routing.county, matchType: 'routing_area', exactAddressFound: false, badge: 'EIRCODE' });
+        return jsonResp({ ok: true, suggestions }, 200, true);
+      }
+      const compactUpper = cleanIrishPostcode(rawQuery);
+      if (compactUpper.length >= 2 && compactUpper.length <= 3 && /^[A-Z0-9]+$/.test(compactUpper)) {
+        const areas = Object.entries(EIRCODE_ROUTING_KEYS)
+          .filter(([rk]) => rk.startsWith(compactUpper))
+          .slice(0, 6)
+          .map(([rk, info]) => ({ eircode: '', routingKey: rk, address: `${info.town} (${rk} Routing Area)`, town: info.town, county: info.county, matchType: 'routing_key', exactAddressFound: false, badge: 'AREA' }));
+        if (areas.length > 0) return jsonResp({ ok: true, suggestions: areas }, 200, true);
+      }
+      if (rawQuery.length < 3) return jsonResp({ ok: true, suggestions: [] }, 200, true);
+      const pq = countyHint && !rawQuery.toLowerCase().includes(countyHint.toLowerCase()) ? `${rawQuery}, ${countyHint}` : rawQuery;
+      const pData = await fetchEircodeJson(`https://photon.komoot.io/api/?q=${encodeURIComponent(pq)}&limit=8&bbox=-10.7,51.3,-5.3,55.5&lang=en`, { 'User-Agent': EIRCODE_UA, Accept: 'application/json' }, 3500);
+      if (!pData || !Array.isArray(pData.features)) return jsonResp({ ok: true, suggestions: [] }, 200, true);
+      const seen = new Set<string>();
+      const suggestions: any[] = [];
+      for (const feat of pData.features) {
+        const props = feat?.properties;
+        if (!props || props.countrycode !== 'IE') continue;
+        const county = stripIrishCounty(props.county || props.state);
+        if (countyHint && county && !county.toLowerCase().includes(countyHint.toLowerCase())) continue;
+        const namePart = [props.housenumber, props.street || props.name].filter(Boolean).join(' ').trim();
+        const cleanName = namePart && !EIRCODE_STRICT_RE.test(cleanIrishPostcode(namePart)) ? namePart : '';
+        const locality = props.locality || props.district || '';
+        const city = props.city || '';
+        const parts: string[] = [];
+        if (cleanName) parts.push(cleanName);
+        if (locality && !/ED$/i.test(locality) && locality.toLowerCase() !== cleanName.toLowerCase()) parts.push(locality);
+        if (city && !/^The Municipal District/i.test(city) && !parts.some(p => p.toLowerCase() === city.toLowerCase())) parts.push(city);
+        const address = parts.join(', ');
+        if (!address) continue;
+        const pcParsed = props.postcode ? parseIrishEircode(props.postcode) : { valid: false, formatted: '', routingKey: '' };
+        const dk = `${address.toLowerCase()}|${county.toLowerCase()}`;
+        if (seen.has(dk)) continue;
+        seen.add(dk);
+        suggestions.push({
+          eircode: pcParsed.valid ? pcParsed.formatted : '',
+          routingKey: pcParsed.valid ? pcParsed.routingKey : '',
+          address,
+          town: city || (locality && !/ED$/i.test(locality) ? locality : '') || county,
+          county: county || 'Ireland',
+          matchType: 'address',
+          exactAddressFound: Boolean(props.housenumber || props.street || props.osm_value === 'residential'),
+          badge: 'ADDRESS'
+        });
+        if (suggestions.length >= 6) break;
+      }
+      return jsonResp({ ok: true, suggestions }, 200, true);
+    }
+
+    // mode === 'resolve'
+    const parsed = parseIrishEircode(rawQuery);
+    if (parsed.valid) {
+      if (env?.AUTOADDRESS_API_KEY) {
+        const aaUrl = `https://api.autoaddress.ie/2.0/findaddress?key=${encodeURIComponent(env.AUTOADDRESS_API_KEY)}&address=${encodeURIComponent(parsed.formatted)}&vanityMode=true&addressProfileName=Postal`;
+        const aa = await fetchEircodeJson(aaUrl, { Accept: 'application/json' }, 4000);
+        if (aa && cleanIrishPostcode(aa.postcode) === parsed.clean) {
+          const lines = Array.isArray(aa.reformattedAddress) ? aa.reformattedAddress.map((l: any) => String(l || '').trim()).filter(Boolean) : [];
+          return jsonResp({
+            ok: true, matchType: 'exact', provider: 'autoaddress', exactAddressFound: lines.length > 0,
+            eircode: parsed.formatted, routingKey: parsed.routingKey,
+            address: lines.join(', ') || `${parsed.routing.town} (${parsed.routingKey} Routing Area)`,
+            town: parsed.routing.town,
+            county: stripIrishCounty(lines[lines.length - 1] || parsed.routing.county) || parsed.routing.county,
+            lat: aa.geographicAddress?.location?.latitude ?? null,
+            lng: aa.geographicAddress?.location?.longitude ?? null
+          }, 200, true);
+        }
+      }
+      if (env?.GOOGLE_MAPS_API_KEY) {
+        const gUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(parsed.formatted)}&components=country:IE&key=${encodeURIComponent(env.GOOGLE_MAPS_API_KEY)}`;
+        const gData = await fetchEircodeJson(gUrl, { Accept: 'application/json' }, 4000);
+        if (gData?.status === 'OK' && Array.isArray(gData.results)) {
+          const exactHit = gData.results.find((r: any) => {
+            const pc = (r.address_components || []).find((c: any) => Array.isArray(c.types) && c.types.includes('postal_code'));
+            return pc && cleanIrishPostcode(pc.long_name || pc.short_name) === parsed.clean;
+          });
+          if (exactHit) {
+            const getComp = (t: string) => (exactHit.address_components || []).find((c: any) => Array.isArray(c.types) && c.types.includes(t))?.long_name || '';
+            const addrClean = String(exactHit.formatted_address || '')
+              .replace(/,\s*Ireland$/i, '')
+              .replace(new RegExp(',?\\s*' + parsed.routingKey + '\\s*' + parsed.uniqueId + '\\b', 'i'), '')
+              .replace(/,\s*$/, '').trim();
+            const town = getComp('locality') || getComp('postal_town') || getComp('sublocality') || parsed.routing.town;
+            const county = stripIrishCounty(getComp('administrative_area_level_1') || parsed.routing.county) || parsed.routing.county;
+            return jsonResp({
+              ok: true, matchType: 'exact', provider: 'google', exactAddressFound: Boolean(addrClean),
+              eircode: parsed.formatted, routingKey: parsed.routingKey,
+              address: addrClean || `${parsed.routing.town} (${parsed.routingKey} Routing Area)`,
+              town, county,
+              lat: exactHit.geometry?.location?.lat ?? null,
+              lng: exactHit.geometry?.location?.lng ?? null
+            }, 200, true);
+          }
+        }
+      }
+      const osmExact = await tryWorkerNominatimExact(parsed);
+      if (osmExact) return jsonResp(osmExact, 200, true);
+      return jsonResp({
+        ok: true, matchType: 'routing_area', provider: 'eircode-routing', exactAddressFound: false,
+        eircode: parsed.formatted, routingKey: parsed.routingKey,
+        address: `${parsed.routing.town} (${parsed.routingKey} Routing Area)`,
+        town: parsed.routing.town, county: parsed.routing.county, lat: null, lng: null,
+        note: 'Official An Post routing district verified. Confirm your street address below to lock your exact property dossier.'
+      }, 200, true);
+    }
+
+    if (parsed.looksLikeEircode) {
+      return jsonResp({ ok: false, errorCode: 'INVALID_EIRCODE', message: parsed.reason }, 200);
+    }
+
+    const compactUpper = cleanIrishPostcode(rawQuery);
+    if (compactUpper.length === 3 && EIRCODE_ROUTING_KEYS[compactUpper]) {
+      const info = EIRCODE_ROUTING_KEYS[compactUpper];
+      return jsonResp({
+        ok: true, matchType: 'routing_key', provider: 'eircode-routing', exactAddressFound: false,
+        eircode: '', routingKey: compactUpper,
+        address: `${info.town} (${compactUpper} Routing Area)`,
+        town: info.town, county: info.county,
+        note: `Showing the official An Post ${compactUpper} routing district. Enter your street address or full 7-character Eircode to lock your property dossier.`
+      }, 200, true);
+    }
+
+    const fullQuery = countyHint && !rawQuery.toLowerCase().includes(countyHint.toLowerCase()) ? `${rawQuery}, ${countyHint}` : rawQuery;
+    const nData = await fetchEircodeJson(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(fullQuery)}&countrycodes=ie&format=jsonv2&addressdetails=1&limit=5`, { 'User-Agent': EIRCODE_UA, Accept: 'application/json' }, 4500);
+    if (!Array.isArray(nData) || nData.length === 0) {
+      return jsonResp({ ok: false, errorCode: 'NOT_FOUND', message: `No Irish address found for "${rawQuery}". Try adding a town or county, or enter a valid Eircode (e.g. V94 HN2T).` }, 200);
+    }
+    const seen = new Set<string>();
+    const candidates: any[] = [];
+    for (const hit of nData) {
+      if (hit?.address?.country_code && hit.address.country_code.toLowerCase() !== 'ie') continue;
+      const item = formatWorkerOsmHit(hit, null);
+      if (!item.address) continue;
+      const dk = `${item.address.toLowerCase()}|${item.county.toLowerCase()}|${item.eircode}`;
+      if (seen.has(dk)) continue;
+      seen.add(dk);
+      candidates.push(item);
+    }
+    if (candidates.length === 0) {
+      return jsonResp({ ok: false, errorCode: 'NOT_FOUND', message: `No Irish address found for "${rawQuery}". Try adding a town or county, or enter a valid Eircode.` }, 200);
+    }
+    const best = candidates[0];
+    return jsonResp({
+      ok: true, matchType: 'address', provider: 'osm', exactAddressFound: Boolean(best.hasStreet),
+      eircode: best.eircode, routingKey: best.routingKey, address: best.address,
+      town: best.town || best.locality || best.county, county: best.county || 'Ireland',
+      lat: best.lat, lng: best.lng, candidates: candidates.slice(0, 5)
+    }, 200, true);
+  } catch (err) {
+    console.error('Worker Eircode lookup error:', err);
+    return jsonResp({ ok: false, errorCode: 'LOOKUP_ERROR', message: 'Address lookup is temporarily unavailable. Please try again or select your house type below.' }, 500);
+  }
+}
+
 async function handleFetch(request: Request, env: any, ctx: any): Promise<Response> {
     const url = new URL(request.url);
     const method = request.method;
@@ -267,6 +651,11 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
           ...corsHeaders
         }
       });
+    }
+
+    // 📍 Official 139-Key Eircode & Irish Address Lookup API
+    if (url.pathname === '/api/eircode-lookup' && method === 'GET') {
+      return handleEircodeLookup(url, env);
     }
 
     // ---------------------------------------------------------
@@ -1745,6 +2134,7 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
          url.pathname.startsWith("/api/") ||
          url.pathname.startsWith("/data/")) &&
         !url.pathname.startsWith("/api/articles") &&
+        !url.pathname.startsWith("/api/eircode-lookup") &&
         !url.pathname.startsWith("/api/site-health") &&
         !url.pathname.startsWith("/api/health") &&
         method === "GET") {
