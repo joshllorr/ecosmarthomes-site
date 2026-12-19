@@ -558,7 +558,7 @@
                 <span>Homeowner Tools</span>
               </span>
               <span style="display:flex;align-items:center;gap:6px;">
-                <span class="drawer-badge-pill" style="background:rgba(16,185,129,0.15);color:#34f5c5;border:1px solid #10b981;">11 Tools</span>
+                <span class="drawer-badge-pill" style="background:rgba(16,185,129,0.15);color:#34f5c5;border:1px solid #10b981;">12 Tools</span>
                 <span class="accordion-arrow">▼</span>
               </span>
             </button>
@@ -568,6 +568,13 @@
                 <div>
                   <div style="color: #34f5c5; font-weight: 800;">100% Free Warmer Homes Scheme</div>
                   <div style="font-size:0.72rem;color:#cbd5e1;">€0 Energy upgrades for fuel allowance &amp; pensions</div>
+                </div>
+              </a>
+              <a href="/apply-seai-grants" class="drawer-tool-item" style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.4);">
+                <span class="tool-icon">📋</span>
+                <div>
+                  <div style="color: #38bdf8; font-weight: 800;">Apply for SEAI Grants (Portals &amp; PDF)</div>
+                  <div style="font-size:0.72rem;color:#cbd5e1;">Official links &amp; printable homeowner checklist</div>
                 </div>
               </a>
               <button type="button" class="drawer-tool-item" onclick="window.closeToolsDrawer(); if(window.openHomeownerGuide) window.openHomeownerGuide();" style="width: 100%; text-align: left; cursor: pointer; font-family: inherit; background: rgba(52, 245, 197, 0.08); border: 1px solid rgba(52, 245, 197, 0.3);">
