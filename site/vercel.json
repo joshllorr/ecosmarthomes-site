@@ -233,6 +233,21 @@
       "source": "/vision/wrap-simulator",
       "destination": "/wrap-simulator",
       "permanent": true
+    },
+    {
+      "source": "/seai-home-energy-upgrade-grants-2026",
+      "destination": "/articles/seai-grants-2026-guide",
+      "permanent": true
+    },
+    {
+      "source": "/widgets/grant-calculator",
+      "destination": "/ber-advisor",
+      "permanent": true
+    },
+    {
+      "source": "/articles/tag/:path*",
+      "destination": "/articles",
+      "permanent": true
     }
   ],
   "crons": [
