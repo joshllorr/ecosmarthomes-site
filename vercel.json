@@ -228,6 +228,11 @@
       "source": "/articles/test-article",
       "destination": "/articles",
       "permanent": true
+    },
+    {
+      "source": "/vision/wrap-simulator",
+      "destination": "/wrap-simulator",
+      "permanent": true
     }
   ],
   "crons": [
