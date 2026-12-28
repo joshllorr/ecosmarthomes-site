@@ -714,6 +714,7 @@
     if (!overlay) {
       overlay = document.createElement('div');
       overlay.id = 'voice-backdrop-overlay';
+      overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:9998;display:none;';
       document.body.appendChild(overlay);
       overlay.onclick = () => {
         window.closeVoiceAdvisorModal();

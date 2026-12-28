@@ -259,6 +259,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/api/health.json",
+      "destination": "/api/health"
+    },
+    {
+      "source": "/status",
+      "destination": "/api/status"
+    }
+  ],
   "crons": [
     {
       "path": "/api/cron/monday-report",

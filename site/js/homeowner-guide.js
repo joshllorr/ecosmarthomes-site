@@ -64,8 +64,8 @@
       metrics: [
         { name: 'Array Size (kWp)', desc: 'Peak capacity in full sunlight. Typical Irish homes install 4.2 kWp to 6.5 kWp (10 to 16 panels).' },
         { name: 'Annual Generation', desc: 'A standard 4.5 kWp system produces approx 4,000 to 4,400 kWh of clean power per year.' },
-        { name: 'CEG Export Tariff', desc: 'Clean Export Guarantee: Irish energy suppliers pay you 21c to 24c per kWh for surplus electricity sent back to the grid.' },
-        { name: 'Battery Storage', desc: 'Stores daytime solar for evening use and can charge overnight on cheap night rates (e.g. 8c–10c EV tariffs).' }
+        { name: 'CEG Export Tariff', desc: 'Clean Export Guarantee: Irish energy suppliers pay you 17c–19.5c/kWh (Dec 2026 supplier standard rates) for surplus electricity sent back to the grid (first €400/yr tax-free, rising to €600).' },
+        { name: 'Battery Storage', desc: 'Stores daytime solar for evening use and can charge overnight on cheap night-boost rates (e.g. ~8.9c–13.3c/kWh EV/night-boost tariffs).' }
       ],
       advice: 'From 6 October 2026, SEAI expanded Solar PV eligibility to pre-2025 homes with 0% VAT, up to €1,800 Solar PV + €600 battery grant (≥5 kWh; €2,400 standard combined), and up to €9,000 enhanced Solar PV + battery support for qualifying welfare/RAS households.',
       targetSelector: '#solar-pv, #solarSection, #solarHarvestMap, #solarYield'
@@ -136,7 +136,7 @@
     {
       term: 'CEG (Clean Export Guarantee)',
       badge: 'Solar Revenue',
-      definition: 'The legal tariff Irish energy suppliers must pay you for each unit (kWh) of microgeneration electricity you export back to the national grid (approx 21c–24c/kWh).',
+      definition: 'The legal tariff Irish energy suppliers must pay you for each unit (kWh) of microgeneration electricity you export back to the national grid (approx 17c–19.5c/kWh under Dec 2026 standard rates; first €400/yr tax-free, rising to €600).',
       analogy: 'Selling your home-grown surplus solar power back to the electricity company.'
     },
     {

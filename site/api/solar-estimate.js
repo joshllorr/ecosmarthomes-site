@@ -69,7 +69,7 @@ export default async function handler(req, res) {
 
     const totalAnnualKwh = Math.round(systemSizeKwp * baseYield * orientMult);
 
-    const exportTariffPerKwh = 0.24;
+    const exportTariffPerKwh = 0.19; // 19c/kWh representative Dec 2026 Irish CEG (range 17.16c–19.50c/kWh)
     const importTariffPerKwh = 0.34;
 
     const selfConsumptionPercent = hasBattery ? 0.80 : 0.45;
@@ -82,12 +82,15 @@ export default async function handler(req, res) {
     const annualCegExportEarnings = Math.round(exportedKwh * exportTariffPerKwh);
     const totalAnnualBenefit = annualBillSavings + annualCegExportEarnings;
 
-    // SEAI Grant Calculation (2026 scheme, max €1,800)
+    // SEAI Grant Calculation (2026 scheme: €700/kWp first 2kWp + €200/kWp up to 4kWp = max €1,800; + €600 ≥5kWh battery grant)
     let seaiGrant = 0;
     if (systemSizeKwp <= 2.0) {
-      seaiGrant = Math.round(systemSizeKwp * 400);
+      seaiGrant = Math.round(systemSizeKwp * 700);
     } else {
-      seaiGrant = Math.min(1800, Math.round(800 + (systemSizeKwp - 2.0) * 350));
+      seaiGrant = Math.min(1800, Math.round(1400 + (systemSizeKwp - 2.0) * 200));
+    }
+    if (hasBattery) {
+      seaiGrant += 600;
     }
 
     const grossCost = Math.round((systemSizeKwp * 1250) + (hasBattery ? 2800 : 0));
