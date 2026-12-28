@@ -42,7 +42,7 @@ export default async function handler(req, res) {
    - Citation: SEAI Domestic Technical Guidance SR54 Clause 6.1
    - Rule: 300mm mineral wool (U <= 0.16 W/m²K) with a 50mm continuous eaves ventilation gap.
 6. May 2026 Grants:
-   - Heat Pump: €12,500 | Wall Wrap: €8,000 | Attic: €2,500 | Solar PV: €1,800 + 24c/kWh Clean Export (0% VAT).
+   - Heat Pump: up to €12,500 (€14,500 w/ scrappage) | Wall Wrap: €8,000 | Attic: €1,100–€2,000 (€2,500 enhanced) | Solar PV: €1,800 + €600 battery (pre-2025 homes) + ~18.5c–19.5c/kWh Clean Export (0% VAT bundled).
 `;
 
     let aiPrompt = `You are Joe H., founder of EcoSmartHomes Ireland — a certified, 100% independent home energy engineer.
@@ -128,7 +128,7 @@ Under *SEAI May 2026 Code of Practice & NSAI SR50/SR54 Standards*:
 • *Heat Pump Grant*: Up to *€12,500* (Requires Heat Loss Index HLI ≤ 2.0 W/K/m² as per SR50-2 Clause 3.4)
 • *External Wall Wrap*: Up to *€8,000* (NSAI Agrément certified, U-Value ≤ 0.18 W/m²K)
 • *Attic Insulation*: Up to *€2,500* (300mm cross-layered mineral wool)
-• *Solar PV*: Up to *€1,800* + 24c/kWh Clean Export Guarantee (0% VAT permanent)
+• *Solar PV*: Up to *€1,800* + €600 battery (pre-2025 homes) + ~18.5c–19.5c/kWh Clean Export Guarantee (0% VAT bundled)
 
 👉 *View your certified Roadmap PDF*: https://www.ecosmarthomes.ie/roadmap/
 👉 *Book your €49 Independent Survey*: https://www.ecosmarthomes.ie/checkout/`;

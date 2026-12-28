@@ -42,7 +42,7 @@ This document details the official Irish BER rating bands, primary energy consum
   1. Full fabric enclosure (NSAI Agrément External Wrap ≤ 0.18 W/m²K).
   2. Triple glazing & airtightness sealing (≤ 0.80 W/m²K).
   3. Heat pump integration with room-by-room radiator sizing.
-  4. 4.3 kWp+ Rooftop Solar PV with Clean Export Guarantee (24c/kWh).
+  4. 4.3 kWp+ Rooftop Solar PV with Clean Export Guarantee (~18.5c–19.5c/kWh).
 - **Financial Return**:
   - **Heating Fuel Cut**: €2,200–€4,750/year.
   - **Green Mortgage Interest Cut**: €2,760/year (3.45% rate tier).

@@ -3,15 +3,15 @@
     "id": 1,
     "question": "How much does a BER uplift increase property value in Ireland?",
     "speechText": "A higher BER doesn't just reduce bills \u2014 it increases buyer confidence and improves valuation. Stepping a standard home from G or D to an A rating yields an average of thirty-eight thousand euro in capital equity surge in the Irish market.",
-    "displayText": "### \ud83d\udcc8 Property Valuation Uplift (Irish Market)\n\n\u2022 **Equity Surge**: +**\u20ac38,000** average property valuation uplift on standard 3-bed semi-detached.\n\u2022 **Buyer Appetite**: 78% of active Irish home buyers specifically search for B3+ ratings to unlock 3.45% Green Mortgages.\n\u2022 **Daft.ie Premium**: A-rated properties sell up to 14 days faster on average.",
+    "displayText": "### \ud83d\udcc8 Property Valuation Uplift (Irish Market)\n\n\u2022 **Equity Surge**: +**\u20ac38,000** average property valuation uplift on standard 3-bed semi-detached.\n\u2022 **Buyer Appetite**: 78% of active Irish home buyers specifically search for B3+ / A\u2013B ratings to unlock Green Mortgage fixed rates (~3.10%\u20133.25%).\n\u2022 **Daft.ie Premium**: A-rated properties sell up to 14 days faster on average.",
     "citation": "DEAP 4.2.2 & ESRI Irish Housing Research",
     "recommendedAction": "Generate Estate Agent Pack (\u20ac99)"
   },
   {
     "id": 2,
-    "question": "How do I explain 3.45% Green Mortgage savings to potential buyers during viewings?",
+    "question": "How do I explain Green Mortgage (~3.10%–3.25%) savings to potential buyers during viewings?",
     "speechText": "When buyers view a home rated B3 or better, they qualify for green mortgage rates around 3.45 percent. On an average Irish mortgage balance, that saves them about two hundred and thirty euro every month in interest alone.",
-    "displayText": "### \ud83d\udcbc 3.45% Green Mortgage Value Pitch\n\n\u2022 **Interest Slasher**: 3.45% fixed rate vs standard 4.65% variable.\n\u2022 **Monthly Savings**: ~**\u20ac230/month** on typical \u20ac350,000 mortgage balance.\n\u2022 **30-Year Wealth Retained**: Over **\u20ac82,000** in interest savings.",
+    "displayText": "### \ud83d\udcbc Green Mortgage Value Pitch (~3.10%\u20133.25%)\n\n\u2022 **BER Eligibility**: A1\u2013B3 valid certs, or simplified A / B scale.\n\u2022 **Green Discount**: Typically **0.10%\u20130.35%** below standard fixed rates.\n\u2022 **vs SVR (~4.65%\u20134.75%)**: Major monthly & lifetime interest savings when switching off SVR.",
     "citation": "BPFI Green Mortgage Benchmark",
     "recommendedAction": "1-Click Property Auditor"
   },

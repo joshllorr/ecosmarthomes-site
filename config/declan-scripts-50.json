@@ -355,7 +355,7 @@
     "category": "Solar, Batteries & Diverters",
     "question": "Export payments",
     "speechText": "CEG pays well enough \u2014 but self-use is where the real savings are.",
-    "displayText": "### \ud83d\udcb6 Clean Export Guarantee (CEG)\n\n\u2022 **Export Tariff**: ~21c \u2013 24c / kWh paid by Irish suppliers for exported power.\n\u2022 **Priority**: Self-consumption (displacing 36c retail power) yields 50% greater financial value than export.",
+    "displayText": "### \ud83d\udcb6 Clean Export Guarantee (CEG)\n\n\u2022 **Export Tariff**: ~17c \u2013 19.5c / kWh paid by Irish suppliers for exported power (Dec 2026 standard rates).\n\u2022 **Priority**: Self-consumption (displacing ~36c\u201338c retail power) yields significantly greater financial value than export.",
     "citation": "CRU Clean Export Framework",
     "recommendedAction": "Solar Simulator"
   },

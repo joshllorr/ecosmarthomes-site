@@ -28,7 +28,7 @@ In accordance with Sustainable Energy Authority of Ireland (SEAI) May 2026 rates
 | **3** | **Triple Glazed Windows & Doors** | ≤ 0.80 W/m²K | Eliminates draughts & acoustic infiltration | €9,000 - €16,000 | **€5,600** |
 | **4** | **Air-to-Water Heat Pump** | COP ≥ 4.2 | Replaces fossil oil/gas boilers | €14,000 - €18,500 | **€12,500** |
 | **5** | **Smart Heating Controls** | Multi-Zone Digital | Precise temperature scheduling | €1,200 - €1,600 | **€700** |
-| **6** | **Solar PV & Microgeneration** | 4.3 kWp (10-panel) | 0% VAT + 24c/kWh Clean Export income | €4,500 - €6,500 | **€1,800** |
+| **6** | **Solar PV & Microgeneration** | 4.3 kWp (10-panel) | 0% VAT (bundled) + ~18.5c–19.5c/kWh Clean Export income | €4,500 - €6,500 | **€1,800** (+€600 battery) |
 | **★** | **One-Stop-Shop Deep Retrofit** | B / A / A0 ZEB | Whole-house combined project grant | €35,000 - €60,000 | **Up to €25,500+** |
 
 ---

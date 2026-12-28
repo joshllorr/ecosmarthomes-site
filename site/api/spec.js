@@ -34,7 +34,7 @@ In accordance with Sustainable Energy Authority of Ireland (SEAI) May 2026 rates
 | **3** | **Triple Glazed Windows & Doors** | ≤ 0.80 W/m²K | Eliminates draughts & acoustic infiltration | €9,000 - €16,000 | **€5,600** |
 | **4** | **Air-to-Water Heat Pump** | COP ≥ 4.2 | Replaces fossil oil/gas boilers | €14,000 - €18,500 | **€12,500** |
 | **5** | **Smart Heating Controls** | Multi-Zone Digital | Precise temperature scheduling | €1,200 - €1,600 | **€700** |
-| **6** | **Solar PV & Microgeneration** | 4.3 kWp (10-panel) | 0% VAT + 24c/kWh Clean Export income | €4,500 - €6,500 | **€1,800** |
+| **6** | **Solar PV & Microgeneration** | 4.3 kWp (10-panel) | 0% VAT (bundled) + ~18.5c–19.5c/kWh Clean Export income | €4,500 - €6,500 | **€1,800** (+€600 battery) |
 | **★** | **One-Stop-Shop Deep Retrofit** | B / A / A0 ZEB | Whole-house combined project grant | €35,000 - €60,000 | **Up to €25,500+** |
 
 ---
@@ -112,7 +112,7 @@ This document details the official Irish BER rating bands, primary energy consum
   1. Full fabric enclosure (NSAI Agrément External Wrap ≤ 0.18 W/m²K).
   2. Triple glazing & airtightness sealing (≤ 0.80 W/m²K).
   3. Heat pump integration with room-by-room radiator sizing.
-  4. 4.3 kWp+ Rooftop Solar PV with Clean Export Guarantee (24c/kWh).
+  4. 4.3 kWp+ Rooftop Solar PV with Clean Export Guarantee (~18.5c–19.5c/kWh).
 - **Financial Return**:
   - **Heating Fuel Cut**: €2,200–€4,750/year.
   - **Green Mortgage Interest Cut**: €2,760/year (3.45% rate tier).
@@ -155,7 +155,7 @@ This document provides up-to-date SEAI grant figures, eligibility requirements, 
 | **Rooftop Solar PV Panels** | 0% VAT + Up to 4.3 kWp | **€1,800** |
 | **Smart Heating Controls** | Multi-Zone Digital Thermostats | **€700** |
 | **★ One-Stop-Shop Deep Retrofit** | Combined Project Cap to reach B/A/A0 | **Up to €25,500+** |
-| **Clean Export Guarantee (CEG)** | Surplus Solar Grid Feed-in | **24c / kWh avg** |
+| **Clean Export Guarantee (CEG)** | Surplus Solar Grid Feed-in | **17c–19.5c / kWh** |
 
 ---
 

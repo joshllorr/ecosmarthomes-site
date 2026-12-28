@@ -10,7 +10,7 @@ const TIER_PRICES = {
   'tender': { name: 'Heat Pump Compliance & Tender Pack', amount: 19900, desc: 'Independent quote red-lining, SR50-2 compliance check & milestone contract template.' },
   'installer': { name: 'Installer Radiator & Heat Loss Pack (Digital)', amount: 4900, desc: 'Digital room-by-room heat loss & radiator sizing spec sheet (24-48h turnaround).' },
   'ber-report': { name: 'BER Upgrade Simulator Report (Digital)', amount: 2900, desc: 'Instant 8-band BER uplift simulation, property equity surge & green mortgage savings.' },
-  'solar-report': { name: 'Solar PV + Battery Yield Report (Digital)', amount: 2900, desc: 'Instant regional solar yield, CEG 24c/kWh export income & battery ROI timeline.' },
+  'solar-report': { name: 'Solar PV + Battery Yield Report (Digital)', amount: 2900, desc: 'Instant regional solar yield, CEG ~18.5c–19.5c/kWh export income & battery ROI timeline.' },
   'estate-agent': { name: 'Estate Agent Energy Pack', amount: 9900, desc: 'Listing-ready marketing summary and buyer upgrade roadmap.' },
   'developer-audit': { name: 'Developer Pre-Retrofit Audit', amount: 49900, desc: 'Full building engineering audit and NZEB Part L zero-emission roadmap.' }
 };

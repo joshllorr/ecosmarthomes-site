@@ -31,7 +31,7 @@
     "category": "BER Ratings & Buyer Expectations",
     "question": "BER and mortgage rates",
     "speechText": "Green mortgages reward better BER ratings with lower interest. Buyers are very tuned into this.",
-    "displayText": "### \ud83d\udcbc Green Mortgage Advantage\n\n\u2022 **Threshold**: BER rating of **B3 or better**.\n\u2022 **Interest Rate**: 3.45% fixed vs standard 4.65% variable rates.\n\u2022 **Buyer Savings**: Saves ~\u20ac230/month on a typical \u20ac350,000 mortgage balance.",
+    "displayText": "### \ud83d\udcbc Green Mortgage Advantage\n\n\u2022 **Threshold**: BER rating of **A1\u2013B3** (or simplified **A / B**).\n\u2022 **Interest Rate**: ~3.10%\u20133.25% green fixed (0.10%\u20130.35% below standard fixed; larger savings vs ~4.65%\u20134.75% SVR).\n\u2022 **Buyer Savings**: Lower monthly repayments strengthen affordability on a typical \u20ac350,000 mortgage balance.",
     "citation": "BPFI Green Mortgage Schedule",
     "recommendedAction": "Green Mortgage Calculator"
   },
@@ -112,7 +112,7 @@
     "category": "Valuation, Listings & Buyer Psychology",
     "question": "Listing language",
     "speechText": "I\u2019ll help you phrase the energy features in a way that\u2019s clear, honest, and appealing.",
-    "displayText": "### \u270d\ufe0f High-Conversion Copywriting\n\n\u2022 **High Impact**: \"Qualifies for 3.45% Green Mortgage Rates\", \"A2-Rated Low-Carbon Living\", \"Triple Glazed Fabric Wrap\".\n\u2022 **Avoid**: Technical jargon without translating to homeowner comfort and euro savings.",
+    "displayText": "### \u270d\ufe0f High-Conversion Copywriting\n\n\u2022 **High Impact**: \"Qualifies for Green Mortgage Rates (~3.10%\u20133.25%)\", \"A-Rated Low-Carbon Living\", \"Triple Glazed Fabric Wrap\".\n\u2022 **Avoid**: Technical jargon without translating to homeowner comfort and euro savings.",
     "citation": "EcoSmartHomes Marketing Suite",
     "recommendedAction": "1-Click Listing Blurb"
   },
@@ -238,7 +238,7 @@
     "category": "Grants & Upgrade Options",
     "question": "Cost vs value",
     "speechText": "Energy upgrades often pay back through comfort, lower bills, and stronger resale value.",
-    "displayText": "### \u2696\ufe0f Net Financial Payback\n\n\u2022 **Out-of-Pocket**: Often offset 40\u201350% by government grants.\n\u2022 **Return**: Lower operational costs + 3.45% green mortgage rate + capital valuation uplift.",
+    "displayText": "### \u2696\ufe0f Net Financial Payback\n\n\u2022 **Out-of-Pocket**: Often offset 40\u201350% by government grants.\n\u2022 **Return**: Lower operational costs + green fixed mortgage rate (~3.10%\u20133.25%) + capital valuation uplift.",
     "citation": "Irish Banking & Property Economics",
     "recommendedAction": "Calculate ROI"
   },
@@ -364,7 +364,7 @@
     "category": "Estate Agent Workflow & Professional Support",
     "question": "Listing-ready energy summary",
     "speechText": "I\u2019ll prepare a clean, simple energy summary you can drop straight into your listing.",
-    "displayText": "### \ud83d\udcc4 Listing-Ready PDF Dossier\n\n\u2022 **Deliverable**: 2-page branded summary detailing BER, grant deductions, and 3.45% green mortgage eligibility.",
+    "displayText": "### \ud83d\udcc4 Listing-Ready PDF Dossier\n\n\u2022 **Deliverable**: 2-page branded summary detailing BER, grant deductions, and green mortgage eligibility (~3.10%\u20133.25%).",
     "citation": "EcoSmartHomes Professional B2B Framework",
     "recommendedAction": "Order Agent Pack (\u20ac99)"
   },
@@ -391,7 +391,7 @@
     "category": "Estate Agent Workflow & Professional Support",
     "question": "Viewing scripts",
     "speechText": "I\u2019ll give you simple lines to use during viewings \u2014 clear, confident, and easy to remember.",
-    "displayText": "### \ud83d\udde3\ufe0f Quick Viewing Lines for Negotiators\n\n\u2022 \"This home qualifies for green mortgage rates around 3.45%, saving ~\u20ac230 a month.\"\n\u2022 \"The attic and heating controls were upgraded, protecting you from carbon tax hikes.\"",
+    "displayText": "### \ud83d\udde3\ufe0f Quick Viewing Lines for Negotiators\n\n\u2022 \"This home qualifies for green mortgage fixed rates around 3.10%\u20133.25% (0.10%\u20130.35% below standard fixed, and more off SVR).\"\n\u2022 \"The attic and heating controls were upgraded, protecting you from energy price spikes.\"",
     "citation": "EcoSmartHomes Viewing Playbook",
     "recommendedAction": "Explore Scripts"
   },

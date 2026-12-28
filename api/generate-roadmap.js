@@ -92,7 +92,7 @@ export default async function handler(req, res) {
 
     const netOutlay = Math.max(0, totalGrossCost - totalGrants);
     const annualSavings = Math.max(900, curBerData.fuel - tarBerData.fuel);
-    const cleanExportCeg = 385; // 24c/kWh Clean Export Guarantee
+    const cleanExportCeg = 305; // ~19c/kWh Clean Export Guarantee (Dec 2026 range 17.16c–19.50c/kWh)
     const paybackYears = (netOutlay / (annualSavings + (reportType === 'solar' ? cleanExportCeg : 0))).toFixed(1);
 
     const roadmap = {

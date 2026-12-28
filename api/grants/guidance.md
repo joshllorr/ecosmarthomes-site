@@ -22,7 +22,7 @@ This document provides up-to-date SEAI grant figures, eligibility requirements, 
 | **Rooftop Solar PV Panels** | 0% VAT + Up to 4.3 kWp | **€1,800** |
 | **Smart Heating Controls** | Multi-Zone Digital Thermostats | **€700** |
 | **★ One-Stop-Shop Deep Retrofit** | Combined Project Cap to reach B/A/A0 | **Up to €25,500+** |
-| **Clean Export Guarantee (CEG)** | Surplus Solar Grid Feed-in | **24c / kWh avg** |
+| **Clean Export Guarantee (CEG)** | Surplus Solar Grid Feed-in | **17c–19.5c / kWh** |
 
 ---
 

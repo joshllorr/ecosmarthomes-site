@@ -662,7 +662,7 @@
       { measure: 'External Wall Insulation (The Wrap)', rule: 'Certified NSAI Agrément System', grant: '€8,000' },
       { measure: 'Triple Glazed Windows & Doors', rule: 'Certified Low-E Thermal Enclosure', grant: '€5,600' },
       { measure: 'High-Density Attic Insulation (300mm)', rule: 'U-Value <= 0.16 W/m²K', grant: '€2,500' },
-      { measure: 'Rooftop Solar PV Panels (10-Panel)', rule: '0% VAT + 24c/kWh Clean Export', grant: '€1,800' },
+      { measure: 'Rooftop Solar PV Panels (10-Panel)', rule: '0% VAT (bundled) + ~18.5c–19.5c/kWh Clean Export', grant: '€1,800 (+€600 battery)' },
       { measure: 'Smart Heating Controls Upgrade', rule: '7-Day Multi-Zone Programmers', grant: '€700' },
       { measure: 'One Stop Shop Deep Retrofit Stack Bonus', rule: 'Whole-House Multi-Measure Standard', grant: '€3,900' }
     ];

@@ -12,7 +12,7 @@ window.ECOSMART_METRICS.grants = {
   solar_pv: { amount: 1800, label: "Rooftop Solar PV Panels (0% VAT)", category: "Microgeneration", scheme: "Solar PV Grant", updated: "2026-05-01" },
   heating_controls: { amount: 700, label: "Smart Heating Controls Upgrade", category: "Controls", scheme: "SEAI Grants", updated: "2026-05-01" },
   one_stop_shop: { amount: 35000, label: "One Stop Shop (Whole-House Deep Retrofit)", category: "Deep Retrofit", scheme: "One Stop Shop", note: "Up to €35,000 in combined grants to reach B / A / A0", updated: "2026-05-01" },
-  solar_export_payments: { amount_min: 240, amount_max: 420, label: "Clean Export Guarantee (CEG Payouts)", category: "Microgeneration", scheme: "Clean Export Guarantee", note: "24c/kWh average export credit", updated: "2026-05-01" }
+  solar_export_payments: { amount_min: 190, amount_max: 340, label: "Clean Export Guarantee (CEG Payouts)", category: "Microgeneration", scheme: "Clean Export Guarantee", note: "~18.5c–19.5c/kWh standard export credit (range 17.16c–19.50c)", updated: "2026-12-28" }
 };
 
 // Official New Irish BER Scale (A0 to G) — EPBD Framework

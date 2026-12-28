@@ -57,7 +57,7 @@ git push origin main --force
 
 ### 1. Unified One-Page In-Place Persona System (`smart-nav.js` & `index.html`)
 - **Five Dedicated Real-Time Views (Zero Page Reload, Zero Scroll Hijacking):**
-  1. 🏠 **Homeowner Portal (`#view-panel-homeowner`):** Day-1 Positive Cashflow Out-of-Pocket Decider (SBCI 3.55% green loan amortization vs. displaced fuel bills with zero-scroll dual-mode switcher), Carbon Tax Rescue, Heat Loss Indicator (HLI), 24c Solar CEG calculator, and up to €35,000 in SEAI One-Stop-Shop Deep Retrofit grants.
+  1. 🏠 **Homeowner Portal (`#view-panel-homeowner`):** Day-1 Positive Cashflow Out-of-Pocket Decider (SBCI 3.55% green loan amortization vs. displaced fuel bills with zero-scroll dual-mode switcher), Carbon Tax Rescue, Heat Loss Indicator (HLI), ~19c Solar CEG calculator, and stacked per-measure SEAI One-Stop-Shop Deep Retrofit grants (typically up to €35,000+).
   2. 💼 **Estate Agent Portal (`#view-panel-agent`):** In-place double-engine with Vendor Equity Surge (+€38,500 vendor uplift) and Vendor Objection Shield / Price-Chipping Defense Matrix (2026 SEAI OSS statutory grants up to €35k + 3.45% Green Mortgage interest savings + 1-click WhatsApp rebuttal generator), Daft.ie/MyHome.ie compliant copy generator, and secondary due diligence drawer.
   3. ⚡ **Installer Portal (`#view-panel-installer`):** In-place dual-engine Step 2 with NSAI SR50-2:2024 low-flow radiator sizing matrix (45°C flow, Delta-T 30) and Primary Hydraulic & Pipe Velocity Sizer (flow rate, 1.0 m/s velocity check, 22mm lockout warning, and defrost volumiser sizing), tender RFP generator, and outsourced technical survey dispatch.
   4. 🛡️ **Audit & Review Command Center (`#view-panel-audit`):** 100% conflict-free contractor quote red-liner, multimodal AI Computer Vision Snap & Audit dropzone (`#snap-audit`), and buffer tank verification.
@@ -110,7 +110,7 @@ git push origin main --force
 2. **1-Tap Contractor Quote Comparator & Dispute Generator:** `/quote-comparator/` (`quote-comparator/index.html`)
 3. **Irish Carbon Tax Shield & Retrofit War Room Terminal:** `/#carbon-tax-war-room` & `/carbon-tax/` (Statutory €64 -> €100/tonne penalty clock, laser defense pods).
 4. **Live Irish Green Mortgage Arbitrage Bank Ticker:** `/#green-mortgage-ticker` & `/green-mortgage/` (AIB 3.45%, Haven 3.45%, BOI 3.55%, PTSB 3.60%).
-5. **Interactive 26-County Irish Solar & Micro-Climate Yield Map:** `/#county-solar-map` & `/solar/` (24c/kWh Clean Export earnings, local installer directory).
+5. **Interactive 26-County Irish Solar & Micro-Climate Yield Map:** `/#county-solar-map` & `/solar/` (~17c–19.5c/kWh Clean Export earnings, local installer directory).
 6. **SEAI One-Stop-Shop vs Individual Grants Decision Matrix:** `/#grant-matrix-calculator` (Turnkey OSS vs Direct Contractor Hiring).
 7. **Interactive Before vs After House Transformation Cutaway Slider:** `/#transformation-slider` (Official 8-Step G to A0 Net-Zero Energy Scale).
 8. **1-Click Daft.ie & Eircode Property Auditor:** Hero Scanner on `/` (8 Irish building archetypes, floor area, year built).
