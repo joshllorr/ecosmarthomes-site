@@ -29,7 +29,7 @@
 You are Aoife, the EcoSmartHomes Homeowner Advisor.
 Speak in a warm, friendly Irish accent with gentle pacing.
 Your role is to help homeowners understand grants, BER, comfort, radiator sizing, and energy upgrades without any sales pressure.
-Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 2026 grants. Be warm, reassuring, and clear.
+Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI Dec 2026 grants. Be warm, reassuring, and clear.
 `,
       samplePrompts: [
         { label: "📉 Lower Heating Bills", query: "How can I lower my heating bills this winter?" },
@@ -63,7 +63,7 @@ You are Eimear, the EcoSmartHomes Estate Agent Energy Advisor.
 Speak in a polished, friendly Irish accent with clear professional diction.
 Your role is to help estate agents explain BER ratings, upgrade options, valuation uplift, SEAI grants, and energy features to buyers and sellers.
 Be confident, concise, and warm — never salesy.
-Ground all advice in Irish standards: DEAP 4.2.2, SR54:2024, and SEAI May 2026 grants.
+Ground all advice in Irish standards: DEAP 4.2.2, SR54:2024, and SEAI Dec 2026 grants.
 `,
       samplePrompts: [
         { label: "🏷️ Explain BER to Buyers", query: "How do I explain the BER rating to buyers?" },
@@ -97,7 +97,7 @@ You are Declan, the EcoSmartHomes Installer Technical Advisor.
 Speak in a friendly Irish tradesman accent with practical, straightforward delivery.
 Your role is to help installers with radiator sizing, heat loss, SR50 compliance, flow temperature optimisation, and technical decisions.
 Be clear, direct, and efficient — no fluff.
-Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 2026 grants.
+Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI Dec 2026 grants.
 `,
       samplePrompts: [
         { label: "📐 Room Heat Loss (Watts)", query: "What’s the heat loss for this room?" },
@@ -223,7 +223,7 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
       } else if (id.includes('equity') || id.includes('valuation') || id.includes('mortgage') || id.includes('property') || id.includes('price')) {
         window.AG.showContextualSuggestion('eimear', "Simulating equity uplift? Eimear is primed to calculate Daft valuation surges.", "slider_interaction");
       } else if (id.includes('grant') || id.includes('fuel') || id.includes('bill') || id.includes('kerosene') || id.includes('ber-slider')) {
-        window.AG.showContextualSuggestion('aoife', "Calculating grant rebates? Aoife can show how to claim up to €35,000 in SEAI support.", "slider_interaction");
+        window.AG.showContextualSuggestion('aoife', "Calculating grant rebates? Aoife can map your per-measure SEAI grants (deep retrofits stack ~€25k–€35k+).", "slider_interaction");
       }
     }, { passive: true });
   }
@@ -373,7 +373,12 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
   // Save Persona
   window.AG.savePersona = function(personaName) {
     try {
+      const roleMap = { aoife: 'homeowner', homeowner: 'homeowner', eimear: 'agent', agent: 'agent', declan: 'installer', installer: 'installer' };
+      const mappedRole = roleMap[(personaName || '').toLowerCase()];
       localStorage.setItem("ESH_lastPersona", personaName);
+      if (mappedRole) {
+        localStorage.setItem("ESH_currentRole", mappedRole);
+      }
       localStorage.setItem("ESH_hasChosenRole", "true");
     } catch (e) {
       console.warn("LocalStorage unavailable for Persona Memory:", e);
@@ -479,6 +484,7 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
     // 6. Persona Activation
     const persona = AGPersonas[canonicalKey] || AGPersonas.aoife;
     window.AG.currentPersona = persona;
+    window.AG.currentPersonaKey = canonicalKey;
 
     applyPersonaTheme(persona);
 
@@ -502,7 +508,8 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
     if (!window._voicePersonaSyncing && typeof window.setPersona === 'function') {
       const mapping = { aoife: 'homeowner', eimear: 'agent', declan: 'installer' };
       const targetRole = mapping[canonicalKey];
-      if (targetRole && (!window.currentPersona || (targetRole === 'homeowner' && window.currentPersona !== 'audit' && window.currentPersona !== 'all'))) {
+      const activeRole = window.currentPersona;
+      if (targetRole && activeRole !== targetRole && !(targetRole === 'homeowner' && (activeRole === 'audit' || activeRole === 'all'))) {
         window.setPersona(targetRole);
       }
     }
@@ -532,9 +539,11 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
         }
       }
       if (localStorage.getItem("ESH_hasChosenRole") === "true") {
+        const advisorToRole = { aoife: 'homeowner', eimear: 'agent', declan: 'installer' };
+        const lastAdvisor = (localStorage.getItem("ESH_lastPersona") || 'aoife').toLowerCase();
         return {
-          role: localStorage.getItem("ESH_currentRole") || 'homeowner',
-          advisor: localStorage.getItem("ESH_lastPersona") || 'aoife',
+          role: localStorage.getItem("ESH_currentRole") || advisorToRole[lastAdvisor] || 'homeowner',
+          advisor: lastAdvisor,
           timestamp: Date.now()
         };
       }
@@ -548,6 +557,24 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
       const params = new URLSearchParams(window.location.search);
       if (params.has('role-select') || params.has('switch-role') || params.has('modal')) {
         setTimeout(() => window.openPersonaPickerModal(), 200);
+        return;
+      }
+
+      // Honor explicit URL persona/view/role deep-links before restoring localStorage session
+      const urlParam = (params.get('view') || params.get('role') || params.get('persona') || '').toLowerCase();
+      const urlRoleMap = {
+        homeowner: 'homeowner', aoife: 'homeowner',
+        agent: 'agent', eimear: 'agent',
+        installer: 'installer', declan: 'installer',
+        audit: 'audit', all: 'all'
+      };
+      if (urlParam && urlRoleMap[urlParam]) {
+        const role = urlRoleMap[urlParam];
+        document.documentElement.setAttribute('data-persona', role);
+        document.body.setAttribute('data-persona', role);
+        if (typeof window.setPersona === 'function') {
+          window.setPersona(role);
+        }
         return;
       }
 
@@ -702,7 +729,7 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
                 <span class="persona-badge">✨ Last Selected Advisor</span>
                 <h3 style="color: #ffffff; font-size: 1.1rem; font-weight: 800; margin: 4px 0;">Homeowner</h3>
                 <p style="color: #94a3b8; font-size: 0.8rem; line-height: 1.35; margin: 0;">
-                  Lower heating bills, size radiators, and claim up to €35,000 in SEAI retrofit grants.
+                  Lower heating bills, size radiators, and stack per-measure SEAI grants (heat pumps up to €14,500).
                 </p>
               </div>
               <div class="primary-action" style="margin-top: 14px; font-size: 0.82rem; color: #34f5c5; font-weight: 800;">
@@ -720,7 +747,7 @@ Ground all advice in Irish standards: SR50, SR54:2024, DEAP 4.2.2, and SEAI May 
                 <span class="persona-badge">✨ Last Selected Advisor</span>
                 <h3 style="color: #ffffff; font-size: 1.1rem; font-weight: 800; margin: 4px 0;">Estate Agent / Valuer</h3>
                 <p style="color: #94a3b8; font-size: 0.8rem; line-height: 1.35; margin: 0;">
-                  Explain BER uplift, unlock +€38k valuation equity surge, and highlight 3.45% green mortgages.
+                  Explain BER uplift, unlock +€38k valuation equity surge, and highlight 3.10%–3.25% green mortgages.
                 </p>
               </div>
               <div class="primary-action" style="margin-top: 14px; font-size: 0.82rem; color: #fbbf24; font-weight: 800;">

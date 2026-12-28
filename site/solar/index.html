@@ -30,6 +30,7 @@
   <title>Solar Panel Calculator Ireland 2026: €1,800 SEAI Grant</title>
   <meta name="description" content="Enter your Eircode for instant solar PV roof yield, €1,800 SEAI grant (+€600 battery), 0% VAT savings &amp; ~18.5c–19.5c/kWh CEG export income. Call 089 981 2266." />
   <link rel="canonical" href="https://www.ecosmarthomes.ie/solar" />
+  <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,8 +115,8 @@
     .nav-links-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
+      gap: 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       overflow-x: auto;
       white-space: nowrap;
@@ -125,6 +126,9 @@
     }
     .nav-links-wrap::-webkit-scrollbar {
       display: none;
+    }
+    @media (max-width: 1024px) {
+      .nav-links-wrap { display: none; }
     }
     .nav-inner > a,
     .nav-inner > div {

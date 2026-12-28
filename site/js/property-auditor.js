@@ -132,7 +132,7 @@
       fuel: 'Natural Gas (€3,400/yr)',
       heatLoss: '12.4 kW',
       hpSize: '14.0 kW Monobloc',
-      grantCap: '€35,000 SEAI Grant',
+      grantCap: '~€35k+ Per-Measure Stack',
       valuation: '€925,000',
       equitySurge: '+€65,000',
       matchType: 'demo',
@@ -176,7 +176,7 @@
       fuel: 'Kerosene Oil (€3,650/yr)',
       heatLoss: '11.2 kW',
       hpSize: '12.0 kW Monobloc',
-      grantCap: '€35,000 SEAI Grant',
+      grantCap: '~€35k+ Per-Measure Stack',
       valuation: '€475,000',
       equitySurge: '+€48,000',
       matchType: 'demo',
@@ -198,7 +198,7 @@
       fuel: 'Kerosene Oil (€3,900/yr)',
       heatLoss: '9.5 kW',
       hpSize: '10.0 kW Monobloc',
-      grantCap: '€35,000 SEAI Grant',
+      grantCap: '~€35k+ Per-Measure Stack',
       valuation: '€295,000',
       equitySurge: '+€34,000',
       matchType: 'demo',
@@ -264,7 +264,7 @@
       fuel: 'Natural Gas (€3,200/yr)',
       heatLoss: '10.8 kW',
       hpSize: '11.5 kW Monobloc',
-      grantCap: '€35,000 SEAI Grant',
+      grantCap: '~€35k+ Per-Measure Stack',
       valuation: '€440,000',
       equitySurge: '+€45,000',
       matchType: 'demo',
@@ -285,7 +285,7 @@
       fuel: 'Kerosene Oil (€3,900/yr)',
       heatLoss: '9.5 kW',
       hpSize: '10.0 kW Monobloc',
-      grantCap: '€35,000 SEAI Grant',
+      grantCap: '~€35k+ Per-Measure Stack',
       equitySurge: '+€34,000',
       simHouse: 'bungalow',
       simFuel: 'oil'
@@ -927,7 +927,7 @@
     if (!resultsContainer) return;
 
     const targetBerClean = data.targetBer ? data.targetBer.split(' ')[0] : 'A0';
-    const grantAmount = data.grantCap ? data.grantCap.split(' ')[0] : '€35,000';
+    const grantAmount = data.grantCap ? data.grantCap.split(' ')[0] : '~€25k–€35k+';
     const equitySurge = data.equitySurge || '+€38,000';
     const statusMeta = getStatusMeta(data);
     const displayAddr = formatDisplayAddress(data);
@@ -1041,9 +1041,9 @@
         <!-- 4 High-Impact Conversion & Engineering Metric Boxes -->
         <div class="eircode-meta-grid">
           <div class="eircode-meta-box dossier-card-stagger" style="animation-delay: 0ms;">
-            <div style="font-size: 0.68rem; color: #94a3b8; font-family: monospace; font-weight: 800;">💶 MAX SEAI GRANT POT</div>
+            <div style="font-size: 0.68rem; color: #94a3b8; font-family: monospace; font-weight: 800;">💶 EST. SEAI GRANT STACK</div>
             <div style="font-size: 1.25rem; font-weight: 900; color: #38bdf8; margin-top: 2px;">${escapeHtml(grantAmount)}</div>
-            <div style="font-size: 0.72rem; color: #38bdf8;">Direct SEAI Grant Protection</div>
+            <div style="font-size: 0.72rem; color: #38bdf8;">Per-Measure SEAI Grants (No Single Cap)</div>
           </div>
           <div class="eircode-meta-box dossier-card-stagger" style="animation-delay: 100ms;">
             <div style="font-size: 0.68rem; color: #94a3b8; font-family: monospace; font-weight: 800;">📈 CAPITAL EQUITY SURGE</div>
@@ -1052,7 +1052,7 @@
           </div>
           <div class="eircode-meta-box dossier-card-stagger" style="animation-delay: 200ms;">
             <div style="font-size: 0.68rem; color: #94a3b8; font-family: monospace; font-weight: 800;">📉 GREEN MORTGAGE ARBITRAGE</div>
-            <div style="font-size: 1.25rem; font-weight: 900; color: #fbbf24; margin-top: 2px;">3.45% BPFI Rate</div>
+            <div style="font-size: 1.25rem; font-weight: 900; color: #fbbf24; margin-top: 2px;">3.10%–3.25% Green Fixed</div>
             <div style="font-size: 0.72rem; color: #fbbf24;">Save ~€185–€240/mo Repayments</div>
           </div>
           <div class="eircode-meta-box dossier-card-stagger" style="animation-delay: 300ms;">
@@ -1074,7 +1074,7 @@
            class="btn-dossier-checkout-primary"
            onclick="if(window.triggerHaptic) window.triggerHaptic(12);"
            style="display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #34f5c5 0%, #10b981 100%); color: #00241b; font-weight: 900; font-size: 0.96rem; padding: 14px 18px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 20px rgba(52,245,197,0.4); width: 100%; box-sizing: border-box; text-align: center; margin-top: 16px; transition: transform 0.15s ease;">
-          <span>⭐</span> <span>Claim €35,000 Grant Lock &amp; Book Independent Survey (€149) →</span>
+          <span>⭐</span> <span>Claim Per-Measure SEAI Grant Lock &amp; Book Independent Survey (€149) →</span>
         </a>
 
         <!-- Secondary Balanced Actions -->
@@ -1539,7 +1539,7 @@
     syncExternalCalculators(data, archetypeKey);
 
     const toastTitles = {
-      bungalow: 'Calibrated: 1970s Bungalow (G ➔ A0 · €35k Grant)',
+      bungalow: 'Calibrated: 1970s Bungalow (G ➔ A0 · ~€35k+ Est. Stack)',
       semi: 'Calibrated: 1990s Cavity Semi-D (D ➔ A0 · €31.5k Grant)',
       timber: 'Calibrated: 2000s Timber-Frame (C ➔ A0 · €28.5k Grant)',
       terrace: 'Calibrated: Pre-1960 Solid Terrace (G ➔ A · €26.5k Grant)'

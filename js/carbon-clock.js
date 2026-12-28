@@ -27,25 +27,29 @@
     tick();
   }
 
-  // Carbon Tax Schedule per tonne CO2 (Irish Climate Act)
-  const taxRates = {
-    2026: 71.00,
-    2027: 78.50,
-    2028: 86.00,
-    2029: 93.50,
-    2030: 100.00
+  // Budget 2027 Statutory Domestic Heating Carbon Tax (frozen 2026-2030)
+  // Auto fuels (petrol/diesel) sit at €71.00/tonne separately.
+  const DOMESTIC_CARBON_TAX = 48.50;
+
+  // Illustrative EU ETS2 residential heating carbon price scenario (scheduled from 2028; market-determined)
+  const ETS2_ILLUSTRATIVE = {
+    2026: 0,
+    2027: 0,
+    2028: 45.00,
+    2029: 50.00,
+    2030: 55.00
   };
 
-  // Emissions per fuel unit (kg CO2)
-  // Kerosene: 2.54 kg CO2 / Litre
-  // Natural Gas: 0.203 kg CO2 / kWh
-  // LPG: 1.55 kg CO2 / Litre
-  // Coal/Solid Fuel: 3.85 kg CO2 / kg
+  // Emissions per fuel unit (kg CO2) and Irish VAT rate applied on top of carbon tax
+  // Kerosene: 2.54 kg CO2 / Litre (13.5% VAT)
+  // Natural Gas: 0.203 kg CO2 / kWh (9% VAT)
+  // LPG: 1.55 kg CO2 / Litre (13.5% VAT)
+  // Coal/Solid Fuel: 3.85 kg CO2 / kg (13.5% VAT)
   const emissionFactors = {
-    'oil': { factor: 2.54, unit: 'Litres', defaultVol: 1800, min: 500, max: 4000, step: 100 },
-    'gas': { factor: 0.203, unit: 'kWh', defaultVol: 16000, min: 4000, max: 35000, step: 1000 },
-    'lpg': { factor: 1.55, unit: 'Litres', defaultVol: 2200, min: 500, max: 5000, step: 100 },
-    'coal': { factor: 3.85, unit: 'Bags (40kg)', defaultVol: 40, min: 10, max: 120, step: 5, multiplier: 40 }
+    'oil': { factor: 2.54, vat: 0.135, unit: 'Litres', defaultVol: 1800, min: 500, max: 4000, step: 100 },
+    'gas': { factor: 0.203, vat: 0.09, unit: 'kWh', defaultVol: 16000, min: 4000, max: 35000, step: 1000 },
+    'lpg': { factor: 1.55, vat: 0.135, unit: 'Litres', defaultVol: 2200, min: 500, max: 5000, step: 100 },
+    'coal': { factor: 3.85, vat: 0.135, unit: 'Bags (40kg)', defaultVol: 40, min: 10, max: 120, step: 5, multiplier: 40 }
   };
 
   function updateHouseholdCarbonMath() {
@@ -58,6 +62,7 @@
     const fuelType = fuelSelect.value || 'oil';
     const fuelConfig = emissionFactors[fuelType] || emissionFactors['oil'];
     const volume = parseFloat(volSlider.value) || fuelConfig.defaultVol;
+    const vatPctLabel = (fuelConfig.vat * 100).toFixed(fuelConfig.vat === 0.09 ? 0 : 1);
 
     if (volDisplay) {
       volDisplay.textContent = `${volume.toLocaleString()} ${fuelConfig.unit}/year`;
@@ -71,10 +76,8 @@
     const years = [2026, 2027, 2028, 2029, 2030];
 
     years.forEach(year => {
-      const rate = taxRates[year];
-      const baseTax = co2TonnesPerYear * rate;
-      const vatOnTax = baseTax * 0.09; // 9% VAT on carbon tax
-      const totalYearTax = baseTax + vatOnTax;
+      const combinedRate = DOMESTIC_CARBON_TAX + ETS2_ILLUSTRATIVE[year];
+      const totalYearTax = co2TonnesPerYear * combinedRate * (1 + fuelConfig.vat);
 
       cumulativeTax2026to2030 += totalYearTax;
 
@@ -84,14 +87,26 @@
       }
     });
 
+    const statutoryOnly5Yr = co2TonnesPerYear * DOMESTIC_CARBON_TAX * (1 + fuelConfig.vat) * 5;
+    const roundedCum = Math.round(cumulativeTax2026to2030);
+    const roundedStat = Math.round(statutoryOnly5Yr);
+    const roundedEts2 = Math.max(0, roundedCum - roundedStat);
+
     const setTxt = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
 
-    setTxt('tax-val-2026-bite', `€${Math.round((co2TonnesPerYear * taxRates[2026]) * 1.09).toLocaleString()}/yr`);
-    setTxt('tax-val-2030-bite', `€${Math.round((co2TonnesPerYear * taxRates[2030]) * 1.09).toLocaleString()}/yr`);
-    setTxt('tax-val-cumulative', `€${Math.round(cumulativeTax2026to2030).toLocaleString()}`);
+    const year2026Tax = co2TonnesPerYear * DOMESTIC_CARBON_TAX * (1 + fuelConfig.vat);
+    const year2030Tax = co2TonnesPerYear * (DOMESTIC_CARBON_TAX + ETS2_ILLUSTRATIVE[2030]) * (1 + fuelConfig.vat);
+
+    setTxt('tax-val-2026-bite', `€${Math.round(year2026Tax).toLocaleString()}/yr`);
+    setTxt('tax-val-2030-bite', `€${Math.round(year2030Tax).toLocaleString()}/yr`);
+    setTxt('tax-val-cumulative', `€${roundedCum.toLocaleString()}`);
+    setTxt(
+      'tax-val-breakdown',
+      `€${roundedStat.toLocaleString()} Irish carbon tax (€48.50/t) + ~€${roundedEts2.toLocaleString()} illustrative 2028–2030 EU ETS2 (incl. ${vatPctLabel}% VAT)`
+    );
     setTxt('tax-val-co2-tonnes', `${co2TonnesPerYear.toFixed(1)} Tonnes CO₂/yr`);
 
     // Inaction comparison: 5 years of fuel + tax inflation vs Heat Pump Net Cost

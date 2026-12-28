@@ -150,7 +150,7 @@
 
   function getTopicTitle(topicKey) {
     const titles = {
-      grants: '2026 SEAI Grant Roadmap (Up to €35k)',
+      grants: '2026 Per-Measure SEAI Grants (~€25k–€35k+)',
       cashflow: 'Day-1 Positive Cashflow Ledger',
       carbontax: '2026–2030 Carbon Tax Shield',
       heatpump: 'NSAI Heat Pump & Radiator Sizing'

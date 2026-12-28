@@ -28,7 +28,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Irish Home "Digital Twin" & Retrofit Simulator | EcoSmartHomes</title>
-  <meta name="description" content="Simulate transforming a typical Irish home in real time. Toggle Solar PV, Heat Pump, External Insulation, and Triple Glazing. Watch your BER jump to A0, unlock €35,000 in SEAI grants, and export your certified retrofit blueprint.">
+  <meta name="description" content="Simulate transforming a typical Irish home in real time. Toggle Solar PV, Heat Pump, External Insulation, and Triple Glazing. Watch your BER jump to A0, stack per-measure SEAI grants (heat pumps up to €14,500 w/ scrappage; deep retrofits typically €25,000–€35,000+), and export your certified retrofit blueprint.">
   <link rel="canonical" href="https://www.ecosmarthomes.ie/digital-twin" />
   
   <!-- Fonts -->
@@ -328,7 +328,7 @@
       Irish Home "Digital Twin" & Retrofit Simulator
     </h1>
     <p style="color: #94a3b8; font-size: 1.05rem; max-width: 820px; margin: 0 auto 14px auto; line-height: 1.6;">
-      Explore what happens when you renovate an Irish home. Toggle individual retrofit upgrades below to watch the digital cross-section illuminate, trace your <strong>8-band BER jump (G ➔ A0)</strong>, stack up to <strong>€35,000 in SEAI grants</strong>, and export your certified blueprint.
+      Explore what happens when you renovate an Irish home. Toggle individual retrofit upgrades below to watch the digital cross-section illuminate, trace your <strong>8-band BER jump (G ➔ A0)</strong>, stack fixed per-measure <strong>SEAI grants</strong> (heat pumps up to €14,500 w/ scrappage; deep retrofits typically €25,000–€35,000+), and export your certified blueprint.
     </p>
 
     <!-- 8-Step Official BER Scale Gauge Bar -->
@@ -428,7 +428,7 @@
       <div class="twin-telemetry-hud">
         <div class="hud-stat-box">
           <div class="hud-stat-label">💶 SEAI Grants Cash</div>
-          <div class="hud-stat-value text-mint" id="hudGrantCash">€1,800</div>
+          <div class="hud-stat-value text-mint" id="hudGrantCash">€2,400</div>
           <span style="font-size: 0.7rem; color: #94a3b8;">100% Direct Rebate</span>
         </div>
 
@@ -467,7 +467,7 @@
           <span style="font-size: 1.8rem;">☀️</span>
           <div>
             <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">6kW Solar PV + 10kWh Battery</div>
-            <div style="font-size: 0.75rem; color: #34f5c5;">+€1,800 SEAI Grant · 5,970 kWh/yr Solar Harvest</div>
+            <div style="font-size: 0.75rem; color: #34f5c5;">+€2,400 SEAI Grant (€1,800 PV + €600 Battery) · 5,970 kWh/yr</div>
           </div>
         </div>
         <div class="switch-pill"></div>
@@ -479,7 +479,7 @@
           <span style="font-size: 1.8rem;">⚡</span>
           <div>
             <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">Air-to-Water Heat Pump & Sizing</div>
-            <div style="font-size: 0.75rem; color: #38bdf8;">+€6,500 SEAI Grant · 100% Carbon Tax Immunity</div>
+            <div style="font-size: 0.75rem; color: #38bdf8;">+€14,500 SEAI Grant (incl. €2k scrappage) · Carbon Tax Shield</div>
           </div>
         </div>
         <div class="switch-pill"></div>
@@ -521,12 +521,12 @@
         <div class="switch-pill"></div>
       </div>
 
-      <!-- Green Mortgage 3.45% Unlock Notice -->
+      <!-- Green Mortgage 3.10%-3.25% Unlock Notice -->
       <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid #f59e0b; border-radius: 12px; padding: 12px; margin-top: 16px;" id="mortgageUnlockNotice">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 1.2rem;">🏛️</span>
           <span style="font-size: 0.82rem; font-weight: 800; color: #fbbf24;" id="mortgageUnlockText">
-            3.45% Green Mortgage Rate: LOCKED (Requires B3 or A-Rating)
+            3.10%–3.25% Green Mortgage Rate: LOCKED (Requires B3 or A-Rating)
           </span>
         </div>
       </div>
@@ -595,7 +595,7 @@
 
         // 1. Solar PV
         if (state.solar) {
-          totalGrants += 1800;
+          totalGrants += 2400; // €1,800 Solar PV + €600 Battery
           billSavings += 1250;
           equitySurge += 12000;
           berScore += 1;
@@ -609,7 +609,7 @@
 
         // 2. Heat Pump
         if (state.hp) {
-          totalGrants += 6500;
+          totalGrants += 14500; // €12,500 base + €2,000 boiler scrappage
           billSavings += 1600;
           carbonTaxShielded += 3200;
           equitySurge += 18000;
@@ -683,10 +683,7 @@
           if (svgEv) svgEv.style.opacity = '0.25';
         }
 
-        // One-stop-shop bonus grant if 3 or more deep measures
-        if (state.hp && state.insulation && state.windows) {
-          totalGrants = 35000; // Cap at max €35k SEAI turnkey grant
-        }
+        // SEAI Dec 2026: fixed per-measure grants stack with no single €35,000 cap
 
         // Clamp BER Score to 7 (A0)
         if (berScore > 7) berScore = 7;
@@ -730,7 +727,7 @@
           }
           if (mortgageText) {
             mortgageText.style.color = '#34f5c5';
-            mortgageText.innerHTML = `✨ 3.45% Green Mortgage Rate: <strong>UNLOCKED!</strong> (Band ${currentBand} qualifies for AIB, Haven, BOI)`;
+            mortgageText.innerHTML = `✨ 3.10%–3.25% Green Mortgage Rate: <strong>UNLOCKED!</strong> (Band ${currentBand} qualifies: AIB/BOI 3.10%, Haven 3.20%, PTSB 3.25%)`;
           }
         } else {
           if (mortgageNotice) {
@@ -739,7 +736,7 @@
           }
           if (mortgageText) {
             mortgageText.style.color = '#fbbf24';
-            mortgageText.innerHTML = `🏛️ 3.45% Green Mortgage Rate: LOCKED (Requires B3 or A-Rating, currently Band ${currentBand})`;
+            mortgageText.innerHTML = `🏛️ 3.10%–3.25% Green Mortgage Rate: LOCKED (Requires B3 or A-Rating, currently Band ${currentBand})`;
           }
         }
       }
@@ -753,7 +750,7 @@
         if (state.windows) selected.push('Triple Glazed Windows');
         if (state.ev) selected.push('Smart EV Charger (7c Night Rate)');
 
-        const grantCash = document.getElementById('hudGrantCash')?.innerText || '€1,800';
+        const grantCash = document.getElementById('hudGrantCash')?.innerText || '€2,400';
         const bill = document.getElementById('hudAnnualBill')?.innerText || '€3,600/yr';
 
         const upgradeList = selected.map(s => '- ' + s).join('\n');
@@ -787,7 +784,7 @@
 
         doc.setFontSize(10);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Generated: ${new Date().toLocaleDateString('en-IE')} | SEAI May 2026 Climate Action Framework`, 20, 44);
+        doc.text(`Generated: ${new Date().toLocaleDateString('en-IE')} | SEAI Dec 2026 Climate Action Framework`, 20, 44);
 
         doc.setDrawColor(52, 245, 197);
         doc.line(20, 48, 190, 48);
@@ -800,8 +797,8 @@
 
         doc.setFontSize(10);
         doc.setTextColor(203, 213, 225);
-        if (state.solar) { doc.text("● 6kW Rooftop Solar PV & 10kWh Battery (+€1,800 SEAI Grant)", 25, y); y += 8; }
-        if (state.hp) { doc.text("● Air-to-Water Heat Pump & NSAI SR50 Sizing (+€6,500 SEAI Grant)", 25, y); y += 8; }
+        if (state.solar) { doc.text("● 6kW Rooftop Solar PV & 10kWh Battery (+€2,400 SEAI Grant: €1,800 PV + €600 Battery)", 25, y); y += 8; }
+        if (state.hp) { doc.text("● Air-to-Water Heat Pump & NSAI SR50 Sizing (+€14,500 SEAI Grant incl. €2k scrappage)", 25, y); y += 8; }
         if (state.insulation) { doc.text("● External Wall Insulation (EWI) Wrap & 300mm Attic (+€9,500 SEAI Grant)", 25, y); y += 8; }
         if (state.windows) { doc.text("● Acoustic Triple Glazed Windows & Airtight Membrane (+€4,000 SEAI Grant)", 25, y); y += 8; }
         if (state.ev) { doc.text("● Smart EV Charger & Super-Off-Peak Tariff Arbitrage (+€300 SEAI Grant)", 25, y); y += 8; }

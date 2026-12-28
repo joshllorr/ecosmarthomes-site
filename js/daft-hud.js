@@ -45,8 +45,8 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;font-size:0.8rem;">
         <div style="background:#001711;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);">
-          <div style="color:#94a3b8;font-size:0.68rem;">SEAI Grant Pot:</div>
-          <strong style="color:#fcd34d;">Up to €35,000</strong>
+          <div style="color:#94a3b8;font-size:0.68rem;">Est. Per-Measure Grants:</div>
+          <strong style="color:#fcd34d;">~€25k–€35k+ Stack</strong>
         </div>
         <div style="background:#001711;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);">
           <div style="color:#94a3b8;font-size:0.68rem;">Green Mortgage:</div>

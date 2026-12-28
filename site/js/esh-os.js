@@ -179,7 +179,7 @@
         shortTitle: 'BER Matrix',
         url: '/ber-matrix',
         icon: '📈',
-        badge: 'Official May 2026',
+        badge: 'Official Dec 2026',
         category: 'agent',
         personas: ['homeowner', 'agent'],
         description: 'Simulate the €38k+ property equity boost from stepping your BER to an A-rating.'
@@ -190,7 +190,7 @@
         shortTitle: 'Green Mortgage',
         url: '/green-mortgage',
         icon: '🏦',
-        badge: '3.45% Lending',
+        badge: '3.10%–3.25% Fixed',
         category: 'agent',
         personas: ['homeowner', 'agent'],
         description: 'Calculate lifetime interest deductions across AIB, Bank of Ireland & PTSB.'
@@ -611,7 +611,7 @@
 
     const p = state.property;
     const f = state.financials;
-    const formattedGrants = f.eligibleGrants ? `€${f.eligibleGrants.toLocaleString()}` : '€35,000';
+    const formattedGrants = f.eligibleGrants ? `~€${f.eligibleGrants.toLocaleString()}` : '~€25k–€35k+';
     const homeLabel = p.homeType.charAt(0).toUpperCase() + p.homeType.slice(1);
 
     widget.innerHTML = `
@@ -620,7 +620,7 @@
         <span class="eco-os-blueprint-tag">EcoOS Live</span>
         <span class="eco-os-blueprint-prop">${homeLabel} (${p.floorArea}m²)</span>
         <span class="eco-os-blueprint-ber">${p.currentBer} ➔ ${p.targetBer}</span>
-        <span class="eco-os-blueprint-grant">${formattedGrants} Grants</span>
+        <span class="eco-os-blueprint-grant">${formattedGrants} Est. Grants</span>
         <span class="eco-os-blueprint-cmd">⌘K</span>
       </button>
     `;

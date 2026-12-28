@@ -30,6 +30,7 @@
   <title>Smart Meter & Night-Rate Battery Arbitrage Slasher | EcoSmartHomes</title>
   <meta name="description" content="Calculate how charging a 5kWh or 10kWh home battery at ~8.9c–12.3c/kWh EV night-boost rates and discharging during ~38c peak hours cuts Irish electricity bills.">
   <link rel="canonical" href="https://www.ecosmarthomes.ie/tools/battery-arbitrage" />
+  <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,11 +117,21 @@
     .nav-links-wrap {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.82rem;
+      gap: 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       overflow-x: auto;
       white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      scrollbar-width: none;
+    }
+    .nav-links-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-inner > a,
+    .nav-inner > div {
+      flex-shrink: 0;
     }
     .nav-link-item {
       color: #cbd5e1;
@@ -128,7 +139,50 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
       transition: color 0.2s;
+    }
+    .arbitrage-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+    }
+    .arbitrage-main-grid > * {
+      min-width: 0;
+    }
+    .tariff-provider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .battery-pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1024px) {
+      .nav-links-wrap {
+        display: none;
+      }
+    }
+    @media (max-width: 900px) {
+      .arbitrage-main-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .arbitrage-card-dark {
+        padding: 20px 16px;
+      }
+    }
+    @media (max-width: 480px) {
+      .tariff-provider-grid {
+        grid-template-columns: 1fr;
+      }
+      .battery-pack-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .nav-link-item:hover {
       color: var(--color-mint);
@@ -295,7 +349,7 @@
     
     <div class="arbitrage-card-dark">
       
-      <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px;">
+      <div class="arbitrage-main-grid">
         
         <!-- Left Column: Utility Provider & Hardware Tuning -->
         <div>
@@ -306,7 +360,7 @@
             Select Electricity Provider:
           </label>
           
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+          <div class="tariff-provider-grid">
             <div class="tariff-card active" id="tariff-energia" onclick="setTariff('energia')">
               <div style="font-weight: 800; color: #ffffff; font-size: 0.92rem;">Energia EV Smart</div>
               <div style="font-size: 0.75rem; color: var(--color-mint); margin-top: 2px; font-family: 'IBM Plex Mono', monospace;">Night: 12.3c | Peak: 37.8c</div>
@@ -329,7 +383,7 @@
           <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace;">
             Select Modular Home Battery Storage:
           </label>
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+          <div class="battery-pack-grid">
             <button type="button" class="battery-pill-btn" id="btn-bat-5" onclick="setBattery(5.1)">
               🔋 5.1 kWh<br><small style="color: #94a3b8; font-size: 0.7rem;">Standard Home</small>
             </button>

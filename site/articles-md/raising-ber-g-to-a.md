@@ -21,7 +21,7 @@ Upgrading a G-rated home to an A-rating requires a structured, sequence-driven s
 
 ### Step 4: Heat Pump Integration (C ➔ B1 Jump)
 - **Target**: Air-to-Water heat pump system with weather compensation controls.
-- **SEAI Grant**: €6,500 + €200 technical assessment grant.
+- **SEAI Grant**: Up to €14,500 (€12,500 base + €2,000 boiler scrappage; €11,500 apartments) + €200 technical assessment grant.
 
 ### Step 5: Solar PV Micro-Generation (B1 ➔ A2 Jump)
 - **Target**: 4.5 kWp Solar PV array + 5 kWh battery storage.

@@ -637,13 +637,13 @@
   <div class="grants-grid">
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">SEAI Deep Retrofit Grant</strong>
-      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">Up to €35,000</span>
-      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">For multi-measure B2/A-rating upgrades (attic, external wrap, heat pump).</p>
+      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">~€25k–€35k+ Typical Stack</span>
+      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Fixed per-measure SEAI grants (no single cap) for multi-measure B2/A-rating upgrades.</p>
     </div>
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">Heat Pump & Radiator Grant</strong>
-      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">€6,500 – €12,500</span>
-      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">NSAI SR50 compliant low-flow heating & boiler replacement.</p>
+      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">Up to €14,500</span>
+      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">€12,500 base + €2,000 boiler scrappage (€11,500 apts) · NSAI SR50 compliant.</p>
     </div>
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">Solar PV + Battery Storage</strong>
@@ -651,9 +651,9 @@
       <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Cuts electricity bills by 60% with day/night arbitrage.</p>
     </div>
     <div class="grant-card">
-      <strong style="color: #065f46; font-size: 0.82rem; display: block;">3.45% Green Mortgage Slasher</strong>
+      <strong style="color: #065f46; font-size: 0.82rem; display: block;">3.10%–3.25% Green Fixed Mortgage</strong>
       <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">~€230/month Saved</span>
-      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Unlocks discount mortgage rates on B3 or better ratings.</p>
+      <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Unlocks green fixed rates on BER A1–B3 (or simplified A / B) ratings.</p>
     </div>
   </div>
 

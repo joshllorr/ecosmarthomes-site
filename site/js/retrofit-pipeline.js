@@ -11,7 +11,7 @@
   const API_UPLOAD_URL = '/api/retrofit/upload-document';
   const BACKUP_API_URL = 'http://34.121.195.76:5173/api/retrofit/upload-document';
 
-  // SEAI May 2026 Grant Matrix
+  // SEAI Dec 2026 Grant Matrix
   const GRANT_RATES = {
     heatPump: 12500,
     wallInsulation: 8000,
@@ -348,8 +348,8 @@
           estimatedAnnualSavings: 1850,
           spaceClearanceStatus: 'Clearance verified for standard monobloc heat pump and unvented hot water cylinder.',
           recommendations: [
-            'Replace existing heating source with Air-to-Water Heat Pump (€12,500 grant).',
-            'Upgrade attic insulation to 300mm mineral wool with 50mm eaves airflow gap (€2,500 grant).',
+            'Replace existing heating source with Air-to-Water Heat Pump (up to €14,500 w/ scrappage).',
+            'Upgrade attic insulation to 300mm mineral wool with 50mm eaves airflow gap (€2,000 detached; €1,100–€2,000 std / up to €2,500 enhanced).',
             'Install 10 x 430W All-Black Rooftop Solar PV Panels with Clean Export Guarantee (€1,800 grant).'
           ]
         };
@@ -401,9 +401,9 @@
           calculatedSeaiGrants: 24800,
           hliScore: '1.88 W/K/m² (Pre-screened below SEAI 2.0 limit)',
           recommendedUpgrades: [
-            'Air-to-Water Heat Pump with Weather Compensation (€12,500 grant)',
+            'Air-to-Water Heat Pump with Weather Compensation (up to €14,500 w/ scrappage)',
             'External Wall Insulation Wrap (U-Value ≤ 0.18 W/m²K, €8,000 grant)',
-            'Attic Insulation Top-up to 300mm cross-layered mineral wool (€2,500 grant)',
+            'Attic Insulation Top-up to 300mm cross-layered mineral wool (€2,000 detached; €1,100–€2,000 std / up to €2,500 enhanced)',
             '4.3 kWp Rooftop Solar PV Array + Clean Export Guarantee (€1,800 grant)'
           ]
         };
@@ -514,9 +514,9 @@
           </div>
 
           <div style="background: #ecfdf5; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
-            <h4 style="color: #065f46; margin: 0 0 8px 0; font-size: 0.95rem;">Recommended Priority Measures (SEAI May 2026 Grounded)</h4>
+            <h4 style="color: #065f46; margin: 0 0 8px 0; font-size: 0.95rem;">Recommended Priority Measures (SEAI Dec 2026 Grounded)</h4>
             <ul style="margin: 0; padding-left: 20px; color: #047857; font-size: 0.88rem; line-height: 1.6;">
-              ${(metrics.recommendedUpgrades || ['Air-to-Water Heat Pump with Weather Compensation (€12,500 grant)', 'External Wall Insulation Wrap (€8,000 grant)', 'Attic Insulation Top-up to 300mm (€2,500 grant)', '4.3 kWp Rooftop Solar PV (€1,800 grant)']).map(u => `<li style="margin-bottom: 4px;">${u}</li>`).join('')}
+              ${(metrics.recommendedUpgrades || ['Air-to-Water Heat Pump with Weather Compensation (up to €14,500 w/ scrappage)', 'External Wall Insulation Wrap (€8,000 grant)', 'Attic Insulation Top-up to 300mm (€2,000 detached; €1,100–€2,000 std / up to €2,500 enhanced)', '4.3 kWp Rooftop Solar PV (€1,800 grant)']).map(u => `<li style="margin-bottom: 4px;">${u}</li>`).join('')}
             </ul>
           </div>
 
@@ -614,7 +614,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
     doc.setTextColor(71, 85, 105);
-    const intro = `This certified independent energy advisory dossier aggregates your property specifications, verified 2026 SEAI grant entitlements (€35,000 maximum deep retrofit funding), and Heat Loss Index (HLI) compliance parameters for Irish domestic dwellings.`;
+    const intro = `This certified independent energy advisory dossier aggregates your property specifications, verified Dec 2026 per-measure SEAI grant entitlements (no single cap; deep retrofits typically stack to €25,000–€35,000+), and Heat Loss Index (HLI) compliance parameters for Irish domestic dwellings.`;
     y += drawWrappedText(intro, margin, y, contentWidth, 4.8) + 6;
 
     // Section 1: Property & Client Profile
@@ -658,10 +658,10 @@
     y = drawSectionHeader('2. 2026 Claimable SEAI Grant Breakdown', y);
 
     const grants = [
-      { measure: 'Air-to-Water Heat Pump Total Package', rule: 'Requires HLI < 2.0 W/K/m² (Base + Rads + Bonus)', grant: '€12,500' },
+      { measure: 'Air-to-Water Heat Pump Total Package', rule: 'HLI ≤ 2.0 W/K/m² (€12,500 base + €2,000 scrappage)', grant: 'Up to €14,500' },
       { measure: 'External Wall Insulation (The Wrap)', rule: 'Certified NSAI Agrément System', grant: '€8,000' },
       { measure: 'Triple Glazed Windows & Doors', rule: 'Certified Low-E Thermal Enclosure', grant: '€5,600' },
-      { measure: 'High-Density Attic Insulation (300mm)', rule: 'U-Value <= 0.16 W/m²K', grant: '€2,500' },
+      { measure: 'High-Density Attic Insulation (300mm)', rule: 'U-Value <= 0.16 W/m²K (€1,100–€2,000 std / up to €2,500 enh.)', grant: '€2,000 det.' },
       { measure: 'Rooftop Solar PV Panels (10-Panel)', rule: '0% VAT (bundled) + ~18.5c–19.5c/kWh Clean Export', grant: '€1,800 (+€600 battery)' },
       { measure: 'Smart Heating Controls Upgrade', rule: '7-Day Multi-Zone Programmers', grant: '€700' },
       { measure: 'One Stop Shop Deep Retrofit Stack Bonus', rule: 'Whole-House Multi-Measure Standard', grant: '€3,900' }
@@ -707,8 +707,8 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
     doc.setTextColor(6, 95, 70);
-    doc.text('TOTAL MAXIMUM SEAI GRANT FUNDING', margin + 4, rowY + 6);
-    doc.text('€35,000', margin + contentWidth - 32, rowY + 6);
+    doc.text('EST. STACKED PER-MEASURE SEAI GRANTS', margin + 4, rowY + 6);
+    doc.text('~€25k–€35k+', margin + contentWidth - 32, rowY + 6);
 
     y = rowY + 16;
 
@@ -773,7 +773,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(100, 116, 139);
     doc.text('• 10-Year Cumulative Heating Fuel & Carbon Tax Levies:', margin + 6, finBoxY + 15);
-    doc.text('• Projected Carbon Tax Escalation (rising to €100/tonne):', margin + 6, finBoxY + 22);
+    doc.text('• Projected Carbon Tax (€48.50/t frozen to 2030; EU ETS2 from 2028):', margin + 6, finBoxY + 22);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(220, 38, 38);
     doc.text('~€42,000 - €48,000 lost to fossil fuel inflation', margin + 6, finBoxY + 29);
@@ -855,7 +855,7 @@
         <div style="margin-bottom: 16px;">
           <span style="background: #ecfdf5; color: #059669; font-weight: 800; font-size: 0.72rem; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;">Instant Delivery</span>
           <h3 style="color: #003f2d; margin: 6px 0 3px 0; font-size: 1.3rem; font-weight: 800;">Get Your Official Energy Dossier</h3>
-          <p style="color: #64748b; font-size: 0.84rem; margin: 0;">May 2026 SEAI figures sent instantly to your Email & WhatsApp.</p>
+          <p style="color: #64748b; font-size: 0.84rem; margin: 0;">Dec 2026 SEAI figures sent instantly to your Email & WhatsApp.</p>
         </div>
 
         <!-- Package Tier Selector -->

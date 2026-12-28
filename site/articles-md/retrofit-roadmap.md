@@ -30,9 +30,9 @@ Focus on reducing heat demand before sizing heating systems:
 
 ## 4. SEAI Grant Funding Breakdown
 
-- **Attic Insulation**: Up to €1,500
+- **Attic Insulation** (pre-2011, 13.5% VAT): **€1,100** apt / **€1,400** mid-terrace / **€1,500** semi-D / **€2,000** detached standard (**€1,400–€2,500** enhanced for eligible FTBs, welfare, HAP/RAS)
 - **Cavity Wall Insulation**: Up to €1,700
-- **External Wall Insulation**: Up to €8,000
-- **Heat Pump System**: Up to €6,500
-- **Solar PV System**: Up to €1,800
-- **Total Combined Grant Value**: Up to €19,800+
+- **External Wall Insulation** (pre-2011, 13.5% VAT): **€3,000–€8,000** by house type
+- **Heat Pump System** (pre-2021, 0% VAT, HLI ≤ 2.0 / 2.0–2.3 exemption): Up to **€14,500** for houses (€12,500 base + €2,000 boiler scrappage; **€11,500** apartments)
+- **Solar PV & Battery (Oct 2026, pre-2025)**: **€1,800** PV + **€600** battery (≥5 kWh) = **€2,400** standard (up to **€9,000** enhanced welfare/RAS); **0% VAT** bundled (**23% VAT** standalone battery-only); **~17c–19.5c/kWh** CEG export
+- **Combined Per-Measure Grants**: No single €35,000/€50,000 statutory cap — deep retrofits typically stack to **€25,000–€35,000+** in fixed per-measure grants

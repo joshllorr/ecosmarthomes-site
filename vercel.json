@@ -267,6 +267,10 @@
     {
       "source": "/status",
       "destination": "/api/status"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/imgs/logo.svg"
     }
   ],
   "crons": [

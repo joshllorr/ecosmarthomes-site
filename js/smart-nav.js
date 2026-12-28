@@ -217,6 +217,7 @@
     const rawKey = (personaKey || 'homeowner').toLowerCase();
     const validKeys = ['homeowner', 'agent', 'installer', 'audit', 'all'];
     currentPersona = validKeys.includes(rawKey) ? rawKey : 'homeowner';
+    window.currentPersona = currentPersona;
     triggerHaptic(10);
 
     // Persist chosen role to memory
@@ -372,15 +373,17 @@
       if (installerWizard) installerWizard.style.display = (currentPersona === 'installer' || currentPersona === 'all') ? 'block' : 'none';
     }
 
-    // Update active calculations without scrolling
-    if (currentPersona === 'installer') {
-      if (typeof updateInstallerComplianceMatrix === 'function') updateInstallerComplianceMatrix();
-      if (typeof updateInstallerHydraulicCalculations === 'function') updateInstallerHydraulicCalculations();
-      if (typeof updateInstallerDefroster === 'function') updateInstallerDefroster();
-      if (typeof updateInstallerBoq === 'function') updateInstallerBoq();
-    } else if (currentPersona === 'agent' && typeof updateAgentSurgeCalculations === 'function') {
-      updateAgentSurgeCalculations();
-    }
+    // Update active calculations without scrolling (guard against TDZ when initSmartNav runs before engine constants)
+    try {
+      if (currentPersona === 'installer') {
+        if (typeof updateInstallerComplianceMatrix === 'function') updateInstallerComplianceMatrix();
+        if (typeof updateInstallerHydraulicCalculations === 'function') updateInstallerHydraulicCalculations();
+        if (typeof updateInstallerDefroster === 'function') updateInstallerDefroster();
+        if (typeof updateInstallerBoq === 'function') updateInstallerBoq();
+      } else if (currentPersona === 'agent' && typeof updateAgentSurgeCalculations === 'function') {
+        updateAgentSurgeCalculations();
+      }
+    } catch (e) {}
 
     // Synchronize URL query parameter without page reload or jump
     try {
@@ -608,8 +611,8 @@
               <a href="/ber-advisor" class="drawer-tool-item">
                 <span class="tool-icon">💶</span>
                 <div>
-                  <div>€35,000 SEAI Grant Stack</div>
-                  <div style="font-size:0.72rem;color:#94a3b8;">Deep retrofit & heat pump grants</div>
+                  <div>Per-Measure SEAI Grants</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">Heat pump to €14,500 · ~€25k–€35k+ stack</div>
                 </div>
               </a>
               <a href="/solar" class="drawer-tool-item">
@@ -629,7 +632,7 @@
               <a href="/retrofit-loan" class="drawer-tool-item">
                 <span class="tool-icon">🏦</span>
                 <div>
-                  <div>3.45% SBCI Retrofit Loan</div>
+                  <div>2.99%–3.69% SBCI Retrofit Loan</div>
                   <div style="font-size:0.72rem;color:#94a3b8;">Low-cost green loan calculator</div>
                 </div>
               </a>
@@ -984,9 +987,11 @@
     // Initialize Default Persona or View from URL / Memory
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const initialView = urlParams.get('view') || urlParams.get('role');
-      if (initialView && ['homeowner', 'agent', 'installer', 'audit', 'all'].includes(initialView.toLowerCase())) {
-        window.setPersona(initialView.toLowerCase());
+      const rawView = (urlParams.get('view') || urlParams.get('role') || urlParams.get('persona') || '').toLowerCase();
+      const aliasMap = { aoife: 'homeowner', eimear: 'agent', declan: 'installer' };
+      const initialView = aliasMap[rawView] || rawView;
+      if (initialView && ['homeowner', 'agent', 'installer', 'audit', 'all'].includes(initialView)) {
+        window.setPersona(initialView);
       } else {
         const saved = localStorage.getItem("ESH_currentRole") || 'homeowner';
         window.setPersona(saved);
@@ -1589,7 +1594,7 @@
 
     // Monthly loan repayments on 25-yr term (300 months)
     const r_std = 0.0475 / 12; // 4.75% standard variable
-    const r_grn = 0.0320 / 12; // 3.20% green fixed (Dec 2026 range: 3.00%-3.45%)
+    const r_grn = 0.0320 / 12; // 3.20% green fixed (Dec 2026 range: 3.10%-3.25%)
     const m_std = baseLimit * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
     const m_grn = baseLimit * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
     const mortgageMonthlySave = Math.max(0, Math.round(m_std - m_grn));
@@ -1806,7 +1811,7 @@
     if (tenderBox) {
       const warnCount = data.rooms.filter(r => r.status === 'warn').length;
       const okCount = data.rooms.length - warnCount;
-      tenderBox.innerText = `📋 ECOSMARTHOMES NSAI SR50-2 TENDER SPECIFICATION\nProperty: ${data.name}\nProposed Heat Source: ${data.hpCapacity} (${data.heatLoss})\nRadiator Compliance Schedule:\n• ${okCount} Rooms Compliant with 50°C Low-Flow Heat Delivery\n• ${warnCount} Rooms Specified for Type 22 Convector Upgrades\nDirect SEAI Grant Deduction: -€12,500\nMilestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass`;
+      tenderBox.innerText = `📋 ECOSMARTHOMES NSAI SR50-2 TENDER SPECIFICATION\nProperty: ${data.name}\nProposed Heat Source: ${data.hpCapacity} (${data.heatLoss})\nRadiator Compliance Schedule:\n• ${okCount} Rooms Compliant with 50°C Low-Flow Heat Delivery\n• ${warnCount} Rooms Specified for Type 22 Convector Upgrades\nDirect SEAI Grant Deduction: -€12,500 base (up to -€14,500 w/ scrappage)\nMilestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass`;
     }
   }
 
@@ -2750,7 +2755,7 @@ Please reply to confirm and lock in your installation date!
           <a href="/battery-arbitrage" class="drawer-link-item"><span class="tool-icon">🔋</span><div><div>Smart Battery Arbitrage</div><div style="font-size:0.72rem;color:#94a3b8;">Charge at 7c, slash 38c peak bills</div></div></a>
           <a href="/radiator-sizer" class="drawer-link-item"><span class="tool-icon">📐</span><div><div>Radiator Low-Flow Sizer</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50-2:2024 compliance</div></div></a>
           <a href="/retrofit-loan" class="drawer-link-item"><span class="tool-icon">💶</span><div><div>0% Loan & Grant Stacker</div><div style="font-size:0.72rem;color:#94a3b8;">SBCI 3.55% subsidized cashflow</div></div></a>
-          <a href="/ber-matrix" class="drawer-link-item"><span class="tool-icon">🏡</span><div><div>Simplified BER Matrix (A0-G)</div><div style="font-size:0.72rem;color:#94a3b8;">May 2026 SEAI scale & value surge</div></div></a>
+          <a href="/ber-matrix" class="drawer-link-item"><span class="tool-icon">🏡</span><div><div>Simplified BER Matrix (A0-G)</div><div style="font-size:0.72rem;color:#94a3b8;">Dec 2026 SEAI scale & value surge</div></div></a>
           <a href="/tender-generator" class="drawer-link-item"><span class="tool-icon">📋</span><div><div>Contractor Tender RFP</div><div style="font-size:0.72rem;color:#94a3b8;">NSAI SR50 tender spec & milestone terms</div></div></a>
         </div>
         <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">

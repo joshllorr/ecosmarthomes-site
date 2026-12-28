@@ -62,7 +62,7 @@
           </div>
           <div class="wa-topic-chip" id="chip-grant" onclick="window.setWaTopic('grant')">
             <span>🎙️</span>
-            <span>Send Voice Note about Eircode & €35,000 SEAI Grants</span>
+            <span>Send Voice Note about Eircode & Per-Measure SEAI Grants</span>
           </div>
           <div class="wa-topic-chip" id="chip-quote" onclick="window.setWaTopic('quote')">
             <span>📑</span>
@@ -124,7 +124,7 @@
         serviceInterest = 'Heat Pump Readiness Test (Boiler / Cylinder Viability)';
         msg = `Hi Joe, I'm exploring an upgrade for my property in ${eircode} (Current BER: ${ber} ➔ Target A0). As a ${persona}, I'd like your independent advice on heat pump readiness under NSAI SR50 standards. Service Interest: ${serviceInterest}. Attached is my boiler/cylinder photo...`;
       } else if (currentTopic === 'grant') {
-        serviceInterest = 'SEAI Grant Maximisation & Roadmap Lock (€35,000 Support)';
+        serviceInterest = 'SEAI Grant Maximisation & Roadmap Lock (~€25k–€35k+ Deep Stack)';
         msg = `Hi Joe, I have a property in ${eircode} (BER: ${ber} ➔ Target A0). As a ${persona}, I want to maximize my SEAI retrofit grants and lock the 2026 framework. Service Interest: ${serviceInterest}. Sending a quick voice note with property details...`;
       } else {
         serviceInterest = 'Independent Contractor Quote Red-Line Audit';
