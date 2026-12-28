@@ -359,6 +359,7 @@
       "url": "https://www.ecosmarthomes.ie/pricing",
       "provider": {
         "@type": "LocalBusiness",
+        "@id": "https://www.ecosmarthomes.ie/#business",
         "name": "EcoSmartHomes Ireland",
         "telephone": "+353899812266",
         "url": "https://www.ecosmarthomes.ie/"
@@ -417,22 +418,56 @@
       }
     },
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ecosmarthomes.ie/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pricing",
+          "item": "https://www.ecosmarthomes.ie/pricing"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/pricing#faq",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is included in the €149 On-Site Home Energy Survey?",
+          "name": "Why are you 100% independent? Do you sell heat pumps or insulation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A 32-county on-site technical visit, NSAI SR50-2 radiator & heat loss check, Heat Pump HLI review, and a 12-page independent SEAI grant & upgrade roadmap."
+            "text": "We do NOT sell hardware, install equipment, or accept commissions from retrofit companies. When an installer visits your house for a \"free quote\", their incentive is to sell you the most expensive unit they stock. Our incentive is 100% aligned with yours: giving you conflict-free engineering calculations so you get the exact right size, avoid overpaying, and maximize SEAI grants."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I speak with Joe before booking a paid survey?",
+          "name": "Do you travel to all 32 counties in Ireland?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—call or WhatsApp 089 981 2266 (Mon–Fri 09:00–17:00) for a free 10-minute chat to see which option fits your home."
+            "text": "Yes! We regularly conduct on-site engineering surveys across Dublin, Cork, Limerick, Galway, Waterford, Kerry, Kildare, Wicklow, and all other Irish counties. Travel across Ireland is included in our flat on-site fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the €49 pack and the €149 survey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The €49 Installer Pack is a digital-only deliverable: you upload photos and room dimensions, and we return calculated radiator outputs and heat loss within 24–48 hours. The €149 Home Energy Diagnostic Survey is a comprehensive, in-person on-site visit by Joe, where we perform physical thermal scans, inspect your attic and walls, check electrical supply, and create your complete 12-page SEAI grant roadmap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the 100% Money-Back Guarantee work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If our on-site survey and quote audit do not identify at least €500 in contractor savings or grant optimizations for your home retrofit, simply let us know and we will refund your survey fee in full. No hassle."
           }
         }
       ]
@@ -797,7 +832,7 @@
             <tr>
               <th>Feature / Deliverable</th>
               <th style="text-align: center;">Digital (€49)</th>
-              <th style="text-align: center; background: #003628; color: #34f5c5;">On-Site Survey </th>
+              <th style="text-align: center; background: #003628; color: #34f5c5;">On-Site Survey (€149)</th>
               <th style="text-align: center;">Masterplan (€299)</th>
               <th style="text-align: center;">Tender Pack (€199)</th>
             </tr>

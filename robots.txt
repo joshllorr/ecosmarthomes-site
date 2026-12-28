@@ -1,4 +1,12 @@
+# Default rule for search engines and AI search/citation crawlers
 User-agent: *
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
 Allow: /
 Allow: /api/articles-feed
 Allow: /api/articles-search
@@ -8,7 +16,6 @@ Disallow: /admin-portal
 Disallow: /claim-lead
 Disallow: /checkout
 Disallow: /dashboard
-Disallow: /ai/
 Disallow: /site/
 Disallow: /scratch-test
 Disallow: /restored_index
