@@ -13,7 +13,7 @@
       summary: 'Grants funded by the Irish government (via SEAI) to pay for a large chunk of your energy upgrades.',
       metrics: [
         { name: 'Gross Cost', desc: 'The contractor\'s full quote before any government money is subtracted.' },
-        { name: 'SEAI Grant', desc: 'The government subsidy (up to €50,000 for a deep retrofit or up to €8,000 for a heat pump).' },
+        { name: 'SEAI Grant', desc: 'Fixed per-measure government subsidies (e.g. up to €12,500 heat pump package (up to €14,500 with €2,000 boiler scrappage), up to €8,000 external wall, €1,100–€2,000 standard attic / up to €2,500 enhanced, €1,800 Solar PV + €600 battery) that typically stack to €25,000–€35,000+ on a full deep retrofit.' },
         { name: 'Net Outlay', desc: 'The actual money you pay out of pocket or finance via a low-cost Home Energy Loan.' },
         { name: 'OSS vs Individual', desc: 'One-Stop-Shop manages everything and takes the grant off your upfront bill; Individual grants let you hire contractors step-by-step, but you pay upfront and claim reimbursement.' }
       ],
@@ -23,11 +23,11 @@
     'carbon-tax': {
       title: 'Carbon Shield & Fuel Tax Projections',
       badge: 'Cost of Doing Nothing',
-      summary: 'Shows the escalating Irish Carbon Tax on home heating oil, gas, and kerosene rising to €100/tonne by 2030.',
+      summary: 'Shows how Irish and EU carbon pricing impacts home heating oil, gas, and kerosene — including Budget 2027 adjustments and upcoming EU ETS2 heating carbon pricing.',
       metrics: [
-        { name: 'Current Tax', desc: 'Approx €56 per tonne added to every home delivery of oil or gas bill.' },
-        { name: '2030 Tax Projection', desc: 'Mandated to rise to €100/tonne, adding €450–€700 extra per year in pure tax alone.' },
-        { name: '10-Year Cumulative Penalty', desc: 'The thousands of euros you forfeit to fossil fuel tax if you keep an old boiler.' }
+        { name: 'Current Tax (Budget 2027)', desc: 'Budget 2027 adjusted domestic home heating oil (kerosene) and natural gas carbon tax to €48.50/tonne (auto fuels sit at €71/tonne).' },
+        { name: '2028+ EU ETS2 Outlook', desc: 'EU-level ETS2 carbon pricing is scheduled to enter the domestic heating sector from 2028, adding gradual fuel cost exposure over time.' },
+        { name: '10-Year Cumulative Penalty', desc: 'The thousands of euros you forfeit to ongoing fossil fuel carbon pricing if you keep an old oil or gas boiler.' }
       ],
       advice: 'Upgrading to a heat pump completely eliminates carbon tax liability for heating.',
       targetSelector: '#carbon-tax, #carbonTaxSection, #fuelTaxHike'
@@ -35,11 +35,11 @@
     'green-mortgage': {
       title: 'Green Mortgage Bank Interest Slasher',
       badge: 'Mortgage Savings',
-      summary: 'Irish banks (AIB, Bank of Ireland, Haven, PTSB) offer discounted interest rates (0.25% to 0.50% lower) for homes rated BER B2 or better.',
+      summary: 'Irish banks (AIB, Bank of Ireland, Haven, PTSB) offer discounted green fixed interest rates (starting from ~3.00%) for homes rated BER A1–B3 (or A / B on the simplified 2026 BER scale).',
       metrics: [
-        { name: 'Rate Reduction', desc: 'Typically cuts your mortgage rate by 0.30% to 0.50%.' },
-        { name: 'Monthly Payment Cut', desc: 'Saves between €60 and €160 every month on a typical €250k–€400k mortgage.' },
-        { name: 'Lifetime Arbitrage', desc: 'Often saves €18,000 to €35,000 in total interest — effectively paying for your retrofit!' }
+        { name: 'Rate Reduction', desc: 'Typically 0.10% to 0.35% below standard fixed rates (and up to 1.0%–1.5% lower when switching from a ~4.50%–4.75% Standard Variable Rate).' },
+        { name: 'Monthly Payment Cut', desc: 'Saves meaningfully every month on a typical €250k–€400k mortgage — especially if switching off SVR.' },
+        { name: 'Lifetime Arbitrage', desc: 'Compounded over a 25-year term, switching from SVR to green fixed rates can save tens of thousands in interest.' }
       ],
       advice: 'Always request an updated post-works BER cert from your assessor and send it straight to your lender.',
       targetSelector: '#green-mortgage, #mortgage-slasher, #greenMortgageSection'
@@ -67,7 +67,7 @@
         { name: 'CEG Export Tariff', desc: 'Clean Export Guarantee: Irish energy suppliers pay you 21c to 24c per kWh for surplus electricity sent back to the grid.' },
         { name: 'Battery Storage', desc: 'Stores daytime solar for evening use and can charge overnight on cheap night rates (e.g. 8c–10c EV tariffs).' }
       ],
-      advice: 'Solar PV in Ireland now qualifies for 0% VAT and up to €1,800 in SEAI microgeneration grants.',
+      advice: 'From 6 October 2026, SEAI expanded Solar PV eligibility to pre-2025 homes with 0% VAT, up to €1,800 Solar PV + €600 battery grant (≥5 kWh; €2,400 standard combined), and up to €9,000 enhanced Solar PV + battery support for qualifying welfare/RAS households.',
       targetSelector: '#solar-pv, #solarSection, #solarHarvestMap, #solarYield'
     },
     'ber-matrix': {
@@ -106,7 +106,7 @@
     {
       term: 'B2 Threshold',
       badge: 'Target Grade',
-      definition: 'The official energy threshold required in Ireland to qualify for One-Stop-Shop grants and discounted Green Mortgage rates (≤125 kWh/m²/yr).',
+      definition: 'The SEAI One-Stop-Shop deep retrofit target (≤125 kWh/m²/yr). For Green Mortgages, Irish lenders accept BER A1–B3 on existing valid certs (or A / B on the simplified May 2026 A0–G scale).',
       analogy: 'The "grade B" pass mark that unlocks all government bonuses and bank discounts.'
     },
     {
@@ -160,7 +160,7 @@
     {
       term: 'Green Mortgage Arbitrage',
       badge: 'Finance',
-      definition: 'Refinancing your home loan onto a green mortgage after achieving a B2 BER. The interest rate reduction (0.25%–0.50%) produces monthly cash savings.',
+      definition: 'Refinancing your home loan onto a green fixed mortgage after achieving BER A1–B3 (or A / B on the simplified 2026 scale). Green fixed rates typically sit 0.10%–0.35% below standard fixed rates (and up to 1.0%–1.5% below a ~4.50%–4.75% Standard Variable Rate).',
       analogy: 'Getting a permanent discount on your mortgage because your house is energy efficient.'
     },
     {
@@ -216,7 +216,7 @@
         { name: '🔴 Buyer Claimed Cost', desc: 'The gross discount the buyer demands (e.g., "-€32,000 for heating renovations").' },
         { name: '💶 Direct SEAI Grant', desc: 'Up to €31,500 in statutory SEAI One-Stop-Shop grants deducted directly off the contractor invoice.' },
         { name: '🏦 True Net Outlay', desc: 'The real capital exposure for the purchaser (often under €1,000).' },
-        { name: '💎 25-Yr Mortgage Slash', desc: 'The 3.45% Green Mortgage interest savings (+€36,400) created by reaching a B2/A rating.' },
+        { name: '💎 25-Yr Mortgage Slash', desc: 'Estimated Green Mortgage fixed-rate interest savings (vs a 4.75% Standard Variable Rate) created by reaching an A/B rating.' },
         { name: '⚔️ Verdict', desc: 'The purchaser achieves an overwhelming net surplus (+€93,900) — proving zero price discount is justified.' }
       ],
       advice: 'Send the 1-click WhatsApp rebuttal script directly to the buyer or selling surveyor when they submit an offer discount.',
@@ -237,11 +237,11 @@
     'borrowing-booster': {
       title: 'Buyer Borrowing Power Booster (+€42.5k Expander)',
       badge: 'Buyer Pool Expander',
-      summary: 'Explains how Green Mortgages expand buyer budgets under Central Bank macro-prudential lending rules.',
+      summary: 'Shows how Green Mortgages and lower running costs improve monthly repayment affordability and stress-test headroom (Central Bank LTI caps of 4× FTB / 3.5× second-time still apply unless a lender grants an LTI exemption).',
       metrics: [
-        { name: 'LTI Stress-Testing', desc: 'Because energy bills in an A/B home are near-zero, lenders stress-test disposable income at lower thresholds.' },
-        { name: 'Purchasing Power Surge', desc: 'Qualified first-time buyers can borrow up to +€42,500 more on a B2+ home compared to a cold G-rated home.' },
-        { name: 'Bidding Competition', desc: 'Expands your viewing pool to include buyers who are maxed out on standard mortgage rates.' }
+        { name: 'LTI Stress-Testing', desc: 'Because energy bills in an A/B home are much lower, documented savings strengthen monthly repayment affordability. Central Bank LTI caps still apply unless an exemption is granted.' },
+        { name: 'Purchasing Power Headroom', desc: 'Lower monthly repayments and utility bills help buyers pass bank affordability stress tests and support lender exemption cases.' },
+        { name: 'Bidding Competition', desc: 'Expands your viewing pool to buyers seeking predictable monthly outgoings and green fixed rates from ~3.00%.' }
       ],
       advice: 'Inform bidding purchasers who are near their borrowing cap that this home qualifies for green mortgage expansion.',
       targetSelector: '#agent-price-slider, #agent-rescue-wizard'
@@ -268,16 +268,16 @@
       analogy: 'Like receiving a subsidy directly at the checkout register instead of having to wait months for a tax rebate.'
     },
     {
-      term: 'Green Mortgage APR Spread (35 to 50 bps)',
+      term: 'Green Mortgage APR Spread',
       badge: 'Lending Advantage',
-      definition: 'The interest rate difference between standard mortgages (4.1%+) and Green Mortgages (~3.45%) from AIB, Bank of Ireland, Haven, and PTSB.',
-      analogy: 'A permanent discount on the cost of borrowing money that saves €1,200+ every single year.'
+      definition: 'Irish green fixed rates start from ~3.00%–3.45%. That is typically 0.10%–0.35% below equivalent standard fixed rates (and up to ~1.3%–1.7% below a 4.50%–4.75% Standard Variable Rate).',
+      analogy: 'A BER-linked discount vs standard fixed rates — and an even bigger jump if switching off a Standard Variable Rate.'
     },
     {
       term: 'Central Bank LTI Stress-Testing',
       badge: 'Underwriting',
-      definition: 'The bank affordability stress test on Loan-To-Income. Energy-efficient homes have documented lower running costs, improving debt-service-to-income ratios.',
-      analogy: 'Proving lower utility bills so the bank allows the borrower to qualify for a larger mortgage.'
+      definition: 'Central Bank Loan-To-Income caps (4× first-time buyers / 3.5× second-time buyers) still apply unless a lender grants an LTI exemption. Lower documented energy bills improve repayment affordability and stress-test ratios.',
+      analogy: 'Proving lower utility bills strengthens an affordability case, subject to Central Bank rules and lender exemption quotas.'
     },
     {
       term: 'Daft.ie Energy Badge CTR (+42%)',
@@ -296,15 +296,15 @@
   const AGENT_REBUTTALS = [
     {
       target: '🔴 Buyer Bid Chipping: "Heating system needs a €30k overhaul"',
-      script: 'Hi [Buyer Name], regarding your offer deduction for energy upgrades: our engineering audit confirms this home qualifies for up to €31,500 in statutory SEAI One-Stop-Shop grants, which are deducted directly at source by registered providers. Furthermore, upgrading unlocks a 3.45% Green Mortgage rate saving over €36,000 in interest. Your net capital outlay is under €1,000 against a massive lifetime surplus. The vendor\'s asking price is firm and fully justified.'
+      script: 'Hi [Buyer Name], regarding your offer deduction for energy upgrades: our engineering audit confirms this home qualifies for fixed per-measure SEAI One-Stop-Shop grants (stacking up to €31,500+ depending on scope), which are deducted directly at source by registered providers. Furthermore, upgrading to an A/B rating unlocks green fixed mortgage rates (from ~3.00%–3.45%, delivering substantial savings compared to a 4.75% Standard Variable Rate). Your net capital outlay is far lower than the gross quote. The vendor\'s asking price is well supported.'
     },
     {
       target: '🔴 Surveyor Flag: "Old oil boiler & single glazing noted in report"',
-      script: 'Dear [Surveyor / Buyer Solicitor], thank you for the survey report. The vendor has already obtained an independent EcoSmart pre-assessment. The property meets the Heat Loss Indicator criteria for an immediate €8,000 SEAI heat pump grant plus €1,500 attic insulation under the National Retrofit Plan. The vendor will provide the engineering grant roadmap upon signing of contracts.'
+      script: 'Dear [Surveyor / Buyer Solicitor], thank you for the survey report. The vendor has already obtained an independent EcoSmart pre-assessment. The property meets the Heat Loss Indicator criteria for an SEAI heat pump grant package of up to €12,500 (up to €14,500 with €2,000 boiler scrappage) plus €1,100–€2,000 standard attic insulation (up to €2,500 enhanced for eligible applicants). The vendor will provide the engineering grant roadmap upon signing of contracts.'
     },
     {
       target: '🔴 Buyer Objection: "We are at our borrowing limit and cannot afford upgrades"',
-      script: 'Hi [Buyer], good news regarding your mortgage approval: because this property qualifies for a post-upgrade B2 rating, you can access the Strategic Banking Corporation of Ireland (SBCI) low-interest Home Energy Loan Scheme (subsidized interest rates from 3.55% over 10 years). This covers the net cost with zero strain on your primary mortgage facility.'
+      script: 'Hi [Buyer], good news regarding your mortgage approval: because this property qualifies for a post-upgrade energy upgrade, you can access the Strategic Banking Corporation of Ireland (SBCI) low-interest Home Energy Upgrade Loan Scheme (participating lender rates ranging from ~2.99%–3.69% APR, e.g. 2.99% Credit Unions, 3.00% AIB/BOI, 3.55% PTSB, over 1–10 years). This covers the net cost separately from your primary mortgage facility.'
     }
   ];
 
@@ -315,7 +315,7 @@
     },
     {
       step: 'Step 2: The EcoSmart Defense Strategy',
-      body: '"Our agency does something entirely different. We partner with EcoSmartHomes to pre-assess your property with a certified SEAI Grant & Equity Dossier. We show prospective buyers that up to €35,000 in grants is paid by the state and that they qualify for a 3.45% Green Mortgage."'
+      body: '"Our agency does something entirely different. We partner with EcoSmartHomes to pre-assess your property with a certified SEAI Grant & Equity Dossier. We show prospective buyers the stackable per-measure SEAI grants (typically up to €35,000 for deep retrofits) and that upgrading qualifies them for green mortgage rates starting from ~3.00%."'
     },
     {
       step: 'Step 3: The Closing Mandate Ask',
@@ -952,7 +952,7 @@
         rec = '<strong>Fabric Warning:</strong> Pre-1975 homes typically have an HLI > 3.0 W/K/m². You MUST complete 300mm attic insulation and external/internal wall drylining first before installing a heat pump, otherwise grant approval will be refused.';
         target = '#heroGrantSimulator';
       } else {
-        rec = '<strong>Fabric-First Priority:</strong> For pre-1975 homes, start with 300mm attic insulation (€1,500 SEAI grant) and external wall insulation (up to €8,000 grant). This eliminates 50%+ of heat loss immediately.';
+        rec = '<strong>Fabric-First Priority:</strong> For pre-1975 homes, start with 300mm attic insulation (€1,100–€2,000 standard / up to €2,500 enhanced SEAI grant) and external wall insulation (up to €8,000 grant). This eliminates 50%+ of heat loss immediately.';
         target = '#heroGrantSimulator';
       }
     } else if (era === '1975-2000') {
@@ -973,7 +973,7 @@
         target = '#solar-pv, #solarHarvestMap';
         btnText = 'Open Solar Harvest Calculator ➜';
       } else if (goal === 'mortgage') {
-        rec = '<strong>Quick Green Mortgage Win:</strong> Your home is likely already C1–C3. A simple attic top-up or heat pump easily pushes you over the B2 threshold, unlocking a 0.35%+ interest rate discount from Irish banks.';
+        rec = '<strong>Quick Green Mortgage Win:</strong> Your home is likely already C1–C3. A simple attic top-up or heat pump easily pushes you over the A/B (A1–B3) threshold, unlocking a 0.10%–0.35% green fixed discount (or larger savings off SVR) from Irish banks.';
         target = '#green-mortgage, #mortgage-slasher';
         btnText = 'Calculate Mortgage Savings ➜';
       } else {

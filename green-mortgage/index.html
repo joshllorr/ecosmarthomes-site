@@ -250,8 +250,9 @@
             </label>
             <select id="current-rate-select" style="width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; font-weight: 600; background: #fff;">
               <option value="4.75" selected>4.75% (Standard Variable Rate - SVR)</option>
-              <option value="4.50">4.50% (Standard Fixed Rate)</option>
+              <option value="4.50">4.50% (Standard Higher Fixed / Variable)</option>
               <option value="4.25">4.25% (Semi-Discounted Standard Tier)</option>
+              <option value="3.50">3.50% (Standard Non-Green Fixed Rate)</option>
               <option value="5.00">5.00% (High Standard Variable)</option>
             </select>
           </div>
@@ -276,9 +277,9 @@
               🎯 Target Retrofit Tier for Bank Green Rate
             </label>
             <select id="target-ber-select" style="width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; font-weight: 600; background: #fff;">
-              <option value="A" selected>🟢 A Rating (≤75 kWh/m²/yr · 3.45% Green Rate Standard)</option>
-              <option value="A0">🔵 A0 Zero-Emission (≤42 kWh/m²/yr · Ultra Green Tier)</option>
-              <option value="B">🟢 B Rating (≤150 kWh/m²/yr · 3.50% Minimum Bank Green Entry)</option>
+              <option value="A" selected>🟢 A Rating / A1–A3 (≤75 kWh/m²/yr · Green Rate Eligible)</option>
+              <option value="A0">🔵 A0 Zero-Emission (≤42 kWh/m²/yr · Zero Fossil Fuels)</option>
+              <option value="B">🟢 B Rating / B1–B3 (A1–B3 / Simplified A–B Lender Threshold)</option>
             </select>
           </div>
 
@@ -305,10 +306,10 @@
         <div class="result-telemetry-box">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span style="font-family: var(--font-mono); font-size: 11px; color: #94a3b8; text-transform: uppercase;">
-              📉 BANK MORTGAGE INTEREST SLASH (3.45% Green Rate)
+              📉 BANK MORTGAGE INTEREST SLASH (3.20% Green Rate · From 3.00% market min)
             </span>
             <span id="rate-drop-tag" style="background: #10b981; color: #000; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
-              -1.30% RATE DROP
+              -1.55% VS SELECTED RATE
             </span>
           </div>
           <div id="mortgage-monthly-savings" class="metric-value-huge">€230 / mo</div>
@@ -396,7 +397,7 @@
   const currentBerSelect = document.getElementById('current-ber-select');
   const targetBerSelect = document.getElementById('target-ber-select');
 
-  const GREEN_RATE = 3.45; // AIB / Haven Green 5-year Fixed Tier
+  const GREEN_RATE = 3.20; // Representative Dec 2026 green fixed rate (AIB starts from 3.00%; BER discount ~0.10%-0.35% vs standard fixed)
 
   const BER_FUEL_COSTS = {
     'G': 5400,
@@ -441,7 +442,7 @@
     const grandTotal = annualMortgageSavings + annualFuelSavings;
 
     // Update UI elements
-    document.getElementById('rate-drop-tag').textContent = `-${rateDiff}% RATE DROP`;
+    document.getElementById('rate-drop-tag').textContent = `${Number(rateDiff) >= 0 ? '-' : '+'}${Math.abs(Number(rateDiff)).toFixed(2)}% VS SELECTED RATE`;
     document.getElementById('mortgage-monthly-savings').textContent = `€${monthlySavings} / mo`;
     document.getElementById('mortgage-annual-savings').textContent = `€${annualMortgageSavings.toLocaleString()} / year`;
     document.getElementById('fuel-annual-savings').textContent = `€${annualFuelSavings.toLocaleString()} / yr`;

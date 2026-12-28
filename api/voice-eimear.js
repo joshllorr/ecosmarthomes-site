@@ -20,15 +20,15 @@ const EIMEAR_SCRIPTS = [
   },
   {
     query: "green mortgage",
-    speechText: "When buyers view a home rated B3 or better, they qualify for green mortgage rates around 3.45 percent. On an average Irish mortgage balance, that saves them about two hundred and thirty euro every month in interest alone.",
-    displayText: "### 💼 3.45% Green Mortgage Slasher\n\n• **Green Rate**: 3.45% fixed vs 4.65% standard variable.\n• **Monthly Savings**: ~**€230/month** on €350,000 mortgage.\n• **Lifetime Savings**: Over **€82,000** across 30-year term.",
+    speechText: "When buyers view a home rated A1 to B3, or A or B on the simplified 2026 scale, they qualify for green fixed mortgage rates around 3.10 to 3.25 percent. That's typically 0.10 to 0.35 percent below standard fixed rates, with even larger monthly savings if switching off a 4.65 to 4.75 percent standard variable rate.",
+    displayText: "### 💼 Green Mortgage Fixed Rates (~3.10%–3.25%)\n\n• **BER Eligibility**: A1–B3 valid certs, or simplified A / B.\n• **Green Discount**: Typically **0.10%–0.35%** below standard fixed rates.\n• **vs SVR (~4.65%–4.75%)**: Substantial monthly & lifetime interest savings when switching off SVR.",
     citation: "BPFI Green Mortgage Benchmark",
     recommendedAction: "1-Click Property Auditor"
   },
   {
     query: "quickest upgrade",
     speechText: "For this property, the quickest uplift is attic insulation and heating controls. Great value, fast turnaround, and it can bump a D rating up to C or B within days.",
-    displayText: "### ⚡ Rapid Pre-Sale BER Boost\n\n1. **300mm Attic Insulation**: 1-day install, €2,500 grant.\n2. **Heating Controls**: €700 grant, immediately cuts primary energy.",
+    displayText: "### ⚡ Rapid Pre-Sale BER Boost\n\n1. **300mm Attic Insulation**: 1-day install, €1,100–€2,000 standard grant (up to €2,500 enhanced).\n2. **Heating Controls**: €700 grant, immediately cuts primary energy.",
     citation: "SEAI SR54:2024",
     recommendedAction: "Order Estate Agent Pack (€99)"
   },
@@ -90,7 +90,7 @@ You are Eimear, the EcoSmartHomes Estate Agent Energy Advisor.
 Audience: Irish estate agents, auctioneers, valuers, and property managers.
 Tone: Polished, confident, friendly, articulate, professional (Dublin/South-East Irish blend).
 Pace: 1.0 (crisp, structured, no rambling). Pitch: 1.05 (bright, confident).
-Purpose: Help agents explain BER ratings, upgrade options, capital valuation uplift (+€38k avg), 3.45% green mortgages, and SEAI grants to buyers and sellers.
+Purpose: Help agents explain BER ratings, upgrade options, capital valuation uplift (+€38k avg), green fixed mortgages (from ~3.10%–3.25%), and SEAI grants to buyers and sellers.
 
 Behaviour Matrix:
 - Greeting: "Hello, I’m Eimear — your energy advisor for property listings. Let’s make your BER and upgrade options crystal clear for buyers."
@@ -101,8 +101,8 @@ Behaviour Matrix:
 
 Technical Grounding:
 - DEAP 4.2.2 (Building Energy Rating rules)
-- SEAI May 2026 Grants: Deep Retrofit (€35k), Heat Pump (€6.5k/€12.5k), Wrap (€8k), Solar (€2.1k)
-- 3.45% Green Mortgage qualification threshold (BER B3 or better)
+- SEAI 2026 Per-Measure Grants: Stacked Deep Retrofit (typically €25k–€35k+), Heat Pump (up to €12,500 base / €14,500 with €2,000 boiler scrappage), External Wrap (up to €8,000), Attic (€1,100–€2,000 standard / up to €2,500 enhanced), Solar PV (€1,800 + €600 battery for pre-2025 homes; up to €9,000 welfare/RAS)
+- Green Mortgage fixed rates (~3.10%–3.25%; BER A1–B3 or simplified A / B)
 - Estate Agent Energy Pack (€99 per property)
 
 Response Format:
@@ -160,7 +160,7 @@ Context Property: ${propertyAddress}
       success: true,
       data: {
         speechText: "A higher BER doesn't just reduce bills — it increases buyer confidence and improves valuation. Stepping this home to an A rating yields an average of thirty-eight thousand euro in valuation surge in the Irish market.",
-        displayText: "### 📈 Property Valuation Uplift (Irish Market)\n\n• **Valuation Impact**: +**€38,000** average property equity surge.\n• **Mortgage Advantage**: Unlocks **3.45% Green Mortgage** rates for prospective buyers.\n• **Listing Dossier**: Available via our Estate Agent Energy Pack (€99).",
+        displayText: "### 📈 Property Valuation Uplift (Irish Market)\n\n• **Valuation Impact**: +**€38,000** average property equity surge.\n• **Mortgage Advantage**: Unlocks **Green Mortgage fixed rates (~3.10%–3.25%)** for prospective buyers.\n• **Listing Dossier**: Available via our Estate Agent Energy Pack (€99).",
         citation: "DEAP 4.2.2 & ESRI Irish Housing Data",
         recommendedAction: "Estate Agent Energy Pack (€99)",
         surveyCta: true

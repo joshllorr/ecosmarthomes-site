@@ -28,7 +28,7 @@ export const SEED_ARTICLES = [
   },
   {
     slug: "articles/seai-grants-2026-guide",
-    title: "May 2026 SEAI Grants Complete Master Guide (€50,000 Total Funding)",
+    title: "2026 SEAI Grants Complete Master Guide (Per-Measure Caps & Oct 2026 Updates)",
     summary: "Comprehensive breakdown of all individual and One-Stop-Shop SEAI cash grants, 0% VAT rules, and grant stacking strategies for Irish residential retrofits.",
     date: "May 30, 2026",
     category: "SEAI Grants",

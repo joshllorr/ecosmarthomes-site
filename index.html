@@ -125,7 +125,7 @@
             "name": "How much can I claim in SEAI home energy grants in Ireland?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Eligible Irish homeowners can claim up to €35,000 in direct SEAI grants across heat pumps (up to €12,500), external wall insulation (up to €8,000), attic insulation, and solar PV (€1,800), or 100% funded upgrades through the Warmer Homes Scheme."
+              "text": "SEAI grants are fixed per-measure sums (heat pumps up to €12,500 base, or up to €14,500 with €2,000 boiler scrappage for houses; external wall insulation up to €8,000; attic insulation €1,100–€2,000 standard / up to €2,500 enhanced; Solar PV up to €1,800 + €600 battery for pre-2025 homes) that typically stack to €25,000–€35,000+ on a deep retrofit — or up to €9,000 enhanced Solar PV + battery / 100% funded upgrades for qualifying welfare/RAS households."
             }
           },
           {
@@ -1227,8 +1227,8 @@
 
           <div class="sim-telemetry-card">
             <span class="sim-metric-label">💎 Green Mortgage Uplift</span>
-            <div class="sim-metric-value text-gold" id="simMortgageVal">-1.30% APR</div>
-            <span class="sim-metric-sub">€315/mo interest slash</span>
+            <div class="sim-metric-value text-gold" id="simMortgageVal">From 3.00% APR</div>
+            <span class="sim-metric-sub">0.10%–0.35% green discount vs fixed (more vs SVR)</span>
           </div>
         </div>
 
@@ -2100,7 +2100,7 @@
           Irish Green Mortgage Bank Interest Slasher
         </h2>
         <p style="color: #94a3b8; font-size: 0.92rem; max-width: 780px; margin: 0 0 20px 0; line-height: 1.5;">
-          Upgrading your home to a <strong>BER B3 or A-Rating</strong> unlocks Ireland’s lowest green fixed rates (~3.45% vs 4.75% standard variable). Compare all 4 major lenders and simulate your 25-year interest savings below.
+          Upgrading your home to a <strong>BER A1–B3 (or simplified A / B)</strong> unlocks Ireland’s lowest green fixed rates (from ~3.00%–3.45% — typically 0.10%–0.35% below standard fixed rates, and further below a 4.75% SVR). Compare all 4 major lenders and simulate your 25-year interest savings below.
         </p>
 
         <!-- 4 Major Bank Ticker Cards -->
@@ -2108,21 +2108,21 @@
           <!-- AIB -->
           <div class="bank-ticker-card lowest-rate active" data-bank="aib" onclick="window.selectMortgageBank('aib')">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">AIB Green 5-Yr</span>
+              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">AIB Green 3-Yr Fixed</span>
               <span style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;">⭐ TOP PICK</span>
             </div>
-            <div class="bank-rate-badge">3.45% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
-            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A1-B3 · €3,000 Switch Cashback</div>
+            <div class="bank-rate-badge">3.10% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
+            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A1–B3 / A–B · ≤80% LTV · €3,000 Switch Cashback</div>
           </div>
 
           <!-- Haven -->
           <div class="bank-ticker-card lowest-rate" data-bank="haven" onclick="window.selectMortgageBank('haven')">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">Haven Green (Broker)</span>
+              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">Haven Green 4-Yr (Broker)</span>
               <span style="background: rgba(52, 245, 197, 0.2); color: #34f5c5; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;">LOW BROKER</span>
             </div>
-            <div class="bank-rate-badge">3.45% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
-            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A1-B3 · €5,000 Switch Incentive</div>
+            <div class="bank-rate-badge">3.20% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
+            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A1–B3 / A–B · Switch Incentive</div>
           </div>
 
           <!-- BOI -->
@@ -2131,18 +2131,18 @@
               <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">Bank of Ireland</span>
               <span style="background: rgba(255, 255, 255, 0.08); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;">EcoSaver</span>
             </div>
-            <div class="bank-rate-badge" style="color: #38bdf8;">3.55% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
-            <div style="font-size: 0.74rem; color: #cbd5e1;">BER Tiered Rate · €2,500 Cashback</div>
+            <div class="bank-rate-badge" style="color: #38bdf8;">3.10% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
+            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A-Rated 4-Yr · Tiered Discounts incl. C</div>
           </div>
 
           <!-- PTSB -->
           <div class="bank-ticker-card" data-bank="ptsb" onclick="window.selectMortgageBank('ptsb')">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">PTSB Green 4-Yr</span>
+              <span style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">PTSB Green 5-Yr</span>
               <span style="background: rgba(255, 255, 255, 0.08); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;">2% Back</span>
             </div>
-            <div class="bank-rate-badge" style="color: #fbbf24;">3.60% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
-            <div style="font-size: 0.74rem; color: #cbd5e1;">2% Drawdown + Explore Account</div>
+            <div class="bank-rate-badge" style="color: #fbbf24;">3.25% <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">APRC</span></div>
+            <div style="font-size: 0.74rem; color: #cbd5e1;">BER A1–B3 / A–B · 2% Drawdown</div>
           </div>
         </div>
 
@@ -2362,7 +2362,7 @@
               <span style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 4px; padding: 1px 6px; font-size: 0.65rem;">PRICE-CHIPPING DEFENSE</span>
             </div>
             <span style="font-size: 0.72rem; color: #34f5c5; font-family: 'IBM Plex Mono', monospace; font-weight: 700;">
-              ● 2026 SEAI OSS &amp; 3.45% Green Mortgage Verified
+              ● 2026 SEAI Per-Measure Grants &amp; Green Mortgage Verified
             </span>
           </div>
 
@@ -2389,7 +2389,7 @@
             <div class="agent-defense-metric highlight-cyan">
               <span class="agent-metric-title">💎 25-Yr Mortgage Slash</span>
               <div class="agent-metric-val" style="color: #38bdf8;" id="defenseMortgageSlashVal">+€36,400</div>
-              <span class="agent-metric-hint">3.45% Green APR cut</span>
+              <span class="agent-metric-hint">Green fixed vs 4.75% SVR</span>
             </div>
           </div>
 
@@ -2403,7 +2403,7 @@
               <span class="agent-verdict-surplus" id="defenseNetSurplusVal">+€93,900 Total Buyer Surplus</span>
             </div>
             <p class="agent-verdict-text" id="defenseVerdictText">
-              The purchaser's claim of a €32,000 renovation penalty is mathematically disproven. With up to €31,500 in statutory SEAI One-Stop-Shop grants and €36,400 in Green Mortgage interest savings, the purchaser gains an enormous net surplus. Zero price concession is warranted.
+              The purchaser's claim of a €32,000 renovation penalty is mathematically disproven. With up to €31,500 in stacked per-measure SEAI One-Stop-Shop grants and Green Mortgage interest savings (3.20% green fixed vs 4.75% standard variable rate), the purchaser gains an estimated net surplus. Zero price concession is warranted.
             </p>
           </div>
 
@@ -2454,7 +2454,7 @@
           <div id="lbl-agent-pack-display">
             <!-- Backward compatibility hook -->
             <p id="lbl-daft-blurb-text" style="margin: 0; white-space: pre-line;">
-              🏡 Prime Energy &amp; Equity Upgrade Potential: Pre-assessed for SEAI grant funding with up to €35,000 in direct government grants available. Upgrading to an A-rating unlocks an estimated +€24,500 in property value and qualifies prospective purchasers for 3.45% Green Mortgage interest rates (~€202/month monthly mortgage reduction). Full independent engineering specification and grant breakdown available upon request.
+              🏡 Prime Energy &amp; Equity Upgrade Potential: Pre-assessed for stackable per-measure SEAI grants (up to ~€35,000 on deep retrofits). Upgrading to an A/B (A1–B3) rating unlocks an estimated +€24,500 in property value and qualifies prospective purchasers for Green Mortgage fixed rates (from ~3.00%–3.45%). Full independent engineering specification and grant breakdown available upon request.
             </p>
           </div>
         </div>
@@ -2537,13 +2537,13 @@
               <div class="agent-booster-header">
                 <div>
                   <div class="agent-booster-tag">
-                    <span>🏛️ CENTRAL BANK 4X LENDING RULES &amp; GREEN MORTGAGE ARBITRAGE</span>
+                    <span>🏛️ CENTRAL BANK LTI RULES &amp; GREEN MORTGAGE AFFORDABILITY</span>
                   </div>
                   <h3 class="agent-booster-title">
                     Buyer Borrowing Power Booster
                   </h3>
                   <p class="agent-booster-subtitle">
-                    Turn hesitant or "capped-out" buyers into bank-approved bidders by proving A-rated green rate savings underwrite higher mortgage debt capacity.
+                    Strengthen affordability and stress-test cases for buyers by showing how lower energy bills and green fixed rates (from ~3.00%–3.20%) reduce monthly outgoings — subject to Central Bank LTI caps and lender exemption quotas.
                   </p>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
@@ -2582,18 +2582,18 @@
                 </div>
                 <div class="agent-booster-metric-box accent-cyan">
                   <span class="agent-booster-metric-title">Green Mortgage APR</span>
-                  <span class="agent-booster-metric-val" style="color: #38bdf8;">3.45% Fixed</span>
-                  <span class="agent-booster-metric-sub">Saves €258/mo Repayment</span>
+                  <span class="agent-booster-metric-val" style="color: #38bdf8;">3.20% Green Fixed</span>
+                  <span class="agent-booster-metric-sub">From ~3.00% · vs 4.75% SVR</span>
                 </div>
                 <div class="agent-booster-metric-box accent-gold">
                   <span class="agent-booster-metric-title">Monthly Energy &amp; Loan Surplus</span>
                   <span class="agent-booster-metric-val" id="lbl-booster-monthly-surplus" style="color: #fbbf24;">+€533 / mo</span>
-                  <span class="agent-booster-metric-sub" id="lbl-booster-energy-sub">Includes €275/mo Fuel Slash</span>
+                  <span class="agent-booster-metric-sub" id="lbl-booster-energy-sub">Fuel Slash + Green vs 4.75% SVR</span>
                 </div>
                 <div class="agent-booster-metric-box accent-mint">
-                  <span class="agent-booster-metric-title">Boosted Borrowing Ceiling</span>
+                  <span class="agent-booster-metric-title">Illustrative Exemption Ceiling</span>
                   <span class="agent-booster-metric-val" id="lbl-booster-expanded-limit" style="color: #34f5c5;">€382,500</span>
-                  <span class="agent-booster-metric-sub" id="lbl-booster-net-uplift" style="color: #34f5c5; font-weight: 800;">+€42,500 Buying Power</span>
+                  <span class="agent-booster-metric-sub" id="lbl-booster-net-uplift" style="color: #34f5c5; font-weight: 800;">Up to +€42,500 (with LTI exemption)</span>
                 </div>
               </div>
 
@@ -2604,11 +2604,11 @@
                     📋 Bank Underwriter &amp; Broker Debt-Service Assessment
                   </span>
                   <span style="font-size: 0.76rem; font-family: 'IBM Plex Mono', monospace; color: #34f5c5; font-weight: 800;">
-                    Stress-Test Status: Fully Approved ✓
+                    Subject to Lender LTI Exemption Rules
                   </span>
                 </div>
                 <p class="agent-booster-verdict-text" id="lbl-booster-verdict-text">
-                  With a joint income of €85,000, Central Bank rules normally cap borrowing at €340,000. However, qualifying this home for a 3.45% Green Mortgage unlocks €258/mo in lower bank interest, combined with €275/mo in displaced fossil fuel savings (net +€533/mo surplus). Under mortgage broker stress tests, this surplus safely supports up to <strong>+€42,500 in additional borrowing capacity</strong>, expanding purchasing power to <strong>€382,500</strong>.
+                  With a joint income of €85,000, Central Bank LTI caps normally limit borrowing to €340,000 (4× FTB / 3.5× second-time buyer). Qualifying this home for a 3.20% Green Mortgage (from ~3.00% market min) lowers monthly repayments vs a 4.75% SVR, combined with displaced fossil fuel savings. That surplus strengthens monthly affordability and stress-test capacity — supporting a lender LTI exemption case of up to <strong>€382,500</strong> (+€42,500), subject to lender exemption availability.
                 </p>
               </div>
 
@@ -3558,10 +3558,10 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
                 <span>☀️</span> <span><strong>6kW Solar PV + 10kWh Battery:</strong> Generates ~6,000 kWh/yr with 24c/kWh grid export.</span>
               </li>
               <li class="transform-feature-item">
-                <span>💎</span> <span><strong>3.45% Green Mortgage:</strong> Unlocks -1.30% interest rate saving €315/mo (€3,780/yr).</span>
+                <span>💎</span> <span><strong>Green Mortgage (from ~3.00%):</strong> Unlocks 0.10%–0.35% BER discount vs standard fixed rates (or ~1%+ switching off a 4.5%+ SVR).</span>
               </li>
               <li class="transform-feature-item">
-                <span>💶</span> <span><strong>SEAI Cash Grants:</strong> Claimed up to €35,000 in direct state funding.</span>
+                <span>💶</span> <span><strong>SEAI Cash Grants:</strong> Stacked per-measure grants (typically €25,000–€35,000+ on deep retrofits).</span>
               </li>
             </ul>
           </div>
@@ -3882,11 +3882,11 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         <div class="grant-value-card">
           <div class="grant-value-top">
             <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Air-to-Water Heat Pump</h3>
-            <span class="grant-value-amount">Up to €12,500</span>
+            <span class="grant-value-amount">Up to €12,500–€14,500</span>
           </div>
-          <span class="grant-vat-pill">0% VAT · Built pre-2021</span>
+          <span class="grant-vat-pill">0% VAT · Built pre-2021 · Incl. €2k Boiler Scrappage</span>
           <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
-            Requires verified <strong>HLI ≤ 2.0</strong> and room-by-room NSAI SR50-2 radiator sizing at 40°C–45°C flow.
+            Up to €14,500 for houses removing a fossil fuel or electric storage system (up to €11,500 apartments). Requires verified <strong>HLI ≤ 2.0</strong> and NSAI SR50-2 sizing at 40°C–45°C flow.
           </p>
           <a href="/articles/heat-pump-suitability" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Check HLI ≤ 2.0 Eligibility →</a>
         </div>
@@ -3906,11 +3906,11 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         <div class="grant-value-card">
           <div class="grant-value-top">
             <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Attic Insulation (300mm)</h3>
-            <span class="grant-value-amount">€2,000–€2,500</span>
+            <span class="grant-value-amount">€1,100–€2,000</span>
           </div>
-          <span class="grant-vat-pill">13.5% VAT · U ≤ 0.13 W/m²K</span>
+          <span class="grant-vat-pill">Up to €2,500 Enhanced · U ≤ 0.13</span>
           <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
-            300mm glass wool fails in windy roofs without eaves wind baffles, airtight downlight hoods &amp; draught-stripped hatches.
+            Standard: €1,100 apt, €1,400 mid-terrace, €1,500 semi-D, €2,000 detached (up to €2,500 for eligible FTBs/welfare/HAP/RAS). Watch for eaves wind-washing &amp; thermal bypass.
           </p>
           <a href="/articles/identifying-thermal-bypass-attic-insulation" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Spot Attic Thermal Bypass →</a>
         </div>
@@ -3929,12 +3929,12 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
 
         <div class="grant-value-card">
           <div class="grant-value-top">
-            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Rooftop Solar PV</h3>
-            <span class="grant-value-amount">Up to €1,800</span>
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Rooftop Solar PV &amp; Battery</h3>
+            <span class="grant-value-amount">€1,800 + €600 Battery</span>
           </div>
-          <span class="grant-vat-pill">0% VAT · Up to 24c/kWh CEG</span>
+          <span class="grant-vat-pill">0% VAT · Pre-2025 Homes · Up to €9k Welfare/RAS</span>
           <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
-            Avoid oversized battery bundles; size your kWp array to your real Eircode solar yield and smart night-rate tariff.
+            Oct 2026 expansion opened Solar PV to pre-2025 homes with a €600 ≥5 kWh battery grant (€2,400 standard combined) and up to €9,000 enhanced welfare/RAS PV + battery support.
           </p>
           <a href="/solar" style="color: #34f5c5; font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto;">Model Eircode Solar Payback →</a>
         </div>
@@ -4002,7 +4002,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         <details class="home-faq-item" open>
           <summary>How much can I claim in SEAI home energy grants in Ireland?</summary>
           <div class="home-faq-answer">
-            <p>Eligible Irish homeowners can claim up to €35,000 in direct SEAI grants across heat pumps (up to €12,500), external wall insulation (up to €8,000), attic insulation, and solar PV (€1,800), or 100% funded upgrades through the Warmer Homes Scheme.</p>
+            <p>SEAI grants are fixed per-measure sums (heat pumps up to €12,500 base, or up to €14,500 with €2,000 boiler scrappage for houses; external wall insulation up to €8,000; attic insulation €1,100–€2,000 standard / up to €2,500 enhanced; Solar PV up to €1,800 + €600 battery for pre-2025 homes) that typically stack to €25,000–€35,000+ on a deep retrofit — or up to €9,000 enhanced Solar PV + battery / 100% funded upgrades for qualifying welfare/RAS households.</p>
           </div>
         </details>
 
@@ -4139,30 +4139,30 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         semi: {
           gross: 48000,
           grantNum: 31500,
-          oil: { grant: '€31,500', tax: '€4,180', bill: '-€2,650/yr', mortgage: '-1.30% APR', fuelSaveMo: 221 },
-          gas: { grant: '€31,500', tax: '€3,200', bill: '-€1,950/yr', mortgage: '-1.30% APR', fuelSaveMo: 163 },
-          electric: { grant: '€31,500', tax: '€2,400', bill: '-€2,950/yr', mortgage: '-1.30% APR', fuelSaveMo: 246 }
+          oil: { grant: '€31,500', tax: '€4,180', bill: '-€2,650/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 221 },
+          gas: { grant: '€31,500', tax: '€3,200', bill: '-€1,950/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 163 },
+          electric: { grant: '€31,500', tax: '€2,400', bill: '-€2,950/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 246 }
         },
         detached: {
           gross: 54000,
           grantNum: 35000,
-          oil: { grant: '€35,000', tax: '€5,450', bill: '-€3,400/yr', mortgage: '-1.30% APR', fuelSaveMo: 283 },
-          gas: { grant: '€35,000', tax: '€4,100', bill: '-€2,600/yr', mortgage: '-1.30% APR', fuelSaveMo: 217 },
-          electric: { grant: '€35,000', tax: '€3,150', bill: '-€3,800/yr', mortgage: '-1.30% APR', fuelSaveMo: 317 }
+          oil: { grant: '€35,000', tax: '€5,450', bill: '-€3,400/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 283 },
+          gas: { grant: '€35,000', tax: '€4,100', bill: '-€2,600/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 217 },
+          electric: { grant: '€35,000', tax: '€3,150', bill: '-€3,800/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 317 }
         },
         bungalow: {
           gross: 46000,
           grantNum: 33500,
-          oil: { grant: '€33,500', tax: '€4,800', bill: '-€2,850/yr', mortgage: '-1.30% APR', fuelSaveMo: 238 },
-          gas: { grant: '€33,500', tax: '€3,650', bill: '-€2,200/yr', mortgage: '-1.30% APR', fuelSaveMo: 183 },
-          electric: { grant: '€33,500', tax: '€2,800', bill: '-€3,250/yr', mortgage: '-1.30% APR', fuelSaveMo: 271 }
+          oil: { grant: '€33,500', tax: '€4,800', bill: '-€2,850/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 238 },
+          gas: { grant: '€33,500', tax: '€3,650', bill: '-€2,200/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 183 },
+          electric: { grant: '€33,500', tax: '€2,800', bill: '-€3,250/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 271 }
         },
         terraced: {
           gross: 36000,
           grantNum: 26500,
-          oil: { grant: '€26,500', tax: '€3,100', bill: '-€1,850/yr', mortgage: '-1.30% APR', fuelSaveMo: 154 },
-          gas: { grant: '€26,500', tax: '€2,400', bill: '-€1,450/yr', mortgage: '-1.30% APR', fuelSaveMo: 121 },
-          electric: { grant: '€26,500', tax: '€1,950', bill: '-€2,100/yr', mortgage: '-1.30% APR', fuelSaveMo: 175 }
+          oil: { grant: '€26,500', tax: '€3,100', bill: '-€1,850/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 154 },
+          gas: { grant: '€26,500', tax: '€2,400', bill: '-€1,450/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 121 },
+          electric: { grant: '€26,500', tax: '€1,950', bill: '-€2,100/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 175 }
         }
       };
 
@@ -4948,10 +4948,10 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
   <script>
     (function() {
       const bankRates = {
-        aib: { name: 'AIB Green 5-Yr Fixed', rate: 3.45, cashback: '€3,000' },
-        haven: { name: 'Haven Green Broker Fixed', rate: 3.45, cashback: '€5,000' },
-        boi: { name: 'Bank of Ireland EcoSaver', rate: 3.55, cashback: '€2,500' },
-        ptsb: { name: 'PTSB Green 4-Yr Fixed', rate: 3.60, cashback: '2% Drawdown' }
+        aib: { name: 'AIB Green 3-Yr Fixed', rate: 3.10, cashback: '€3,000' },
+        haven: { name: 'Haven Green 4-Yr Broker Fixed', rate: 3.20, cashback: 'Switch Incentive' },
+        boi: { name: 'Bank of Ireland EcoSaver', rate: 3.10, cashback: 'Tiered Discounts' },
+        ptsb: { name: 'PTSB Green 5-Yr Fixed', rate: 3.25, cashback: '2% Drawdown' }
       };
 
       let selectedBank = 'aib';
@@ -4982,7 +4982,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
 
         const principal = parseInt(balanceSlider.value, 10);
         const years = parseInt(termSlider.value, 10);
-        const greenRate = bankRates[selectedBank]?.rate || 3.45;
+        const greenRate = bankRates[selectedBank]?.rate || 3.10;
         const standardRate = 4.75;
 
         if (balanceLabel) balanceLabel.innerText = `€${principal.toLocaleString()}`;
@@ -4995,7 +4995,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         const totalDiff = Math.round(monthlyDiff * 12 * years);
 
         if (monthlySavEl) monthlySavEl.innerText = `-€${monthlyDiff.toLocaleString()} / mo`;
-        if (totalSavEl) totalSavEl.innerHTML = `<strong>€${totalDiff.toLocaleString()} Total Interest Saved</strong> over ${years} years`;
+        if (totalSavEl) totalSavEl.innerHTML = `<strong>€${totalDiff.toLocaleString()} Total Interest Saved</strong> over ${years} yrs (vs 4.75% SVR · green BER discount is ~0.10%–0.35% vs standard fixed)`;
       };
 
       window.askVoiceAiMortgageAdvice = function() {
