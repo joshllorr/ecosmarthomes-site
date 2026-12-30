@@ -257,6 +257,76 @@
       "source": "/articles/tag/:path*",
       "destination": "/articles",
       "permanent": true
+    },
+    {
+      "source": "/tools/battery-arbitrage",
+      "destination": "/battery-arbitrage",
+      "permanent": true
+    },
+    {
+      "source": "/tools/battery-arbitrage.html",
+      "destination": "/battery-arbitrage",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ber-matrix",
+      "destination": "/ber-matrix",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ber-matrix.html",
+      "destination": "/ber-matrix",
+      "permanent": true
+    },
+    {
+      "source": "/tools/daft-hud",
+      "destination": "/daft-hud",
+      "permanent": true
+    },
+    {
+      "source": "/tools/daft-hud.html",
+      "destination": "/daft-hud",
+      "permanent": true
+    },
+    {
+      "source": "/tools/property-auditor",
+      "destination": "/property-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/tools/property-auditor.html",
+      "destination": "/property-auditor",
+      "permanent": true
+    },
+    {
+      "source": "/tools/radiator-sizer",
+      "destination": "/radiator-sizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/radiator-sizer.html",
+      "destination": "/radiator-sizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/retrofit-loan",
+      "destination": "/retrofit-loan",
+      "permanent": true
+    },
+    {
+      "source": "/tools/retrofit-loan.html",
+      "destination": "/retrofit-loan",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tender-generator",
+      "destination": "/tender-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tender-generator.html",
+      "destination": "/tender-generator",
+      "permanent": true
     }
   ],
   "rewrites": [
