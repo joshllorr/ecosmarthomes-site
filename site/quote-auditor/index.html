@@ -263,6 +263,55 @@
       margin-bottom: 10px;
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/quote-auditor#app",
+      "name": "Irish Retrofit Contractor Quote Auditor & Benchmark",
+      "url": "https://www.ecosmarthomes.ie/quote-auditor",
+      "description": "Benchmark heat pump, Solar PV, and One-Stop-Shop quotes against Irish trade rates and check full SEAI grant pass-through.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/quote-auditor#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a fair price for an Irish heat pump or deep retrofit quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Benchmarks vary by dwelling size and scope, but quotes should clearly itemise equipment, NSAI SR50-2 radiator upgrades, buffer tank, and deduct full statutory SEAI grants (up to €14,500 heat pump for houses incl. €2,000 boiler scrappage; €11,500 apartments)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can EcoSmartHomes formally audit my contractor quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our Independent Contractor Quote Audit is €199 for a conflict-free line-by-line technical and pricing red-line review with zero contractor kickbacks."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -382,7 +431,7 @@
             <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
               <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                 <input type="checkbox" id="check-hp" checked style="accent-color: var(--color-mint); width: 18px; height: 18px;" onchange="runAudit()" />
-                <span>Air-to-Water Heat Pump & Cylinder (€12,500 grant)</span>
+                <span>Air-to-Water Heat Pump &amp; Cylinder (up to €14,500 grant incl. €2k scrappage)</span>
               </label>
               <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                 <input type="checkbox" id="check-wrap" checked style="accent-color: var(--color-mint); width: 18px; height: 18px;" onchange="runAudit()" />
@@ -517,7 +566,7 @@
             <div>
               <strong style="color: #ffffff; font-size: 0.9rem; display: block; margin-bottom: 4px;">Verify Grant Deduction Net</strong>
               <p style="font-size: 0.8rem; color: #94a3b8; margin: 0; line-height: 1.45;">
-                <em>"Are you deducting the full €12,500 SEAI grant upfront or charging interest on the gross invoice?"</em> (Protects your cash flow).
+                <em>"Are you deducting the full up-to-€14,500 SEAI grant upfront (€12,500 base + €2,000 boiler scrappage) or charging interest on the gross invoice?"</em> (Protects your cash flow).
               </p>
             </div>
           </div>
@@ -728,7 +777,7 @@
       doc.text('Question 3: Direct SEAI Grant Pass-Through & Net Invoicing', 16, 142);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(60, 60, 60);
-      doc.text('"Confirm in writing that all SEAI grant entitlements (€12,500 heat pump / €8,000 wrap) are deducted upfront at milestone stages."', 18, 149, { maxWidth: 175 });
+      doc.text('"Confirm in writing that all SEAI grant entitlements (up to €14,500 heat pump incl. €2k boiler scrappage / €8,000 wrap) are deducted upfront at milestone stages."', 18, 149, { maxWidth: 175 });
 
       // Footer
       doc.setFillColor(240, 253, 244);
@@ -739,7 +788,7 @@
       doc.text('Need Joe to inspect your home & red-line this quote in person?', 20, 186);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
-      doc.text('Book a 100% independent Independent Survey at www.ecosmarthomes.ie to secure conflict-free engineering advice.', 20, 194);
+      doc.text('Book a 100% conflict-free Independent Survey at www.ecosmarthomes.ie to secure conflict-free engineering advice.', 20, 194);
 
       doc.save('EcoSmartHomes_Quote_CounterOffer_Checklist.pdf');
     }

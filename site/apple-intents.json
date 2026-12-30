@@ -1,43 +1,50 @@
 {
   "name": "EcoSmartHomes Apple Intelligence Web Intents",
-  "version": "1.0",
-  "domain": "ecosmarthomes.ie",
+  "version": "2.1",
+  "domain": "www.ecosmarthomes.ie",
   "intents": [
     {
-      "intentName": "GetRetrofitAdviceIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/retrofit-advice",
-      "httpMethod": "POST",
-      "parameters": ["homeType", "berRating", "goals"]
+      "intentName": "GetRetrofitRecommendationsIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+      "httpMethod": "GET"
     },
     {
-      "intentName": "AnalyzeBERIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/ber-analysis",
-      "httpMethod": "POST",
-      "parameters": ["berRating", "homeData"]
+      "intentName": "GetBERAnalysisIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+      "httpMethod": "GET"
     },
     {
       "intentName": "GetGrantGuidanceIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/grant-guidance",
-      "httpMethod": "POST",
-      "parameters": ["upgradePlan", "homeownerStatus"]
+      "targetURL": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+      "httpMethod": "GET"
     },
     {
-      "intentName": "GenerateTimelineIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/journey-timeline",
-      "httpMethod": "POST",
-      "parameters": ["upgradePlan", "grantStatus"]
+      "intentName": "GetJourneyTimelineIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+      "httpMethod": "GET"
     },
     {
       "intentName": "GetEnergyInsightsIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/insights",
-      "httpMethod": "POST",
-      "parameters": ["homeData", "upgradePlan"]
+      "targetURL": "https://www.ecosmarthomes.ie/api/insights/dashboard.md",
+      "httpMethod": "GET"
     },
     {
-      "intentName": "RealtimeBERAdviceIntent",
-      "targetURL": "https://www.ecosmarthomes.ie/api/ai/realtime-ber",
+      "intentName": "EstimateSolarPVIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/solar-estimate",
       "httpMethod": "POST",
-      "parameters": ["query"]
+      "parameters": ["county", "panels", "hasBattery", "orientation"]
+    },
+    {
+      "intentName": "SearchGuidesIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/articles-search",
+      "httpMethod": "GET",
+      "parameters": ["q"]
+    },
+    {
+      "intentName": "GetGuidesFeedIntent",
+      "targetURL": "https://www.ecosmarthomes.ie/api/articles-feed",
+      "httpMethod": "GET",
+      "parameters": ["page", "pageSize"]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/",
-  "domain": "ecosmarthomes.ie",
+  "domain": "www.ecosmarthomes.ie",
   "dns_aid": {
     "version": "1.0",
     "dnssec_enabled": true,
@@ -8,7 +8,7 @@
       {
         "rr_type": "HTTPS",
         "name": "_index._agents.ecosmarthomes.ie",
-        "target": "ecosmarthomes.ie",
+        "target": "www.ecosmarthomes.ie",
         "params": {
           "alpn": ["h2", "h3"],
           "port": 443,
@@ -17,18 +17,18 @@
       },
       {
         "rr_type": "HTTPS",
-        "name": "_a2a._agents.ecosmarthomes.ie",
-        "target": "ecosmarthomes.ie",
+        "name": "_mcp._agents.ecosmarthomes.ie",
+        "target": "www.ecosmarthomes.ie",
         "params": {
           "alpn": ["h2", "h3"],
           "port": 443,
-          "path": "/api/mcp/manifest.json"
+          "path": "/.well-known/mcp/server-card.json"
         }
       },
       {
         "rr_type": "HTTPS",
         "name": "_openapi._agents.ecosmarthomes.ie",
-        "target": "ecosmarthomes.ie",
+        "target": "www.ecosmarthomes.ie",
         "params": {
           "alpn": ["h2", "h3"],
           "port": 443,

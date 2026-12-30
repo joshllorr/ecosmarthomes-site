@@ -58,7 +58,10 @@
         "url": "https://www.ecosmarthomes.ie/",
         "description": "100% independent, conflict-free home energy upgrade advisory, on-site heat loss surveys, SEAI grant roadmaps, and contractor quote audits across all 32 counties in Ireland. Zero contractor kickbacks.",
         "image": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png",
-        "logo": "https://www.ecosmarthomes.ie/imgs/logo.svg",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png",
+        "sameAs": [
+          "https://www.ecosmarthomes.ie/"
+        ],
         "telephone": "+353899812266",
         "email": "hello@ecosmarthomes.ie",
         "priceRange": "€29-€299",
@@ -100,6 +103,8 @@
             },
             {
               "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR",
               "itemOffered": {
                 "@type": "Service",
                 "name": "SEAI Grant & BER Upgrade Roadmap",
@@ -184,7 +189,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <link rel="stylesheet" href="css/voice-advisor.css?v=12" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="css/voice-advisor.css?v=12" /></noscript>
   <link rel="stylesheet" href="css/whatsapp-widget.css?v=11" media="print" onload="this.media='all'" />
@@ -836,10 +841,10 @@
   <script src="js/seai-benchmarks.js?v=1" defer></script>
   <script src="js/property-auditor.js?v=16" defer></script>
   <script src="js/aoife-audio-briefing.js?v=1" defer></script>
-  <script src="js/smart-nav.js?v=21" defer></script>
+  <script src="js/smart-nav.js?v=22" defer></script>
   <script src="js/esh-os.js?v=1" defer></script>
   <script src="js/homeowner-guide.js?v=3" defer></script>
-  <link rel="stylesheet" href="css/smart-nav.css?v=19">
+  <link rel="stylesheet" href="css/smart-nav.css?v=20">
   <link rel="stylesheet" href="css/homeowner-guide.css?v=2" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="css/homeowner-guide.css?v=2"></noscript>
 </head>
@@ -1230,7 +1235,7 @@
 
           <div class="sim-telemetry-card">
             <span class="sim-metric-label">💎 Green Mortgage Uplift</span>
-            <div class="sim-metric-value text-gold" id="simMortgageVal">From 3.00% APR</div>
+            <div class="sim-metric-value text-gold" id="simMortgageVal">From 3.10% APR</div>
             <span class="sim-metric-sub">0.10%–0.35% green discount vs fixed (more vs SVR)</span>
           </div>
         </div>
@@ -1601,7 +1606,7 @@
           <div class="defense-pod" id="podBattery">
             <div style="font-size: 1.6rem; margin-bottom: 4px;">🔋</div>
             <div style="font-size: 0.88rem; font-weight: 800; color: #ffffff;">10kWh Night Battery</div>
-            <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">7c/kWh Smart Charge</div>
+            <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">~8.9c–13.3c/kWh Smart Charge</div>
           </div>
 
           <div class="defense-pod" id="podGrant">
@@ -1920,7 +1925,7 @@
               <div class="savings-stack-item">
                 <div style="font-size: 0.72rem; color: #34f5c5; font-weight: 800; font-family: 'IBM Plex Mono', monospace;">NET HEATING BILL</div>
                 <div style="font-size: 1.3rem; font-weight: 900; color: #ffffff; margin: 4px 0;">€54 / month</div>
-                <div style="font-size: 0.74rem; color: #94a3b8;">Slashed from €350/mo using 7c night-rate battery.</div>
+                <div style="font-size: 0.74rem; color: #94a3b8;">Slashed from €350/mo using ~8.9c–13.3c/kWh night-rate battery.</div>
               </div>
             </div>
 
@@ -2269,16 +2274,25 @@
       <p class="portal-hero-sub">
         A poor BER discounts property values by 8% to 10%. Turn cold listings into high-converting Green Mortgage assets. Calculate instant vendor value uplifts and generate compliant Daft.ie / MyHome.ie descriptions in 5 seconds.
       </p>
-      <div class="hero-cta-row" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+      <div class="hero-cta-row" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
         <a href="#agent-rescue-wizard" class="btn-hero-primary" style="background: #f59e0b; color: #00241b; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);">
           ⚡ Instant 5-Second Valuation →
+        </a>
+        <a href="/checkout?tier=vendor-proof&price=149" class="btn-hero-primary-star js-agent-proof-pack-cta" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 22px;">
+          ⭐ Order Vendor Proof Pack (€149) →
         </a>
         <button type="button" onclick="if(window.openAgentGuide) window.openAgentGuide();" class="btn-hero-secondary" style="border-color: #f59e0b; color: #fbbf24; background: rgba(245, 158, 11, 0.12); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
           <span>💼 Agent Field Guide &amp; Rebuttals</span>
         </button>
-        <a href="/pricing" class="btn-hero-secondary">
-          ⭐ Book Survey for Vendor Pack (€149) →
-        </a>
+      </div>
+      <div class="agent-hero-proof-bar" role="note" aria-label="Vendor Proof Pack guarantees">
+        <span>✔ 48h Turnaround</span>
+        <span class="proof-sep" aria-hidden="true">·</span>
+        <span>✔ 32-County On-Site Survey</span>
+        <span class="proof-sep" aria-hidden="true">·</span>
+        <span>✔ Branded Buyer/Broker PDF</span>
+        <span class="proof-sep" aria-hidden="true">·</span>
+        <span>✔ 100% Independent (Zero Kickbacks)</span>
       </div>
     </section>
 
@@ -2415,14 +2429,19 @@
             <button type="button" class="btn-agent-whatsapp-rebuttal" id="btnAgentWhatsappRebuttal" onclick="window.copyAgentDefenseWhatsApp()">
               <span>📲 Copy WhatsApp Rebuttal Script (Send to Buyer)</span>
             </button>
-            <a href="/pricing" class="btn-hero-secondary" style="display: flex; align-items: center; justify-content: center; padding: 12px 18px; font-size: 0.86rem; border-radius: 12px; text-decoration: none;">
+            <button type="button" class="btn-agent-pdf-dossier" onclick="window.openAgentVendorDossierModal()">
+              <span>📄 1-Click Branded PDF Dossier</span>
+            </button>
+            <a href="/checkout?tier=vendor-proof&price=149" class="btn-hero-secondary js-agent-proof-pack-cta" style="display: flex; align-items: center; justify-content: center; padding: 12px 18px; font-size: 0.86rem; border-radius: 12px; text-decoration: none; border-color: #f59e0b; color: #fbbf24;">
               ⭐ Vendor Proof Pack (€149) →
             </a>
           </div>
-        <!-- Quick Link: Buyer Borrowing Power Booster -->
-        <div style="margin-top: 8px; display: flex; justify-content: flex-end;">
-          <button type="button" class="tactile-preset-chip" style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; font-size: 0.74rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;" onclick="window.openAgentBorrowingBooster()">
-            <span>🏛️ Buyer Borrowing Power Booster (+€42.5k Mortgage Expander)</span>
+        </div>
+
+        <!-- Quick Link: Buyer Borrowing Power Booster (visible in BOTH Equity & Defense modes) -->
+        <div class="agent-booster-jump-row">
+          <button type="button" class="tactile-preset-chip agent-booster-jump-chip" onclick="window.openAgentBorrowingBooster()">
+            <span>🏛️ Buyer Borrowing Power Booster (Central Bank LTI &amp; Green Mortgage)</span>
             <span style="font-size: 0.8rem;">→</span>
           </button>
         </div>
@@ -2462,13 +2481,197 @@
           </div>
         </div>
 
+        <!-- Optional Dossier Personalization Bar (1-click works even when blank) -->
+        <div class="agent-dossier-personalize-box">
+          <div class="agent-dossier-personalize-label">
+            <span>📄 Branded Vendor PDF Personalization</span>
+            <span class="agent-dossier-optional-tag">Optional · Works in 1 Click Even When Blank</span>
+          </div>
+          <div class="agent-dossier-inputs-grid">
+            <input type="text" id="agent-dossier-address" class="agent-dossier-input" placeholder="Optional: Property Address or Eircode (e.g. 14 Oaklawn, Naas · W91 X4K2)" oninput="window.onAgentDossierMetaChange()" aria-label="Property Address or Eircode (optional)" />
+            <input type="text" id="agent-dossier-agency" class="agent-dossier-input" placeholder="Optional: Agency / Valuer Name (e.g. Sherry FitzGerald)" oninput="window.onAgentDossierMetaChange()" aria-label="Agency or Valuer Name (optional)" />
+          </div>
+        </div>
+
         <!-- Action Row -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+        <div class="agent-pack-actions">
           <button type="button" id="btn-copy-daft-action" class="btn-copy-daft" onclick="window.copyAgentListingPack()">
             <span id="lbl-agent-pack-copy-btn">📋 Copy Green Bulletpoints for Daft.ie Listing</span>
           </button>
-          <a href="/pricing" class="btn-hero-primary-star" style="text-align: center; padding: 14px 20px; font-size: 0.95rem;">
-            ⭐ Book Survey for Vendor Pack →
+          <button type="button" id="btn-export-agent-pdf" class="btn-agent-pdf-dossier" onclick="window.openAgentVendorDossierModal()">
+            <span>📄 1-Click Branded PDF Dossier</span>
+          </button>
+          <a href="/checkout?tier=vendor-proof&price=149" class="btn-hero-primary-star js-agent-proof-pack-cta" style="text-align: center; padding: 14px 20px; font-size: 0.92rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+            ⭐ Order Vendor Proof Pack (€149) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⭐ €149 VENDOR PROOF PACK B2B CONVERSION CARD -->
+    <section id="agent-vendor-proof-card" class="agent-vendor-proof-card" aria-label="Certified €149 Vendor Proof Pack">
+      <div class="agent-proof-header">
+        <div>
+          <div class="agent-proof-badge">
+            <span>⭐ TURN FREE ESTIMATES INTO SIGNED INSTRUCTIONS</span>
+            <span class="agent-proof-price-chip">€149 ONE-OFF · ZERO KICKBACKS</span>
+          </div>
+          <h3 class="agent-proof-title">
+            Certified Pre-Listing Vendor Proof Pack
+          </h3>
+          <p class="agent-proof-roi" id="lbl-proof-roi-summary">
+            €149 one-off listing fee defends €32,000+ asking price &amp; protects +€368+ in agency commission — pass directly to vendor as a pre-listing disbursement.
+          </p>
+        </div>
+        <div class="agent-proof-sla-badge">
+          <span class="sla-val">48h</span>
+          <span class="sla-label">TURNAROUND · 32 COUNTIES</span>
+        </div>
+      </div>
+
+      <div class="agent-proof-deliverables-grid">
+        <div class="agent-proof-item">
+          <span class="agent-proof-item-icon">🏠</span>
+          <div>
+            <strong>On-Site Engineering &amp; HLI Inspection</strong>
+            <span>32-county independent surveyor thermal envelope &amp; heat-loss check.</span>
+          </div>
+        </div>
+        <div class="agent-proof-item">
+          <span class="agent-proof-item-icon">💶</span>
+          <div>
+            <strong>Certified SEAI Per-Measure Grant Schedule</strong>
+            <span>Verified grant stack up to €35,000 deducted at source (One-Stop-Shop ready).</span>
+          </div>
+        </div>
+        <div class="agent-proof-item">
+          <span class="agent-proof-item-icon">🛡️</span>
+          <div>
+            <strong>Price-Chipping Defense &amp; Broker Brief</strong>
+            <span>Written buyer objection rebuttal &amp; Green Mortgage underwriting summary.</span>
+          </div>
+        </div>
+        <div class="agent-proof-item">
+          <span class="agent-proof-item-icon">📄</span>
+          <div>
+            <strong>Branded Vendor Grant &amp; Equity Dossier PDF</strong>
+            <span>Co-branded listing handout ready for Daft.ie, MyHome.ie &amp; open viewings.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-proof-actions">
+        <a href="/checkout?tier=vendor-proof&price=149" class="btn-agent-proof-order js-agent-proof-pack-cta">
+          ⭐ Order Certified Vendor Proof Pack (€149) →
+        </a>
+        <button type="button" class="btn-agent-proof-preview" onclick="window.openAgentVendorDossierModal()">
+          📄 Preview &amp; Export Free Branded PDF Dossier
+        </button>
+      </div>
+    </section>
+
+    <!-- 🏛️ PROMOTED: BUYER BORROWING POWER BOOSTER (CENTRAL BANK LTI & GREEN MORTGAGE) -->
+    <section class="agent-booster-promoted-wrap" aria-label="Central Bank LTI and Green Mortgage Affordability Calculator">
+      <div class="agent-booster-card" id="agentBorrowingBoosterCard">
+        <div class="agent-booster-header">
+          <div>
+            <div class="agent-booster-tag">
+              <span>🏛️ CENTRAL BANK LTI RULES &amp; GREEN MORTGAGE AFFORDABILITY</span>
+            </div>
+            <h3 class="agent-booster-title">
+              Buyer Borrowing Power Booster
+            </h3>
+            <p class="agent-booster-subtitle">
+              Strengthen affordability and stress-test cases for buyers by showing how lower energy bills and green fixed rates (from ~3.10%–3.25%) reduce monthly outgoings — subject to Central Bank LTI caps and lender exemption quotas.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="agent-booster-pool-pill" id="lbl-booster-pool-uplift">
+              🔥 +12.5% Exception Headroom
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Buyer Type & Household Income Controls -->
+        <div class="agent-booster-controls">
+          <div class="agent-lti-toggle-bar" role="tablist" aria-label="Central Bank LTI Buyer Type">
+            <button type="button" class="agent-lti-toggle-btn active" id="btnLtiFtb" data-lti-type="ftb" role="tab" aria-selected="true" onclick="window.setBuyerLtiType('ftb')">
+              🏠 First-Time Buyer (4× LTI)
+            </button>
+            <button type="button" class="agent-lti-toggle-btn" id="btnLtiSsb" data-lti-type="ssb" role="tab" aria-selected="false" onclick="window.setBuyerLtiType('ssb')">
+              🔄 Second / Subsequent Buyer (3.5× LTI)
+            </button>
+          </div>
+
+          <div class="agent-booster-slider-row">
+            <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace;">
+              Joint Household Gross Income:
+            </span>
+            <span class="agent-booster-income-val" id="lbl-booster-income-val">
+              €85,000 / yr
+            </span>
+          </div>
+          <input type="range" id="booster-income-slider" class="agent-booster-slider" min="45000" max="175000" step="5000" value="85000" oninput="window.onBuyerIncomeSliderChange(this.value)" />
+          <div class="agent-booster-presets">
+            <span style="font-size: 0.72rem; color: #64748b; align-self: center; font-family: 'IBM Plex Mono', monospace; margin-right: 4px;">Fast-Picks:</span>
+            <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(55000)">€55k Starter</button>
+            <button type="button" class="agent-booster-preset-btn active" id="btnBoosterPreset85" onclick="window.setBuyerIncomePreset(85000)">€85k Average</button>
+            <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(115000)">€115k Dual Pro</button>
+            <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(145000)">€145k High-Cap</button>
+          </div>
+        </div>
+
+        <!-- 4-Item Telemetry Grid -->
+        <div class="agent-booster-telemetry-grid">
+          <div class="agent-booster-metric-box">
+            <span class="agent-booster-metric-title" id="lbl-booster-base-title">Standard Loan Limit (4× FTB)</span>
+            <span class="agent-booster-metric-val" id="lbl-booster-base-limit" style="color: #94a3b8;">€340,000</span>
+            <span class="agent-booster-metric-sub">Standard Variable Rate (4.75%)</span>
+          </div>
+          <div class="agent-booster-metric-box accent-cyan">
+            <span class="agent-booster-metric-title">Green Mortgage APR</span>
+            <span class="agent-booster-metric-val" style="color: #38bdf8;">3.20% Green Fixed</span>
+            <span class="agent-booster-metric-sub">From ~3.10% · vs 4.75% SVR</span>
+          </div>
+          <div class="agent-booster-metric-box accent-gold">
+            <span class="agent-booster-metric-title">Monthly Energy &amp; Loan Surplus</span>
+            <span class="agent-booster-metric-val" id="lbl-booster-monthly-surplus" style="color: #fbbf24;">+€437 / mo</span>
+            <span class="agent-booster-metric-sub" id="lbl-booster-energy-sub">Fuel Slash + Green vs 4.75% SVR</span>
+          </div>
+          <div class="agent-booster-metric-box accent-mint">
+            <span class="agent-booster-metric-title">Illustrative Exemption Ceiling</span>
+            <span class="agent-booster-metric-val" id="lbl-booster-expanded-limit" style="color: #34f5c5;">€382,500</span>
+            <span class="agent-booster-metric-sub" id="lbl-booster-net-uplift" style="color: #34f5c5; font-weight: 800;">Up to +€42,500 (4.5× LTI exception)</span>
+          </div>
+        </div>
+
+        <!-- Underwriter & Broker Qualification Verdict -->
+        <div class="agent-booster-verdict-card">
+          <div class="agent-booster-verdict-top">
+            <span class="agent-booster-verdict-title">
+              📋 Bank Underwriter &amp; Broker Debt-Service Assessment
+            </span>
+            <span style="font-size: 0.76rem; font-family: 'IBM Plex Mono', monospace; color: #34f5c5; font-weight: 800;">
+              Subject to Lender LTI Exemption Rules
+            </span>
+          </div>
+          <p class="agent-booster-verdict-text" id="lbl-booster-verdict-text">
+            With a joint household income of <strong>€85,000</strong> as a <strong>First-Time Buyer (4× LTI)</strong>, Central Bank standard caps limit borrowing to <strong>€340,000</strong>. Qualifying this home for a 3.20% Green Mortgage (from ~3.10% market min) lowers monthly repayments vs a 4.75% SVR, combined with displaced fossil fuel savings. That surplus strengthens monthly affordability and stress-test capacity — supporting an illustrative lender exception ceiling of up to <strong>€382,500</strong> (+€42,500 at 4.5× LTI), subject to the Central Bank 15% lender exception allowance and lender credit policy.
+          </p>
+        </div>
+
+        <!-- Dedicated Central Bank 15% Lender Exception Note -->
+        <div id="agent-lti-exception-note" class="agent-lti-exception-note" role="note" aria-label="Central Bank 15% lender exception allowance">
+          <strong>⚖️ Central Bank of Ireland Mortgage Measures:</strong> Standard LTI caps are <strong>4× gross income</strong> for First-Time Buyers (FTB) and <strong>3.5×</strong> for Second &amp; Subsequent Buyers (SSB). Lenders may grant exceptions above these limits for up to <strong>15% of the value of new lending</strong> in each buyer category (subject to lender credit policy &amp; quota availability). A verified BER A/B Green Mortgage rate and lower running costs materially strengthen stress-test and exception submissions.
+        </div>
+
+        <!-- Actions -->
+        <div class="agent-booster-actions">
+          <button type="button" class="btn-agent-booster-copy" id="btnAgentBoosterCopy" onclick="window.copyBorrowingBoosterPitch()">
+            <span>📲 Copy Broker &amp; Buyer Pre-Approval Explainer Script</span>
+          </button>
+          <a href="/checkout?tier=vendor-proof&price=149" class="btn-hero-secondary js-agent-proof-pack-cta" style="display: flex; align-items: center; justify-content: center; padding: 14px 20px; font-size: 0.88rem; border-radius: 12px; text-decoration: none; border-color: #f59e0b; color: #fbbf24;">
+            ⭐ Pre-Listing Engineering Pack (€149) →
           </a>
         </div>
       </div>
@@ -2533,97 +2736,6 @@
               <div style="font-size: 1.1rem; font-weight: 800; color: #ffffff; margin: 4px 0;">Buyer Price-Chipping Defense</div>
               <div style="font-size: 0.8rem; color: #94a3b8;">Neutralize buyer low-ball bids using 2026 statutory SEAI OSS grants and Green Mortgage maths.</div>
               <div style="margin-top: 12px; color: #34f5c5; font-weight: 800; font-size: 0.82rem;">Launch Defense Matrix in Wizard ⚔️ →</div>
-            </div>
-
-            <!-- Flagship Card: Buyer Borrowing Power Booster (The Mortgage Ceiling Expander) -->
-            <div class="agent-booster-card" id="agentBorrowingBoosterCard">
-              <div class="agent-booster-header">
-                <div>
-                  <div class="agent-booster-tag">
-                    <span>🏛️ CENTRAL BANK LTI RULES &amp; GREEN MORTGAGE AFFORDABILITY</span>
-                  </div>
-                  <h3 class="agent-booster-title">
-                    Buyer Borrowing Power Booster
-                  </h3>
-                  <p class="agent-booster-subtitle">
-                    Strengthen affordability and stress-test cases for buyers by showing how lower energy bills and green fixed rates (from ~3.00%–3.20%) reduce monthly outgoings — subject to Central Bank LTI caps and lender exemption quotas.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                  <span class="agent-booster-pool-pill" id="lbl-booster-pool-uplift">
-                    🔥 +22% Qualified Buyer Pool
-                  </span>
-                </div>
-              </div>
-
-              <!-- Interactive Household Income Controls -->
-              <div class="agent-booster-controls">
-                <div class="agent-booster-slider-row">
-                  <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace;">
-                    Joint Household Gross Income:
-                  </span>
-                  <span class="agent-booster-income-val" id="lbl-booster-income-val">
-                    €85,000 / yr
-                  </span>
-                </div>
-                <input type="range" id="booster-income-slider" class="agent-booster-slider" min="45000" max="175000" step="5000" value="85000" oninput="window.onBuyerIncomeSliderChange(this.value)" />
-                <div class="agent-booster-presets">
-                  <span style="font-size: 0.72rem; color: #64748b; align-self: center; font-family: 'IBM Plex Mono', monospace; margin-right: 4px;">Fast-Picks:</span>
-                  <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(55000)">€55k Starter</button>
-                  <button type="button" class="agent-booster-preset-btn active" id="btnBoosterPreset85" onclick="window.setBuyerIncomePreset(85000)">€85k Average</button>
-                  <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(115000)">€115k Dual Pro</button>
-                  <button type="button" class="agent-booster-preset-btn" onclick="window.setBuyerIncomePreset(145000)">€145k High-Cap</button>
-                </div>
-              </div>
-
-              <!-- 4-Item Telemetry Grid -->
-              <div class="agent-booster-telemetry-grid">
-                <div class="agent-booster-metric-box">
-                  <span class="agent-booster-metric-title">Standard Loan Limit (4x)</span>
-                  <span class="agent-booster-metric-val" id="lbl-booster-base-limit" style="color: #94a3b8;">€340,000</span>
-                  <span class="agent-booster-metric-sub">Standard Variable Rate (4.75%)</span>
-                </div>
-                <div class="agent-booster-metric-box accent-cyan">
-                  <span class="agent-booster-metric-title">Green Mortgage APR</span>
-                  <span class="agent-booster-metric-val" style="color: #38bdf8;">3.20% Green Fixed</span>
-                  <span class="agent-booster-metric-sub">From ~3.00% · vs 4.75% SVR</span>
-                </div>
-                <div class="agent-booster-metric-box accent-gold">
-                  <span class="agent-booster-metric-title">Monthly Energy &amp; Loan Surplus</span>
-                  <span class="agent-booster-metric-val" id="lbl-booster-monthly-surplus" style="color: #fbbf24;">+€533 / mo</span>
-                  <span class="agent-booster-metric-sub" id="lbl-booster-energy-sub">Fuel Slash + Green vs 4.75% SVR</span>
-                </div>
-                <div class="agent-booster-metric-box accent-mint">
-                  <span class="agent-booster-metric-title">Illustrative Exemption Ceiling</span>
-                  <span class="agent-booster-metric-val" id="lbl-booster-expanded-limit" style="color: #34f5c5;">€382,500</span>
-                  <span class="agent-booster-metric-sub" id="lbl-booster-net-uplift" style="color: #34f5c5; font-weight: 800;">Up to +€42,500 (with LTI exemption)</span>
-                </div>
-              </div>
-
-              <!-- Underwriter & Broker Qualification Verdict -->
-              <div class="agent-booster-verdict-card">
-                <div class="agent-booster-verdict-top">
-                  <span class="agent-booster-verdict-title">
-                    📋 Bank Underwriter &amp; Broker Debt-Service Assessment
-                  </span>
-                  <span style="font-size: 0.76rem; font-family: 'IBM Plex Mono', monospace; color: #34f5c5; font-weight: 800;">
-                    Subject to Lender LTI Exemption Rules
-                  </span>
-                </div>
-                <p class="agent-booster-verdict-text" id="lbl-booster-verdict-text">
-                  With a joint income of €85,000, Central Bank LTI caps normally limit borrowing to €340,000 (4× FTB / 3.5× second-time buyer). Qualifying this home for a 3.20% Green Mortgage (from ~3.00% market min) lowers monthly repayments vs a 4.75% SVR, combined with displaced fossil fuel savings. That surplus strengthens monthly affordability and stress-test capacity — supporting a lender LTI exemption case of up to <strong>€382,500</strong> (+€42,500), subject to lender exemption availability.
-                </p>
-              </div>
-
-              <!-- Actions -->
-              <div class="agent-booster-actions">
-                <button type="button" class="btn-agent-booster-copy" id="btnAgentBoosterCopy" onclick="window.copyBorrowingBoosterPitch()">
-                  <span>📲 Copy Broker &amp; Buyer Pre-Approval Explainer Script</span>
-                </button>
-                <a href="/pricing" class="btn-hero-secondary" style="display: flex; align-items: center; justify-content: center; padding: 14px 20px; font-size: 0.88rem; border-radius: 12px; text-decoration: none;">
-                  ⭐ Pre-Listing Engineering Pack (€149) →
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -3561,7 +3673,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
                 <span>☀️</span> <span><strong>6kW Solar PV + 10kWh Battery:</strong> Generates ~6,000 kWh/yr with ~18.5c–19.5c/kWh grid export.</span>
               </li>
               <li class="transform-feature-item">
-                <span>💎</span> <span><strong>Green Mortgage (from ~3.00%):</strong> Unlocks 0.10%–0.35% BER discount vs standard fixed rates (or ~1%+ switching off a 4.5%+ SVR).</span>
+                <span>💎</span> <span><strong>Green Mortgage (from ~3.10%):</strong> Unlocks 0.10%–0.35% BER discount vs standard fixed rates (or ~1%+ switching off a 4.5%+ SVR).</span>
               </li>
               <li class="transform-feature-item">
                 <span>💶</span> <span><strong>SEAI Cash Grants:</strong> Stacked per-measure grants (typically €25,000–€35,000+ on deep retrofits).</span>
@@ -3752,7 +3864,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
             <span style="font-size: 2.2rem;">🔋</span>
             <h3 style="font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-top: 14px;">Smart Meter & Battery Arbitrage</h3>
             <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; line-height: 1.5;">
-              Charge home batteries overnight at ~7c/kWh and run heat pumps during 38c peak hours to slash electricity bills by €1,420/yr.
+              Charge home batteries overnight at ~8.9c–13.3c/kWh and run heat pumps during 38c peak hours to slash electricity bills by €1,420/yr.
             </p>
           </div>
           <a href="/battery-arbitrage" style="margin-top: 20px; color: #34f5c5; font-weight: 800; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
@@ -3921,7 +4033,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         <div class="grant-value-card">
           <div class="grant-value-top">
             <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Cavity Wall Bead Pumping</h3>
-            <span class="grant-value-amount">€1,700–€1,800</span>
+            <span class="grant-value-amount">€700–€1,800</span>
           </div>
           <span class="grant-vat-pill">13.5% VAT · Built pre-2011</span>
           <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
@@ -3935,7 +4047,7 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
             <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff;">Rooftop Solar PV &amp; Battery</h3>
             <span class="grant-value-amount">€1,800 + €600 Battery</span>
           </div>
-          <span class="grant-vat-pill">0% VAT · Pre-2025 Homes · Up to €9k Welfare/RAS</span>
+          <span class="grant-vat-pill">0% VAT Bundled / 23% Battery-Only · Pre-2025 Homes · Up to €9k Welfare/RAS</span>
           <p style="margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
             Oct 2026 expansion opened Solar PV to pre-2025 homes with a €600 ≥5 kWh battery grant (€2,400 standard combined) and up to €9,000 enhanced welfare/RAS PV + battery support.
           </p>
@@ -4142,9 +4254,9 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         semi: {
           gross: 48000,
           grantNum: 31500,
-          oil: { grant: '€31,500', tax: '€4,180', bill: '-€2,650/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 221 },
-          gas: { grant: '€31,500', tax: '€3,200', bill: '-€1,950/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 163 },
-          electric: { grant: '€31,500', tax: '€2,400', bill: '-€2,950/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 246 }
+          oil: { grant: '€31,500', tax: '€4,180', bill: '-€2,650/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 221 },
+          gas: { grant: '€31,500', tax: '€3,200', bill: '-€1,950/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 163 },
+          electric: { grant: '€31,500', tax: '€2,400', bill: '-€2,950/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 246 }
         },
         detached: {
           gross: 54000,
@@ -4156,16 +4268,16 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
         bungalow: {
           gross: 46000,
           grantNum: 33500,
-          oil: { grant: '€33,500', tax: '€4,800', bill: '-€2,850/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 238 },
-          gas: { grant: '€33,500', tax: '€3,650', bill: '-€2,200/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 183 },
-          electric: { grant: '€33,500', tax: '€2,800', bill: '-€3,250/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 271 }
+          oil: { grant: '€33,500', tax: '€4,800', bill: '-€2,850/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 238 },
+          gas: { grant: '€33,500', tax: '€3,650', bill: '-€2,200/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 183 },
+          electric: { grant: '€33,500', tax: '€2,800', bill: '-€3,250/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 271 }
         },
         terraced: {
           gross: 36000,
           grantNum: 26500,
-          oil: { grant: '€26,500', tax: '€3,100', bill: '-€1,850/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 154 },
-          gas: { grant: '€26,500', tax: '€2,400', bill: '-€1,450/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 121 },
-          electric: { grant: '€26,500', tax: '€1,950', bill: '-€2,100/yr', mortgage: 'From 3.00% APR', fuelSaveMo: 175 }
+          oil: { grant: '€26,500', tax: '€3,100', bill: '-€1,850/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 154 },
+          gas: { grant: '€26,500', tax: '€2,400', bill: '-€1,450/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 121 },
+          electric: { grant: '€26,500', tax: '€1,950', bill: '-€2,100/yr', mortgage: 'From 3.10% APR', fuelSaveMo: 175 }
         }
       };
 
@@ -4848,27 +4960,27 @@ Milestone Terms: 10% Deposit · 40% Delivery · 50% SEAI Inspection Pass
           voicePrompt: 'Hi Declan! I am deciding between an SEAI One-Stop-Shop versus hiring contractors directly with individual grants for a full deep retrofit. Can you compare the net costs and management effort?'
         },
         hp: {
-          ossGross: '€18,500',
-          ossGrant: 'Up to -€14,500',
-          ossNet: '€12,000',
+          ossGross: '€21,500',
+          ossGrant: '-€14,500',
+          ossNet: '€7,000',
           ossFee: 'Included (OSS Minimum Scope Required)',
-          diyGross: '€13,800',
+          diyGross: '€16,800',
           diyGrant: 'Up to -€14,500',
-          diyNet: '€7,300',
+          diyNet: '€2,300',
           diyFee: '€0 (Direct Heat Pump Installer)',
-          verdict: '⭐ For Heat Pump only, Individual Grants is €4,700 cheaper as OSS requires multi-measure deep retrofits.',
+          verdict: '⭐ For Heat Pump only (incl. €2,000 boiler scrappage), Individual Grants is €4,700 cheaper as OSS requires multi-measure deep retrofits.',
           voicePrompt: 'Hi Declan! I only want to install a heat pump and size radiators. Is it better to use individual SEAI grants instead of a One-Stop-Shop?'
         },
         solar: {
           ossGross: '€11,200',
-          ossGrant: '-€1,800',
-          ossNet: '€9,400',
+          ossGrant: '-€2,400',
+          ossNet: '€8,800',
           ossFee: 'OSS Management Overhead',
           diyGross: '€8,600',
-          diyGrant: '-€1,800',
-          diyNet: '€6,800',
+          diyGrant: '-€2,400',
+          diyNet: '€6,200',
           diyFee: '€0 (Direct Solar Installer)',
-          verdict: '⭐ Individual Solar Grant saves €2,600 with direct registered PV installers and identical equipment.',
+          verdict: '⭐ Individual Solar + Battery Grants (€1,800 PV + €600 ≥5kWh battery, 0% bundled VAT) save €2,600 with direct registered PV installers.',
           voicePrompt: 'Hi Aoife! For solar PV and battery storage, what is the exact SEAI grant and why is direct contractor hiring faster?'
         },
         insulation: {

@@ -101,6 +101,55 @@
       accent-color: var(--color-arc-mint);
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/wrap-simulator#app",
+      "name": "External Wall Insulation (EWI) Wrap Simulator",
+      "url": "https://www.ecosmarthomes.ie/wrap-simulator",
+      "description": "Simulate external wall insulation U-value drops (~0.18 W/m²K), comfort gains, and SEAI grants (€3,000–€8,000 for pre-2011 Irish homes).",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/wrap-simulator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is the SEAI External Wall Insulation (wrap) grant in Dec 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For pre-2011 homes, SEAI external wall grants range from €3,000 (apartment) up to €8,000 (detached house). Internal dry-lining is €1,500–€4,500 and cavity wall bead is €700–€1,800 (enhanced for welfare)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I claim a second wall insulation grant after external wall wrap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SEAI permits cavity → internal or external, and internal → external, but no second wall insulation grant is available after external wall insulation has already been grant-funded."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body style="background: #f8fafc; color: #1e293b;">
 

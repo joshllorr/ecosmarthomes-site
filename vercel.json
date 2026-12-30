@@ -33,6 +33,10 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
         }
       ]
     },
@@ -91,6 +95,118 @@
       ]
     },
     {
+      "source": "/api/articles-feed",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/api/articles-search",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/api/articles-semantic",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/api/upgrades/recommendations.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/api/ber/analysis.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/api/grants/guidance.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/api/journey/timeline.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/api/insights/dashboard.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
       "source": "/checkout(.*)",
       "headers": [
         {
@@ -131,7 +247,7 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "value": "noindex, follow"
         }
       ]
     },
@@ -163,16 +279,48 @@
       ]
     },
     {
-      "source": "/.well-known/(.*)",
+      "source": "/.well-known/api-catalog",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "key": "Content-Type",
+          "value": "application/linkset+json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/openid-configuration",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
         }
       ]
     }
   ],
   "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/support/contact",
+      "permanent": true
+    },
     {
       "source": "/index",
       "destination": "/",
@@ -330,6 +478,26 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/upgrades/recommendations.md",
+      "destination": "/api/spec?slug=upgrades/recommendations"
+    },
+    {
+      "source": "/api/ber/analysis.md",
+      "destination": "/api/spec?slug=ber/analysis"
+    },
+    {
+      "source": "/api/grants/guidance.md",
+      "destination": "/api/spec?slug=grants/guidance"
+    },
+    {
+      "source": "/api/journey/timeline.md",
+      "destination": "/api/spec?slug=journey/timeline"
+    },
+    {
+      "source": "/api/insights/dashboard.md",
+      "destination": "/api/spec?slug=insights/dashboard"
+    },
     {
       "source": "/api/health.json",
       "destination": "/api/health"

@@ -1,29 +1,20 @@
 {
-  "issuer": "https://ecosmarthomes.ie",
-  "authorization_endpoint": "https://ecosmarthomes.ie/api/oauth/authorize",
-  "token_endpoint": "https://ecosmarthomes.ie/api/oauth/token",
-  "userinfo_endpoint": "https://ecosmarthomes.ie/api/oauth/userinfo",
-  "jwks_uri": "https://ecosmarthomes.ie/api/oauth/jwks.json",
-  "registration_endpoint": "https://ecosmarthomes.ie/api/oauth/register",
+  "issuer": "https://www.ecosmarthomes.ie",
+  "service_documentation": "https://www.ecosmarthomes.ie/agent-skills",
+  "op_policy_uri": "https://www.ecosmarthomes.ie/privacy-policy",
   "scopes_supported": [
     "openid",
-    "profile",
-    "email",
     "read:retrofit_plans",
     "read:ber_analysis",
     "read:grant_guidance",
-    "execute:skills"
+    "read:insights"
   ],
   "response_types_supported": [
-    "code",
-    "token",
-    "id_token",
-    "code id_token"
+    "code"
   ],
   "grant_types_supported": [
     "authorization_code",
-    "client_credentials",
-    "refresh_token"
+    "client_credentials"
   ],
   "subject_types_supported": [
     "public"
@@ -32,9 +23,7 @@
     "RS256"
   ],
   "token_endpoint_auth_methods_supported": [
-    "client_secret_basic",
-    "client_secret_post",
     "none"
   ],
-  "service_documentation": "https://ecosmarthomes.ie/agent-skills.html"
+  "notes": "Public advisory Markdown specifications and read APIs require no authentication."
 }

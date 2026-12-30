@@ -1,61 +1,56 @@
 ---
 title: "EcoSmartHomes - Building Energy Rating (BER) Analysis Standard"
-version: "2.0.0"
-date: "2026-05-01"
-domain: "ecosmarthomes.ie"
+version: "2.1.0"
+date: "2026-12-30"
+domain: "www.ecosmarthomes.ie"
 format: "markdown/structured-agent-data"
 category: "BER Technical Standard"
 ---
 
-# EcoSmartHomes: Building Energy Rating (BER) Technical Standard
+# EcoSmartHomes: Building Energy Rating (BER) Technical Standard (Dec 2026)
 
-This document details the official Irish BER rating bands, primary energy consumption metrics (kWh/m²/year), CO₂ emissions factors, and target jumping strategies under the **2026+ EU EPBD Framework**.
+This document details the simplified Irish **A0–G (8-band)** BER rating scale effective **24 May 2026** under the EU EPBD Framework. Existing 10-year **A1–G** BER certificates remain valid.
 
-## 1. Official Irish BER Rating Scale Matrix (A0 to G)
+## 1. Official Simplified Irish BER Rating Scale (A0 to G)
 
-| BER Band | Primary Energy Threshold | Carbon Emissions (t CO₂/yr) | Annual Fuel Bill Est. | Standard & Status |
-| :---: | :--- | :--- | :--- | :--- |
-| **A0** | **≤ 42\* kWh/m²/yr** | 0.2 t/yr | ~€350 / yr | **Zero-Emission Building (ZEB)** · Grid Net Contributor |
-| **A** | **≤ 75 kWh/m²/yr** | 0.6 t/yr | ~€650 / yr | **★ Deep Retrofit Target** (Max Comfort & Green Mortgage) |
-| **B** | **≤ 150 kWh/m²/yr** | 1.6 t/yr | ~€1,200 / yr | **★ SEAI National Cost-Optimal Minimum Standard** |
-| **C** | **≤ 225 kWh/m²/yr** | 2.8 t/yr | ~€1,950 / yr | Moderate Efficiency · 2000s Irish Housing Stock |
-| **D** | **≤ 275 kWh/m²/yr** | 4.2 t/yr | ~€2,750 / yr | Typical Irish Housing Average · 1980s–1990s Semi-D |
-| **E** | **≤ 325 kWh/m²/yr** | 5.4 t/yr | ~€3,400 / yr | Poor Thermal Efficiency · High Heat Loss |
-| **F** | **≤ 375 kWh/m²/yr** | 6.6 t/yr | ~€4,200 / yr | EU EPBD 2030 Mandatory Priority Upgrade Target |
-| **G** | **> 375 kWh/m²/yr** | 8.5+ t/yr | ~€5,400+ / yr | **Worst Energy Leaks** · Claim Max €25,500+ Deep Grants |
+| BER Band | Primary Energy / Standard | Typical Carbon Emissions | Status & Key Notes |
+| :---: | :--- | :--- | :--- |
+| **A0** | **Zero fossil fuels** (Zero-Emission Building) | ~0.0–0.2 t CO₂/yr | **Zero-Emission Building (ZEB)** · Zero on-site fossil fuel combustion |
+| **A** | **High-efficiency A-rated band** (≤ 75 kWh/m²/yr) | ~0.6 t CO₂/yr | **Deep Retrofit Target** · Unlocks top Green Mortgage tiers (e.g. AIB/BOI 3.10%) |
+| **B** | **Cost-Optimal Standard** (≤ 150 kWh/m²/yr) | ~1.6 t CO₂/yr | **SEAI Cost-Optimal Minimum** · Qualifies for A1–B3 / simplified A/B Green Mortgages |
+| **C** | **Moderate Efficiency** (≤ 225 kWh/m²/yr) | ~2.8 t CO₂/yr | Typical 2000s Irish housing stock · BOI EcoSaver tiered C-rate eligible |
+| **D** | **Average Legacy Stock** (≤ 275 kWh/m²/yr) | ~4.2 t CO₂/yr | Typical 1980s–1990s semi-detached home |
+| **E** | **Poor Thermal Efficiency** (≤ 325 kWh/m²/yr) | ~5.4 t CO₂/yr | High heat loss · **Warmer Homes Scheme prioritised** |
+| **F** | **Very Poor Efficiency** (≤ 375 kWh/m²/yr) | ~6.6 t CO₂/yr | **Warmer Homes Scheme prioritised** · High fossil heating exposure |
+| **G** | **Worst Energy Performance** (> 375 kWh/m²/yr) | 8.5+ t CO₂/yr | **Warmer Homes Scheme prioritised** · Highest retrofit energy & comfort gains |
+
+> Note: Effective 24 May 2026, Ireland transitioned new BER certificates to the simplified **A0–G (8-band)** scale, where **A0 denotes zero on-site fossil fuel use**. Existing valid 10-year **A1–G** certificates continue to be recognised by lenders, SEAI, and property transactions.
 
 ---
 
 ## 2. Strategic BER Band Progression Routes
 
-### Route 1: G/F to B (Cost-Optimal SEAI Minimum Standard)
-- **Primary Energy Reduction**: ~250–350+ kWh/m²/yr saved.
+### Route 1: G/F/E to B (Cost-Optimal SEAI Standard)
 - **Required Measures**:
-  1. Full attic insulation upgrade (300mm mineral wool).
-  2. External wall insulation (The Wrap) or cavity fill.
-  3. High-efficiency Air-to-Water heat pump system.
-  4. Smart multi-zone heating controls.
+  1. Attic insulation (300mm mineral wool; pre-2011 grant €1,100–€2,000 std / €1,400–€2,500 enhanced).
+  2. External wall insulation (€3,000–€8,000), internal (€1,500–€4,500), or cavity fill (€700–€1,800 enhanced welfare).
+  3. High-efficiency Air-to-Water heat pump (up to **€14,500** houses with €2,000 boiler scrappage / **€11,500** apartments; HLI ≤ 2.0 or 2.0–2.3 exemption; 0% VAT).
+  4. Smart multi-zone heating controls (€700).
 
-### Route 2: G/D to A / A0 (Zero-Emission ZEB & Green Mortgage Standard)
-- **Primary Energy Reduction**: ~200–400+ kWh/m²/yr saved.
+### Route 2: G/D to A / A0 (Zero-Emission ZEB & Full Green Mortgage Unlock)
 - **Required Measures**:
-  1. Full fabric enclosure (NSAI Agrément External Wrap ≤ 0.18 W/m²K).
+  1. Full fabric enclosure (NSAI Agrément External Wall Insulation ≤ 0.18 W/m²K).
   2. Triple glazing & airtightness sealing (≤ 0.80 W/m²K).
-  3. Heat pump integration with room-by-room radiator sizing.
-  4. 4.3 kWp+ Rooftop Solar PV with Clean Export Guarantee (~18.5c–19.5c/kWh).
+  3. Heat pump integration with room-by-room SR50-2 radiator sizing (eliminates fossil fuels for **A0**).
+  4. Rooftop Solar PV & Battery (**€1,800** PV + **€600** battery ≥5 kWh = **€2,400** std; up to **€9,000** welfare/RAS; pre-2025; 0% VAT bundled) with **17.16c–19.50c/kWh** CEG export income.
 - **Financial Return**:
-  - **Heating Fuel Cut**: €2,200–€4,750/year.
-  - **Green Mortgage Interest Cut**: €2,760/year (3.45% rate tier).
-  - **Combined Benefit**: Up to €4,960/year in net cash.
+  - **Green Mortgage Rates (Dec 2026)**: AIB **3.10%** (3-yr ≤80% LTV), BOI EcoSaver **3.10%** (4-yr A-rated), Haven **3.20%** (4-yr), PTSB **3.25%** (5-yr) vs ECB **2.90%**.
+  - **SBCI Financing**: **€5,000–€75,000 unsecured** (min 20% BER uplift required); Credit Unions from **2.99%**, AIB & BOI from **~3.0% variable**, PTSB from **~3.55%**.
 
 ---
 
-## 3. Official NEAP / DEAP 4.2.2 Calculation Inputs
-- **Primary Energy Factors (Ireland 2026)**:
-  - Electricity (Grid): 1.60
-  - Heating Oil (Kerosene): 1.10
-  - Natural Gas: 1.10
-- **CO₂ Emission Factors**:
-  - Grid Electricity: 0.198 kg CO₂/kWh
-  - Heating Oil: 0.264 kg CO₂/kWh
-  - Natural Gas: 0.203 kg CO₂/kWh
+## 3. Official Reference Resources
+- BER Advisor Tool: `https://www.ecosmarthomes.ie/ber-advisor`
+- BER Upgrade Matrix: `https://www.ecosmarthomes.ie/ber-matrix`
+- Independent Survey (€149): `https://www.ecosmarthomes.ie/pricing`
+- Contact: `https://www.ecosmarthomes.ie/support/contact` (`hello@ecosmarthomes.ie`)

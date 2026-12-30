@@ -1,0 +1,25 @@
+{
+  "issuer": "https://www.ecosmarthomes.ie",
+  "authorization_endpoint": "https://www.ecosmarthomes.ie/support/contact",
+  "service_documentation": "https://www.ecosmarthomes.ie/agent-skills",
+  "op_policy_uri": "https://www.ecosmarthomes.ie/privacy-policy",
+  "auth_md": "https://www.ecosmarthomes.ie/auth.md",
+  "mcp_server_card": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
+  "scopes_supported": [
+    "read:retrofit_plans",
+    "read:ber_analysis",
+    "read:grant_guidance",
+    "read:insights"
+  ],
+  "response_types_supported": [
+    "code"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "client_credentials"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "none"
+  ],
+  "notes": "Public advisory Markdown specifications and read APIs require no authentication. No live OAuth token issuance endpoints are exposed on the static marketing host."
+}

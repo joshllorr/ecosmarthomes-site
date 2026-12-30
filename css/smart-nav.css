@@ -5179,4 +5179,44 @@ body[data-embedded="true"] {
   pointer-events: none !important;
 }
 
+/* 6. Estate Agent V2 Mobile Responsiveness (<= 640px) */
+@media (max-width: 640px) {
+  #agent-rescue-wizard {
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+
+  .agent-ber-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    overflow-x: visible;
+  }
+
+  .agent-ber-pill {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .agent-hero-stage .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .agent-hero-stage .hero-cta-row .btn-hero-primary,
+  .agent-hero-stage .hero-cta-row .btn-hero-primary-star,
+  .agent-hero-stage .hero-cta-row .btn-hero-secondary {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+}
+
 

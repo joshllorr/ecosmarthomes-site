@@ -125,6 +125,55 @@
     }
   </style>
   <link rel="canonical" href="https://www.ecosmarthomes.ie/green-mortgage" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/green-mortgage#app",
+      "name": "Irish Green Mortgage Arbitrage Calculator",
+      "url": "https://www.ecosmarthomes.ie/green-mortgage",
+      "description": "Compare Irish green mortgage fixed rates (~3.10%–3.25% Dec 2026) against standard fixed and variable rates for BER A/B (A1–B3) homes.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/green-mortgage#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which Irish banks offer the lowest Green Mortgage rates in Dec 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Representative Dec 2026 green fixed rates include AIB 3.10% (3-yr, ≤80% LTV), BOI EcoSaver 3.10% (4-yr A-rated, tiered incl. C), Haven 3.20% (4-yr), and PTSB 3.25% (5-yr), with the ECB deposit rate at 2.90%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do legacy A1–B3 BER certificates qualify under the simplified A0–G scale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Existing 10-year A1–G BER certificates remain valid, and lenders accept either A1–B3 or the simplified May 2026 A/B ratings for green mortgage tiers."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -322,7 +371,7 @@
         <div class="result-telemetry-box">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span style="font-family: var(--font-mono); font-size: 11px; color: #94a3b8; text-transform: uppercase;">
-              📉 BANK MORTGAGE INTEREST SLASH (3.20% Green Rate · From 3.00% market min)
+              📉 BANK MORTGAGE INTEREST SLASH (3.20% Green Rate · From 3.10% market min)
             </span>
             <span id="rate-drop-tag" style="background: #10b981; color: #000; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
               -1.55% VS SELECTED RATE
@@ -413,7 +462,7 @@
   const currentBerSelect = document.getElementById('current-ber-select');
   const targetBerSelect = document.getElementById('target-ber-select');
 
-  const GREEN_RATE = 3.20; // Representative Dec 2026 green fixed rate (AIB starts from 3.00%; BER discount ~0.10%-0.35% vs standard fixed)
+  const GREEN_RATE = 3.20; // Representative Dec 2026 green fixed rate (AIB & BOI EcoSaver start from 3.10%; BER discount ~0.10%-0.35% vs standard fixed)
 
   const BER_FUEL_COSTS = {
     'G': 5400,

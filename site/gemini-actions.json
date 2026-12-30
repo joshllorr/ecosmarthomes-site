@@ -1,72 +1,63 @@
 {
   "name": "EcoSmartHomesAI",
-  "description": "Google Gemini Actions configuration for EcoSmartHomes home energy retrofit advisory, BER analysis, SEAI grants, upgrade timelines, energy insights, and realtime BER guidance.",
+  "description": "Google Gemini Actions configuration for EcoSmartHomes independent Irish home energy retrofit advisory (Dec 2026).",
   "actions": [
     {
-      "intent": "retrofit.plan",
-      "action_name": "GetRetrofitAdvice",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/retrofit-advice",
-      "method": "POST",
-      "parameters": {
-        "homeType": { "type": "STRING", "description": "Detached, semi-detached, terrace, apartment, etc." },
-        "berRating": { "type": "STRING", "description": "Current BER rating (G-A)" },
-        "goals": { "type": "STRING", "description": "Comfort, savings, grants, deep retrofit" }
-      },
-      "required": ["homeType", "berRating"]
+      "intent": "retrofit.recommendations",
+      "action_name": "GetRetrofitRecommendations",
+      "endpoint": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+      "method": "GET"
     },
     {
-      "intent": "ber.explain",
-      "action_name": "AnalyzeBER",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/ber-analysis",
-      "method": "POST",
-      "parameters": {
-        "berRating": { "type": "STRING", "description": "Current BER rating" },
-        "homeData": { "type": "STRING", "description": "Optional home details (age, insulation, heating system)" }
-      },
-      "required": ["berRating"]
+      "intent": "ber.analysis",
+      "action_name": "GetBERAnalysis",
+      "endpoint": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+      "method": "GET"
     },
     {
-      "intent": "grant.check",
+      "intent": "grants.guidance",
       "action_name": "GetGrantGuidance",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/grant-guidance",
-      "method": "POST",
-      "parameters": {
-        "upgradePlan": { "type": "STRING", "description": "Planned upgrades" },
-        "homeownerStatus": { "type": "STRING", "description": "Owner-occupied, landlord, tenant" }
-      },
-      "required": ["upgradePlan"]
+      "endpoint": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+      "method": "GET"
     },
     {
-      "intent": "timeline.generate",
-      "action_name": "GenerateTimeline",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/journey-timeline",
-      "method": "POST",
-      "parameters": {
-        "upgradePlan": { "type": "STRING", "description": "Chosen upgrade path" },
-        "grantStatus": { "type": "STRING", "description": "Eligible, pending, approved, not eligible" }
-      },
-      "required": ["upgradePlan"]
+      "intent": "journey.timeline",
+      "action_name": "GetJourneyTimeline",
+      "endpoint": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+      "method": "GET"
     },
     {
-      "intent": "insights.energy",
+      "intent": "insights.dashboard",
       "action_name": "GetEnergyInsights",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/insights",
-      "method": "POST",
-      "parameters": {
-        "homeData": { "type": "STRING", "description": "Home details" },
-        "upgradePlan": { "type": "STRING", "description": "Planned or completed upgrades" }
-      },
-      "required": ["homeData"]
+      "endpoint": "https://www.ecosmarthomes.ie/api/insights/dashboard.md",
+      "method": "GET"
     },
     {
-      "intent": "ber.realtime",
-      "action_name": "RealtimeBERAdvice",
-      "endpoint": "https://www.ecosmarthomes.ie/api/ai/realtime-ber",
+      "intent": "solar.estimate",
+      "action_name": "EstimateSolarPV",
+      "endpoint": "https://www.ecosmarthomes.ie/api/solar-estimate",
       "method": "POST",
       "parameters": {
-        "query": { "type": "STRING", "description": "Natural language question from the user" }
-      },
-      "required": ["query"]
+        "county": { "type": "STRING", "description": "Irish county" },
+        "panels": { "type": "INTEGER", "description": "Number of panels (4-24)" },
+        "hasBattery": { "type": "BOOLEAN", "description": "Include >=5 kWh battery" },
+        "orientation": { "type": "STRING", "description": "Roof orientation" }
+      }
+    },
+    {
+      "intent": "guides.search",
+      "action_name": "SearchGuides",
+      "endpoint": "https://www.ecosmarthomes.ie/api/articles-search",
+      "method": "GET",
+      "parameters": {
+        "q": { "type": "STRING", "description": "Keyword search query" }
+      }
+    },
+    {
+      "intent": "guides.feed",
+      "action_name": "GetGuidesFeed",
+      "endpoint": "https://www.ecosmarthomes.ie/api/articles-feed",
+      "method": "GET"
     }
   ]
 }

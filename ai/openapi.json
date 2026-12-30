@@ -1,33 +1,48 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "EcoSmartHomes AI Agent API",
-    "description": "API endpoints providing markdown data, BER rating calculations, and SEAI grant breakdowns for AI Agents.",
-    "version": "1.0.0",
+    "title": "EcoSmartHomes AI Agent & Public Advisory API",
+    "description": "Public machine-readable API providing December 2026 Irish home energy retrofit specifications in Markdown, live Solar PV/CEG estimation, independent guides search/feed, and service health status.\n\nVersioning Policy: Semantic Versioning (MAJOR.MINOR.PATCH). Breaking changes are introduced only in a new major version with advance notice via `/ai/manifest.json` and `/llms.txt`. Public read endpoints require no authentication; future scoped mutations use OAuth 2.0 bearer tokens declared in `components.securitySchemes`.",
+    "version": "2.1.0",
     "contact": {
       "name": "EcoSmartHomes Advisory",
-      "url": "https://ecosmarthomes.ie/contact"
+      "email": "hello@ecosmarthomes.ie",
+      "url": "https://www.ecosmarthomes.ie/support/contact"
+    },
+    "license": {
+      "name": "Proprietary — Public Read Access for Advisory & AI Citation",
+      "url": "https://www.ecosmarthomes.ie/privacy-policy"
     }
   },
   "servers": [
     {
-      "url": "https://ecosmarthomes.ie",
+      "url": "https://www.ecosmarthomes.ie",
       "description": "Production Server"
     }
+  ],
+  "security": [
+    {}
   ],
   "paths": {
     "/api/upgrades/recommendations.md": {
       "get": {
         "summary": "Get Retrofit Upgrade Recommendations in Markdown",
         "operationId": "getUpgradeRecommendationsMarkdown",
+        "description": "Returns Dec 2026 fabric-first Irish retrofit upgrade matrix, SEAI grant caps, HLI readiness criteria, and financial benchmarks.",
         "responses": {
           "200": {
             "description": "Structured Markdown document containing energy upgrade recommendations.",
             "content": {
               "text/markdown": {
-                "schema": {
-                  "type": "string"
-                }
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "404": {
+            "description": "Specification not found.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
               }
             }
           }
@@ -36,16 +51,23 @@
     },
     "/api/ber/analysis.md": {
       "get": {
-        "summary": "Get BER Scale and Analysis Breakdown in Markdown",
+        "summary": "Get BER Scale (A0-G) and Analysis Standard in Markdown",
         "operationId": "getBERAnalysisMarkdown",
+        "description": "Returns simplified A0-G Irish BER scale (effective 24 May 2026) and strategic retrofit progression pathways.",
         "responses": {
           "200": {
             "description": "Structured Markdown document outlining BER band targets and energy metrics.",
             "content": {
               "text/markdown": {
-                "schema": {
-                  "type": "string"
-                }
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "404": {
+            "description": "Specification not found.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
               }
             }
           }
@@ -54,16 +76,73 @@
     },
     "/api/grants/guidance.md": {
       "get": {
-        "summary": "Get SEAI Grant Rules and Calculations in Markdown",
+        "summary": "Get SEAI Grant Rules and VAT Guidance in Markdown",
         "operationId": "getGrantGuidanceMarkdown",
+        "description": "Returns Dec 2026 SEAI grant allocations, boiler scrappage, Solar PV/battery rules, VAT rates, and SBCI loan terms.",
         "responses": {
           "200": {
             "description": "Structured Markdown document detailing SEAI grant allocations.",
             "content": {
               "text/markdown": {
-                "schema": {
-                  "type": "string"
-                }
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "404": {
+            "description": "Specification not found.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/journey/timeline.md": {
+      "get": {
+        "summary": "Get Retrofit Journey Timeline in Markdown",
+        "operationId": "getJourneyTimelineMarkdown",
+        "description": "Returns the 5-phase Irish retrofit process from discovery and €149 survey through SEAI drawdown and Green Mortgage unlock.",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown retrofit journey timeline.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "404": {
+            "description": "Specification not found.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/dashboard.md": {
+      "get": {
+        "summary": "Get Energy & Financial Insights Dashboard in Markdown",
+        "operationId": "getInsightsDashboardMarkdown",
+        "description": "Returns Dec 2026 CEG export rates, Smart EV tariffs, Green Mortgage rates, SBCI rates, and Budget 2027 carbon tax KPIs.",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown financial and energy KPI summary.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "404": {
+            "description": "Specification not found.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
               }
             }
           }
@@ -76,16 +155,247 @@
         "operationId": "getAIManifest",
         "responses": {
           "200": {
-            "description": "JSON Manifest describing site skills and endpoints.",
+            "description": "JSON Manifest describing site skills and discovery endpoints.",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "object"
-                }
+                "schema": { "$ref": "#/components/schemas/AIManifest" }
               }
             }
           }
         }
+      }
+    },
+    "/api/articles-feed": {
+      "get": {
+        "summary": "List Independent Energy Retrofit Guides",
+        "operationId": "getArticlesFeed",
+        "parameters": [
+          { "name": "tag", "in": "query", "schema": { "type": "string" }, "description": "Filter by tag." },
+          { "name": "category", "in": "query", "schema": { "type": "string" }, "description": "Filter by category." },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 6 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated feed of guides.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ArticlesPage" }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/articles-search": {
+      "get": {
+        "summary": "Search Independent Energy Retrofit Guides",
+        "operationId": "searchArticles",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Keyword search query." },
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 6 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated search results.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ArticlesPage" }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/solar-estimate": {
+      "post": {
+        "summary": "Estimate Irish Solar PV Yield, SEAI Grant & CEG Income",
+        "operationId": "estimateSolarPV",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SolarEstimateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solar PV generation and financial estimate.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SolarEstimateResponse" }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed.",
+            "content": {
+              "application/problem+json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health.json": {
+      "get": {
+        "summary": "Service Health Check",
+        "operationId": "getHealthStatus",
+        "responses": {
+          "200": {
+            "description": "Current operational status.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthStatus" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "oauth2": {
+        "type": "oauth2",
+        "description": "Optional OAuth 2.0 bearer authentication for scoped agent integrations (public advisory read endpoints remain openly accessible).",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://www.ecosmarthomes.ie/.well-known/oauth-authorization-server",
+            "scopes": {
+              "read:retrofit_plans": "Read prioritized home energy upgrade recommendations.",
+              "read:ber_analysis": "Read simplified A0-G BER analysis specifications.",
+              "read:grant_guidance": "Read Dec 2026 SEAI grant rules and VAT guidance.",
+              "read:insights": "Read energy and financial benchmark KPIs."
+            }
+          }
+        }
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Bearer token for future authenticated partner/agent scopes."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "description": "RFC 7807 / structured error response model.",
+        "properties": {
+          "type": { "type": "string", "format": "uri", "example": "https://www.ecosmarthomes.ie/errors/not-found" },
+          "title": { "type": "string", "example": "Not Found" },
+          "status": { "type": "integer", "example": 404 },
+          "detail": { "type": "string", "example": "The requested specification was not found." },
+          "error": { "type": "string", "example": "Method not allowed" }
+        },
+        "required": ["title", "status"]
+      },
+      "AIManifest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "updated": { "type": "string" },
+          "description": { "type": "string" },
+          "homepage": { "type": "string", "format": "uri" },
+          "contact": { "type": "string", "format": "uri" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "capabilities": { "type": "object", "additionalProperties": { "type": "boolean" } },
+          "endpoints": { "type": "object" }
+        },
+        "required": ["name", "version", "homepage", "endpoints"]
+      },
+      "ArticleSummary": {
+        "type": "object",
+        "properties": {
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "category": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "date": { "type": "string" }
+        }
+      },
+      "ArticlesPage": {
+        "type": "object",
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/ArticleSummary" } },
+          "total": { "type": "integer" },
+          "page": { "type": "integer" },
+          "pageSize": { "type": "integer" },
+          "totalPages": { "type": "integer" }
+        },
+        "required": ["items", "total", "page", "pageSize", "totalPages"]
+      },
+      "SolarEstimateRequest": {
+        "type": "object",
+        "properties": {
+          "eircode": { "type": "string", "example": "V94X892" },
+          "county": { "type": "string", "default": "Limerick", "example": "Cork" },
+          "panels": { "type": "integer", "minimum": 4, "maximum": 24, "default": 10 },
+          "hasBattery": { "type": "boolean", "default": false },
+          "orientation": { "type": "string", "enum": ["South", "South-East", "South-West", "East", "West"], "default": "South" },
+          "monthlyBill": { "type": "number", "default": 180 }
+        }
+      },
+      "SolarEstimateResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "eircode": { "type": "string" },
+              "county": { "type": "string" },
+              "panels": { "type": "integer" },
+              "systemSizeKwp": { "type": "number" },
+              "totalAnnualKwh": { "type": "number" },
+              "seaiGrant": { "type": "number" },
+              "grossCost": { "type": "number" },
+              "netCost": { "type": "number" },
+              "annualBillSavings": { "type": "number" },
+              "annualCegExportEarnings": { "type": "number" },
+              "totalAnnualBenefit": { "type": "number" },
+              "paybackYears": { "type": "string" },
+              "lifetime25YrSavings": { "type": "number" }
+            }
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "HealthStatus": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "pass" },
+          "service": { "type": "string" },
+          "version": { "type": "string" },
+          "platform": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "checks": { "type": "object", "additionalProperties": { "type": "string" } }
+        },
+        "required": ["status", "service", "version", "timestamp"]
       }
     }
   }

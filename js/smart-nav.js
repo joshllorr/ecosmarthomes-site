@@ -1318,11 +1318,18 @@
   // MULTI-FORMAT LISTING PACK GENERATOR (DAFT, WINDOW, VENDOR PITCH)
   // ==========================================================================
   let agentListingFormat = 'daft'; // 'daft' | 'window' | 'pitch'
+  let agentPackCopyTimer = null;
+
+  function getAgentPackCopyLabel(format) {
+    if (format === 'window') return '🪟 Copy High-Street Window Display Teaser';
+    if (format === 'pitch') return '🤝 Copy Kitchen-Table Vendor Pitch Script';
+    return '📋 Copy Green Bulletpoints for Daft.ie Listing';
+  }
 
   function generateDaftListingCopy(ber, equitySurge, propertyVal) {
     const surgeFormatted = equitySurge.toLocaleString();
     const valFormatted = propertyVal.toLocaleString();
-    const grantCap = BER_SEAI_GRANT_OFFSET[ber] || 35000;
+    const grantCap = BER_SEAI_GRANT_OFFSET[ber] ?? 35000;
 
     if (['D', 'E', 'F', 'G'].includes(ber)) {
       // Category 1: The "High-Potential Fixer"
@@ -1339,7 +1346,7 @@
   function generateWindowDisplayCopy(ber, equitySurge, propertyVal) {
     const surgeFormatted = equitySurge.toLocaleString();
     const valFormatted = propertyVal.toLocaleString();
-    const grantCap = BER_SEAI_GRANT_OFFSET[ber] || 35000;
+    const grantCap = BER_SEAI_GRANT_OFFSET[ber] ?? 35000;
 
     if (['A', 'A0'].includes(ber)) {
       return `“ELITE A-CLASS ENERGY HOMES · GREEN MORTGAGE FROM ~3.00%”\n\nAsking: €${valFormatted} · Certified BER ${ber}\n• Zero Retrofit Liability: Immaculate thermal envelope with projected annual heating under €650.\n• Financing Advantage: Qualifies purchasers immediately for Ireland’s lowest Green Mortgage fixed rates (from ~3.00%–3.20%).\n• Full Independent Compliance Dossier & NSAI SR50-2 Verification Certs Available From This Office.`;
@@ -1353,7 +1360,7 @@
   function generateVendorPitchCopy(ber, equitySurge, propertyVal) {
     const surgeFormatted = equitySurge.toLocaleString();
     const valFormatted = propertyVal.toLocaleString();
-    const grantCap = BER_SEAI_GRANT_OFFSET[ber] || 35000;
+    const grantCap = BER_SEAI_GRANT_OFFSET[ber] ?? 35000;
 
     if (['A', 'A0'].includes(ber)) {
       return `“Mr. & Mrs. Vendor, your home represents the top 5% of energy assets in Ireland. While other estate agents will list this as just another property, our agency actively markets it as a certified net-zero asset with immediate access to Green Mortgage fixed rates (from ~3.00%–3.20%) and zero retrofit liability.\n\nWe target rate-conscious buyers and downsizers willing to pay a verified premium for guaranteed low running costs. That is how we defend and maximize your €${valFormatted} asking price.”`;
@@ -1371,13 +1378,31 @@
     const daftText = generateDaftListingCopy(agentCurrentBER, equitySurge, agentPropertyVal);
     const windowText = generateWindowDisplayCopy(agentCurrentBER, equitySurge, agentPropertyVal);
     const pitchText = generateVendorPitchCopy(agentCurrentBER, equitySurge, agentPropertyVal);
-    const grantCap = BER_SEAI_GRANT_OFFSET[agentCurrentBER] || 35000;
+    const grantCap = BER_SEAI_GRANT_OFFSET[agentCurrentBER] ?? 35000;
 
     if (!container) return;
 
     if (agentListingFormat === 'window') {
+      const isEliteA = ['A', 'A0'].includes(agentCurrentBER) || grantCap === 0;
       container.className = 'agent-pack-content-box format-window';
-      container.innerHTML = `
+      container.innerHTML = isEliteA
+        ? `
+        <div class="window-card-display">
+          <div class="window-headline-main">“ELITE A-CLASS HOME · GREEN MORTGAGE READY”</div>
+          <div class="window-headline-sub">Zero Retrofit Liability · Immediate Green Fixed Rates From ~3.00%</div>
+          <div class="window-badge-bar">
+            <span class="window-badge-pill">📍 Certified Listing</span>
+            <span class="window-badge-pill">€${agentPropertyVal.toLocaleString()} Asking</span>
+            <span class="window-badge-pill">BER ${agentCurrentBER} Certified</span>
+            <span class="window-badge-pill" style="color: #34f5c5; border-color: rgba(52, 245, 197, 0.4);">€0 Retrofit Works Needed</span>
+          </div>
+          <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 8px;">
+            Full Independent Compliance Dossier &amp; NSAI Verification Certs Available From This Office
+          </div>
+        </div>
+        <p id="lbl-daft-blurb-text" style="display: none;">${daftText}</p>
+      `
+        : `
         <div class="window-card-display">
           <div class="window-headline-main">“UNLOCK GREEN MORTGAGE RATES FROM ~3.00%”</div>
           <div class="window-headline-sub">Pre-Assessed for Up to €${grantCap.toLocaleString()} in Per-Measure SEAI Grants</div>
@@ -1434,14 +1459,17 @@
       btnPitch.setAttribute('aria-selected', format === 'pitch' ? 'true' : 'false');
     }
 
+    if (agentPackCopyTimer) {
+      clearTimeout(agentPackCopyTimer);
+      agentPackCopyTimer = null;
+    }
+    const copyBtn = document.getElementById('btn-copy-daft-action');
+    if (copyBtn) {
+      copyBtn.style.background = '';
+      copyBtn.style.color = '';
+    }
     if (copyBtnLabel) {
-      if (format === 'window') {
-        copyBtnLabel.innerText = '🪟 Copy High-Street Window Display Teaser';
-      } else if (format === 'pitch') {
-        copyBtnLabel.innerText = '🤝 Copy Kitchen-Table Vendor Pitch Script';
-      } else {
-        copyBtnLabel.innerText = '📋 Copy Green Bulletpoints for Daft.ie Listing';
-      }
+      copyBtnLabel.innerText = getAgentPackCopyLabel(format);
     }
 
     updateAgentListingPack();
@@ -1481,18 +1509,24 @@
     updateAgentSurgeCalculations();
     updateAgentDefenseCalculations();
     if (typeof updateBorrowingBoosterCalculations === 'function') updateBorrowingBoosterCalculations();
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
   };
 
   window.onAgentPriceSliderChange = function(val) {
     agentPropertyVal = Number(val);
     updateAgentSurgeCalculations();
     updateAgentDefenseCalculations();
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
   };
 
   window.onAgentPriceChange = function(priceVal) {
     agentPropertyVal = Number(priceVal);
     updateAgentSurgeCalculations();
     updateAgentDefenseCalculations();
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
   };
 
   window.setAgentPricePreset = function(val) {
@@ -1501,83 +1535,646 @@
     if (slider) slider.value = val;
     updateAgentSurgeCalculations();
     updateAgentDefenseCalculations();
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
+  };
+
+  // ==========================================================================
+  // VENDOR PROOF PACK DYNAMIC LINKS, ROI LINE & BRANDED A4 PDF DOSSIER ENGINE
+  // ==========================================================================
+  function escapeDossierHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getAgentDossierMeta() {
+    const addrEl = document.getElementById('agent-dossier-address');
+    const agencyEl = document.getElementById('agent-dossier-agency');
+    return {
+      address: addrEl ? addrEl.value.trim() : '',
+      agency: agencyEl ? agencyEl.value.trim() : ''
+    };
+  }
+
+  function buildAgentProofPackUrl() {
+    const { address, agency } = getAgentDossierMeta();
+    const params = new URLSearchParams();
+    params.set('tier', 'vendor-proof');
+    params.set('price', '149');
+    params.set('ber', agentCurrentBER);
+    params.set('asking', String(agentPropertyVal));
+    if (address) params.set('eircode', address);
+    if (agency) params.set('agency', agency);
+    return `/checkout?${params.toString()}`;
+  }
+
+  function updateAgentProofPackLinks() {
+    const url = buildAgentProofPackUrl();
+    document.querySelectorAll('.js-agent-proof-pack-cta').forEach(el => {
+      el.setAttribute('href', url);
+    });
+  }
+
+  function updateProofRoiSummary() {
+    const roiEl = document.getElementById('lbl-proof-roi-summary');
+    if (!roiEl) return;
+    const surgePct = BER_SURGE_MULTIPLIERS[agentCurrentBER] || 0.070;
+    const equitySurge = Math.round(agentPropertyVal * surgePct);
+    const extraCommission = Math.round(equitySurge * 0.015);
+    const claimedCost = BER_BUYER_CLAIMED_COST[agentCurrentBER] ?? 32000;
+
+    if (['A', 'A0'].includes(agentCurrentBER)) {
+      roiEl.textContent = `€149 one-off listing fee independently certifies your BER ${agentCurrentBER} Green Mortgage status and defends your €${agentPropertyVal.toLocaleString()} asking price — pass directly to vendor as a pre-listing disbursement.`;
+    } else {
+      roiEl.textContent = `€149 one-off listing fee defends €${claimedCost.toLocaleString()} asking price & protects +€${extraCommission.toLocaleString()} in agency commission — pass directly to vendor as a pre-listing disbursement.`;
+    }
+  }
+
+  window.onAgentDossierMetaChange = function() {
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
+  };
+
+  function getSeaiGrantSchedule(ber) {
+    const schedules = {
+      G: [
+        { measure: 'Air-to-Water Heat Pump + Oil/Gas Scrappage', amount: 14500, notes: 'Upgraded low-flow heating & boiler removal' },
+        { measure: 'External Wall Insulation (Full Envelope)', amount: 8000, notes: 'Maximum detached / semi-detached OSS grant' },
+        { measure: 'Windows & External Doors Upgrade', amount: 6500, notes: 'Triple-glazed thermal barrier' },
+        { measure: 'Attic, Mechanical Ventilation & Solar PV', amount: 6000, notes: 'Combined fabric, DCV & rooftop generation' }
+      ],
+      F: [
+        { measure: 'Air-to-Water Heat Pump + Scrappage', amount: 14500, notes: 'Low-flow radiator / cylinder package' },
+        { measure: 'External Wall Insulation', amount: 8000, notes: 'High-impact fabric heat-loss reduction' },
+        { measure: 'Windows & Doors Thermal Upgrade', amount: 4500, notes: 'Targeted glazing & draught elimination' },
+        { measure: 'Attic, Ventilation & Solar PV', amount: 6000, notes: 'Balanced air quality & renewable offset' }
+      ],
+      E: [
+        { measure: 'Air-to-Water Heat Pump + Scrappage', amount: 14500, notes: 'Full fossil-fuel replacement package' },
+        { measure: 'Wall Insulation (External / Cavity Bond)', amount: 8000, notes: 'Thermal bridge elimination' },
+        { measure: 'Attic & Mechanical Ventilation', amount: 4500, notes: '300mm mineral wool & demand control' },
+        { measure: 'Solar PV (up to 4 kWp) & Smart Controls', amount: 5000, notes: 'Grid export & hot-water diverter ready' }
+      ],
+      D: [
+        { measure: 'Air-to-Water Heat Pump + Scrappage', amount: 14500, notes: 'Core heating electrification grant' },
+        { measure: 'Wall Insulation Upgrade', amount: 8000, notes: 'External / internal dry-lining allowance' },
+        { measure: 'Attic & Air-Tightness Upgrades', amount: 4000, notes: 'Thermal envelope sealing to HLI < 2.0' },
+        { measure: 'Solar PV & Smart Heating Controls', amount: 5000, notes: 'Self-consumption & zone optimization' }
+      ],
+      C: [
+        { measure: 'Air-to-Water Heat Pump + Scrappage', amount: 14500, notes: 'Direct path to BER A-Class qualification' },
+        { measure: 'Cavity / Wall Upgrade & Controls', amount: 4500, notes: 'Targeted fabric & emitter balancing' },
+        { measure: 'Attic Top-Up & Ventilation', amount: 3000, notes: 'Ensures compliant indoor air quality' },
+        { measure: 'Solar PV & Hot Water Integration', amount: 4000, notes: 'Green fixed-rate energy bill shield' }
+      ],
+      B: [
+        { measure: 'Heat Pump Optimization / Upgrade', amount: 8500, notes: 'Crosses threshold into BER A-Class' },
+        { measure: 'Solar PV Integration', amount: 2100, notes: 'Peak daylight load shifting' },
+        { measure: 'Smart Controls & Hydraulic Balancing', amount: 1400, notes: 'NSAI SR50-2 low-flow tuning' },
+        { measure: 'Attic & Draught-Sealing Top-Up', amount: 2000, notes: 'Marginal fabric performance polish' }
+      ]
+    };
+    return schedules[ber] || [];
+  }
+
+  window.buildAgentVendorDossierHTML = function() {
+    const { address, agency } = getAgentDossierMeta();
+    const safeAddress = escapeDossierHtml(address || 'Irish Residential Property');
+    const safeAgency = escapeDossierHtml(agency);
+    const safeBer = escapeDossierHtml(agentCurrentBER);
+    const isEliteA = ['A', 'A0'].includes(agentCurrentBER);
+
+    const surgePct = BER_SURGE_MULTIPLIERS[agentCurrentBER] || 0.070;
+    const equitySurge = Math.round(agentPropertyVal * surgePct);
+    const postVal = agentPropertyVal + equitySurge;
+    const extraCommission = Math.round(equitySurge * 0.015);
+
+    const claimedCost = BER_BUYER_CLAIMED_COST[agentCurrentBER] ?? 32000;
+    const grantOffset = BER_SEAI_GRANT_OFFSET[agentCurrentBER] ?? 31500;
+    const netOutlay = Math.max(0, claimedCost - grantOffset);
+    const annualFuelSave = BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] ?? 1850;
+    const monthlyFuelSave = Math.round(annualFuelSave / 12);
+    const fuelSavings25Yr = annualFuelSave * 25;
+
+    // 25-year Green Mortgage saving on 80% LTV asking price
+    const defenseLoan = agentPropertyVal * 0.8;
+    const r_std = 0.0475 / 12;
+    const r_grn = 0.0320 / 12;
+    const m_std_def = defenseLoan * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
+    const m_grn_def = defenseLoan * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
+    const monthlyDiffDef = Math.max(0, m_std_def - m_grn_def);
+    const mortgageSavings25Yr = ['G', 'F', 'E', 'D', 'C'].includes(agentCurrentBER)
+      ? Math.round(monthlyDiffDef * 300)
+      : (agentCurrentBER === 'B' ? Math.round(monthlyDiffDef * 300 * 0.4) : 0);
+    const totalBuyerSurplus = Math.max(0, (grantOffset + mortgageSavings25Yr + fuelSavings25Yr) - claimedCost);
+
+    // Central Bank LTI calculations matching active toggle
+    const baseMultiple = buyerLtiType === 'ssb' ? 3.5 : 4.0;
+    const exceptionMultiple = buyerLtiType === 'ssb' ? 4.0 : 4.5;
+    const buyerTypeLabel = buyerLtiType === 'ssb' ? 'Second & Subsequent Buyer (SSB)' : 'First-Time Buyer (FTB)';
+    const baseLimit = Math.round(buyerHouseholdIncome * baseMultiple);
+    const expandedLimit = Math.round(buyerHouseholdIncome * exceptionMultiple);
+    const borrowingBoost = expandedLimit - baseLimit;
+    const m_std_lti = baseLimit * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
+    const m_grn_lti = baseLimit * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
+    const ltiMonthlyMortgageSave = Math.max(0, Math.round(m_std_lti - m_grn_lti));
+    const ltiTotalMonthlySurplus = ltiMonthlyMortgageSave + monthlyFuelSave;
+
+    const grantRows = getSeaiGrantSchedule(agentCurrentBER);
+    const grantTableHtml = isEliteA
+      ? `<div class="note-box" style="background:#ecfdf5;border-color:#10b981;color:#065f46;">
+           <strong>€0 Retrofit Grants Required:</strong> This property already holds an elite <strong>BER ${safeBer}</strong> rating. Purchasers qualify immediately for Ireland's lowest Green Mortgage fixed rates (from ~3.00%–3.20%) with zero retrofit capital expenditure.
+         </div>`
+      : `<table class="data-table">
+           <thead>
+             <tr>
+               <th>Illustrative 2026 SEAI Measure</th>
+               <th>Technical Scope</th>
+               <th style="text-align:right;">Max Grant Est.</th>
+             </tr>
+           </thead>
+           <tbody>
+             ${grantRows.map(r => `
+               <tr>
+                 <td><strong>${escapeDossierHtml(r.measure)}</strong></td>
+                 <td>${escapeDossierHtml(r.notes)}</td>
+                 <td style="text-align:right;font-family:monospace;font-weight:700;color:#047857;">€${r.amount.toLocaleString()}</td>
+               </tr>
+             `).join('')}
+             <tr class="total-row">
+               <td colspan="2">Total Illustrative Per-Measure SEAI Grant Stack (Pre-Survey)</td>
+               <td style="text-align:right;font-family:monospace;">€${grantOffset.toLocaleString()}</td>
+             </tr>
+           </tbody>
+         </table>
+         <p class="fine-print">Illustrative pre-survey estimate aligned with 2026 SEAI One-Stop-Shop per-measure maximums. Final grant eligibility depends on dwelling archetype, heat-loss indicator (HLI) &amp; on-site DEAP survey.</p>`;
+
+    const dateStr = new Date().toLocaleDateString('en-IE', { day: '2-digit', month: 'short', year: 'numeric' });
+    const refSeed = (agentPropertyVal % 9000) + 1000;
+    const refId = `ESH-VP-${safeBer}-${refSeed}`;
+
+    const daftRaw = generateDaftListingCopy(agentCurrentBER, equitySurge, agentPropertyVal);
+    const daftBullets = daftRaw
+      .split('\n')
+      .map(l => l.trim())
+      .filter(l => l.startsWith('•'))
+      .map(l => `<li>${escapeDossierHtml(l.replace(/^•\s*/, ''))}</li>`)
+      .join('');
+
+    const targetLabel = isEliteA ? `Certified ${safeBer}` : `${safeBer} → A0`;
+    const proofPackUrl = `https://ecosmarthomes.ie${buildAgentProofPackUrl()}`;
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendor Grant &amp; Equity Dossier - BER ${safeBer}</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 11px;
+      line-height: 1.42;
+    }
+    .page { max-width: 794px; margin: 0 auto; padding: 14px 18px 18px 18px; }
+    .header-bar {
+      background: #00241b;
+      color: #ffffff;
+      border-bottom: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+    .brand-title span { color: #34f5c5; }
+    .brand-sub { font-size: 10px; color: #cbd5e1; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .header-meta { text-align: right; font-size: 9.5px; color: #e2e8f0; line-height: 1.5; }
+    .agency-badge {
+      display: inline-block;
+      margin-top: 5px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9.5px;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 12px 0 14px 0;
+    }
+    .strip-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #00241b;
+      border-radius: 6px;
+      padding: 8px 7px;
+      text-align: center;
+    }
+    .strip-card.highlight { border-top-color: #f59e0b; background: #fffbeb; }
+    .strip-card.wide { grid-column: span 2; text-align: left; padding-left: 10px; }
+    .strip-label { font-size: 8px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+    .strip-val { font-size: 12.5px; font-weight: 900; color: #0f172a; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .strip-val.sm { font-size: 11px; font-family: inherit; }
+    .section { margin-bottom: 13px; }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #00241b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-tag { font-size: 8.5px; font-weight: 700; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; padding: 1px 6px; border-radius: 4px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .data-table th {
+      background: #f1f5f9;
+      color: #334155;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .data-table td { padding: 5.5px 8px; border: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+    .data-table tr.total-row td { background: #ecfdf5; font-weight: 900; color: #064e3b; border-top: 2px solid #10b981; }
+    .defense-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .def-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 6px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .def-box.good { background: #ecfdf5; border-color: #6ee7b7; }
+    .def-box.warn { background: #fef2f2; border-color: #fca5a5; }
+    .def-box.amber { background: #fffbeb; border-color: #fcd34d; }
+    .def-k { font-size: 7.5px; font-weight: 800; color: #475569; text-transform: uppercase; }
+    .def-v { font-size: 12px; font-weight: 900; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lti-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+    .note-box {
+      background: #f0f9ff;
+      border: 1px solid #7dd3fc;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 9.5px;
+      color: #0c4a6e;
+    }
+    .bullets { margin: 4px 0 0 0; padding-left: 16px; font-size: 10px; color: #1e293b; }
+    .bullets li { margin-bottom: 4px; }
+    .fine-print { font-size: 8.5px; color: #64748b; margin: 4px 0 0 0; font-style: italic; }
+    .footer {
+      margin-top: 14px;
+      background: #00241b;
+      color: #e2e8f0;
+      border-top: 3px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 9.5px;
+    }
+    .footer strong { color: #fde68a; }
+    .footer a { color: #34f5c5; text-decoration: none; font-weight: 700; }
+    @media screen and (max-width: 560px) {
+      .page { padding: 10px 10px 14px 10px; }
+      .header-bar, .footer { flex-direction: column; align-items: flex-start; text-align: left; }
+      .header-meta { text-align: left; }
+      .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strip-card.wide { grid-column: span 2; }
+      .defense-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lti-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strip-val, .def-v { font-size: 11px; overflow-wrap: anywhere; }
+      .data-table { font-size: 9px; }
+      .data-table th, .data-table td { padding: 4px 5px; }
+    }
+    @media print {
+      .page { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header-bar">
+      <div>
+        <div class="brand-title">EcoSmartHomes <span>Ireland</span></div>
+        <div class="brand-sub">Pre-Listing Vendor Grant &amp; Equity Dossier · Independent Advisory</div>
+        ${safeAgency ? `<div class="agency-badge">Prepared with: ${safeAgency}</div>` : ''}
+      </div>
+      <div class="header-meta">
+        <div><strong>Ref:</strong> ${refId}</div>
+        <div><strong>Date:</strong> ${escapeDossierHtml(dateStr)}</div>
+        <div>ecosmarthomes.ie · 089 981 2266</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-card wide">
+        <div class="strip-label">Property / Eircode</div>
+        <div class="strip-val sm">${safeAddress}</div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-label">Asking Price</div>
+        <div class="strip-val">€${agentPropertyVal.toLocaleString()}</div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-label">BER Target</div>
+        <div class="strip-val">${targetLabel}</div>
+      </div>
+      <div class="strip-card highlight">
+        <div class="strip-label">Est. Equity Surge</div>
+        <div class="strip-val" style="color:#b45309;">+€${equitySurge.toLocaleString()}</div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-label">Post-Retrofit</div>
+        <div class="strip-val">€${postVal.toLocaleString()}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>1. 2026 SEAI Per-Measure Grant Stack Estimate</span>
+        <span class="section-tag">Illustrative Pre-Survey Estimate</span>
+      </div>
+      ${grantTableHtml}
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>2. Buyer Price-Chipping Defense Summary</span>
+        <span class="section-tag">Commission Upside: +€${extraCommission.toLocaleString()}</span>
+      </div>
+      <div class="defense-grid">
+        <div class="def-box warn">
+          <div class="def-k">Buyer Claimed Disc.</div>
+          <div class="def-v" style="color:#b91c1c;">${claimedCost > 0 ? `-€${claimedCost.toLocaleString()}` : '€0'}</div>
+        </div>
+        <div class="def-box good">
+          <div class="def-k">SEAI Grant Offset</div>
+          <div class="def-v" style="color:#047857;">${grantOffset > 0 ? `+€${grantOffset.toLocaleString()}` : '€0'}</div>
+        </div>
+        <div class="def-box amber">
+          <div class="def-k">Net Capital Exposure</div>
+          <div class="def-v" style="color:#b45309;">€${netOutlay.toLocaleString()}</div>
+        </div>
+        <div class="def-box">
+          <div class="def-k">25-Yr Green Mort. Save</div>
+          <div class="def-v" style="color:#0369a1;">+€${mortgageSavings25Yr.toLocaleString()}</div>
+        </div>
+        <div class="def-box good">
+          <div class="def-k">Net Buyer Surplus</div>
+          <div class="def-v" style="color:#047857;">+€${totalBuyerSurplus.toLocaleString()}</div>
+        </div>
+      </div>
+      <p class="fine-print">Includes projected 25-year energy bill reduction (€${annualFuelSave.toLocaleString()}/yr = €${fuelSavings25Yr.toLocaleString()} over 25 yrs) and 3.20% Green Fixed vs 4.75% SVR on 80% LTV.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>3. Central Bank LTI &amp; Green Mortgage Affordability Summary</span>
+        <span class="section-tag">${escapeDossierHtml(buyerTypeLabel)}</span>
+      </div>
+      <div class="lti-grid">
+        <div class="def-box">
+          <div class="def-k">Household Income</div>
+          <div class="def-v">€${buyerHouseholdIncome.toLocaleString()}/yr</div>
+        </div>
+        <div class="def-box">
+          <div class="def-k">Base Cap (${baseMultiple}× LTI)</div>
+          <div class="def-v">€${baseLimit.toLocaleString()}</div>
+        </div>
+        <div class="def-box">
+          <div class="def-k">Monthly Cash Buffer</div>
+          <div class="def-v" style="color:#0369a1;">+€${ltiTotalMonthlySurplus.toLocaleString()}/mo</div>
+        </div>
+        <div class="def-box good">
+          <div class="def-k">Exception Ceiling (${exceptionMultiple}×)</div>
+          <div class="def-v" style="color:#047857;">€${expandedLimit.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Green Fixed Savings &amp; Regulatory Note:</strong> 3.20% Green Fixed vs 4.75% SVR lowers repayments by <strong>€${ltiMonthlyMortgageSave}/mo</strong> plus <strong>€${monthlyFuelSave}/mo</strong> displaced fuel savings. Under Central Bank of Ireland Mortgage Measures, standard LTI caps are <strong>4× (FTB)</strong> and <strong>3.5× (SSB)</strong>. Lenders may grant exceptions above these limits for up to <strong>15% of the value of new lending</strong> in each buyer category (subject to lender credit policy &amp; quota availability). Illustrative headroom: +€${borrowingBoost.toLocaleString()}.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>4. Daft.ie / MyHome.ie Key Talking Points</span>
+        <span class="section-tag">Listing Copy Ready</span>
+      </div>
+      <ul class="bullets">${daftBullets}</ul>
+    </div>
+
+    <div class="footer">
+      <div>
+        <strong>Preliminary Estimate</strong> — Upgrade to <strong>Certified On-Site Vendor Proof Pack (€149)</strong> for full HLI / NSAI SR50-2 engineering sign-off. Zero contractor kickbacks.
+      </div>
+      <div style="text-align:right;white-space:nowrap;">
+        <a href="${escapeDossierHtml(proofPackUrl)}">ecosmarthomes.ie</a><br />
+        <span>089 981 2266</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+  };
+
+  function ensureAgentDossierModal() {
+    let modal = document.getElementById('agent-dossier-pdf-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'agent-dossier-pdf-modal';
+    modal.className = 'agent-dossier-modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Branded Vendor Grant and Equity Dossier Preview');
+    modal.style.display = 'none';
+    modal.innerHTML = `
+      <div class="agent-dossier-modal-sheet">
+        <div class="agent-dossier-modal-toolbar">
+          <div class="agent-dossier-modal-title">
+            <span>📄 Branded Vendor Grant &amp; Equity Dossier (A4 PDF)</span>
+          </div>
+          <div class="agent-dossier-modal-controls">
+            <button type="button" id="btn-print-agent-dossier" class="btn-dossier-tool primary" onclick="window.printAgentVendorDossier()">
+              🖨️ Print / Save A4 PDF
+            </button>
+            <button type="button" id="btn-download-agent-dossier-html" class="btn-dossier-tool" onclick="window.downloadAgentVendorDossierHtml()">
+              ⬇️ Download Dossier (.html)
+            </button>
+            <a href="/checkout?tier=vendor-proof&price=149" class="btn-dossier-tool accent js-agent-proof-pack-cta">
+              ⭐ Certify On-Site (€149)
+            </a>
+            <button type="button" class="btn-dossier-tool close" onclick="window.closeAgentVendorDossierModal()" aria-label="Close dossier preview">
+              ✕ Close
+            </button>
+          </div>
+        </div>
+        <div class="agent-dossier-modal-body">
+          <iframe id="agent-dossier-preview-frame" title="Vendor Grant and Equity Dossier Preview"></iframe>
+        </div>
+      </div>
+    `;
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) window.closeAgentVendorDossierModal();
+    });
+
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('agent-dossier-pdf-modal');
+      if (modal && modal.style.display !== 'none') {
+        window.closeAgentVendorDossierModal();
+      }
+    }
+  });
+
+  window.openAgentVendorDossierModal = function() {
+    const modal = ensureAgentDossierModal();
+    updateAgentProofPackLinks();
+    const frame = document.getElementById('agent-dossier-preview-frame');
+    if (frame) {
+      frame.srcdoc = window.buildAgentVendorDossierHTML();
+    }
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeAgentVendorDossierModal = function() {
+    const modal = document.getElementById('agent-dossier-pdf-modal');
+    if (modal) modal.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.printAgentVendorDossier = function() {
+    const frame = document.getElementById('agent-dossier-preview-frame');
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    }
+  };
+
+  window.downloadAgentVendorDossierHtml = function() {
+    const html = window.buildAgentVendorDossierHTML();
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `EcoSmartHomes-Vendor-Dossier-BER-${agentCurrentBER}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (typeof window.showEshToast === 'function') {
+      window.showEshToast('Dossier downloaded (.html)', '⬇️');
+    }
   };
 
   window.copyAgentDefenseWhatsApp = function() {
-    window.requireFreemiumPass(() => {
-      const claimedCost = BER_BUYER_CLAIMED_COST[agentCurrentBER] ?? 32000;
-      const grantOffset = BER_SEAI_GRANT_OFFSET[agentCurrentBER] ?? 31500;
-      const netOutlay = Math.max(0, claimedCost - grantOffset);
+    const claimedCost = BER_BUYER_CLAIMED_COST[agentCurrentBER] ?? 32000;
+    const grantOffset = BER_SEAI_GRANT_OFFSET[agentCurrentBER] ?? 31500;
+    const netOutlay = Math.max(0, claimedCost - grantOffset);
 
-      const loan = agentPropertyVal * 0.8;
-      const r_std = 0.0475 / 12;
-      const r_grn = 0.0320 / 12;
-      const m_std = loan * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
-      const m_grn = loan * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
-      const monthlyDiff = Math.max(0, m_std - m_grn);
-      const monthlySave = Math.round(monthlyDiff);
-      const mortgageSavings = ['G', 'F', 'E', 'D', 'C'].includes(agentCurrentBER) ? Math.round(monthlyDiff * 300) : (agentCurrentBER === 'B' ? Math.round(monthlyDiff * 300 * 0.4) : 0);
-      const fuelSavings = (BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] || 0) * 25;
-      const totalSurplus = Math.max(0, (grantOffset + mortgageSavings + fuelSavings) - claimedCost);
+    const loan = agentPropertyVal * 0.8;
+    const r_std = 0.0475 / 12;
+    const r_grn = 0.0320 / 12;
+    const m_std = loan * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
+    const m_grn = loan * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
+    const monthlyDiff = Math.max(0, m_std - m_grn);
+    const monthlySave = Math.round(monthlyDiff);
+    const mortgageSavings = ['G', 'F', 'E', 'D', 'C'].includes(agentCurrentBER) ? Math.round(monthlyDiff * 300) : (agentCurrentBER === 'B' ? Math.round(monthlyDiff * 300 * 0.4) : 0);
+    const fuelSavings = (BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] ?? 0) * 25;
+    const totalSurplus = Math.max(0, (grantOffset + mortgageSavings + fuelSavings) - claimedCost);
 
-      let text = '';
-      if (['G', 'F', 'E', 'D', 'C', 'B'].includes(agentCurrentBER)) {
-        text = `Hi [Buyer Name],\n\nRegarding your offer and mention of a €${claimedCost.toLocaleString()} deduction for BER upgrade works on the property:\n\nWe have run this property archetype through our certified EcoSmartHomes engineering diagnostic:\n\n1️⃣ Per-Measure SEAI Grants: Up to €${grantOffset.toLocaleString()} in stacked One-Stop-Shop grants is deducted upfront at source (exact amount depends on scope & dwelling type).\n2️⃣ True Net Outlay: Your actual capital exposure is significantly lower (~€${netOutlay.toLocaleString()}).\n3️⃣ Green Mortgage Rate: Upgrading to an A/B (A1–B3) rating unlocks green fixed rates (from ~3.00%–3.20%), saving ~€${monthlySave}/month vs a 4.75% standard variable rate (~€${mortgageSavings.toLocaleString()} over 25 yrs).\n4️⃣ Net Financial Impact: Estimated +€${totalSurplus.toLocaleString()} combined grant, interest & fuel savings surplus.\n\nBecause the statutory grant structure and green mortgage savings materially offset these upgrade costs, the vendor cannot accept a price-chipping discount. Full asking price of €${agentPropertyVal.toLocaleString()} stands.\n\nHappy to share the full EcoSmartHomes independent validation cert upon request.`;
-      } else {
-        text = `Hi [Buyer Name],\n\nRegarding your offer on the property:\n\nThis home holds an elite BER ${agentCurrentBER} rating, which carries zero retrofit liability. It qualifies you immediately for Green Mortgage fixed rates (from ~3.00%–3.20%) without any capital expenditure. The full asking price of €${agentPropertyVal.toLocaleString()} is verified by independent engineering certs.\n\nBest regards,`;
-      }
+    let text = '';
+    if (['G', 'F', 'E', 'D', 'C', 'B'].includes(agentCurrentBER)) {
+      text = `Hi [Buyer Name],\n\nRegarding your offer and mention of a €${claimedCost.toLocaleString()} deduction for BER upgrade works on the property:\n\nWe have run this property archetype through our certified EcoSmartHomes engineering diagnostic:\n\n1️⃣ Per-Measure SEAI Grants: Up to €${grantOffset.toLocaleString()} in stacked One-Stop-Shop grants is deducted upfront at source (exact amount depends on scope & dwelling type).\n2️⃣ True Net Outlay: Your actual capital exposure is significantly lower (~€${netOutlay.toLocaleString()}).\n3️⃣ Green Mortgage Rate: Upgrading to an A/B (A1–B3) rating unlocks green fixed rates (from ~3.00%–3.20%), saving ~€${monthlySave}/month vs a 4.75% standard variable rate (~€${mortgageSavings.toLocaleString()} over 25 yrs).\n4️⃣ Net Financial Impact: Estimated +€${totalSurplus.toLocaleString()} combined grant, interest & fuel savings surplus.\n\nBecause the statutory grant structure and green mortgage savings materially offset these upgrade costs, the vendor cannot accept a price-chipping discount. Full asking price of €${agentPropertyVal.toLocaleString()} stands.\n\nHappy to share the full EcoSmartHomes independent validation cert upon request.`;
+    } else {
+      text = `Hi [Buyer Name],\n\nRegarding your offer on the property:\n\nThis home holds an elite BER ${agentCurrentBER} rating, which carries zero retrofit liability. It qualifies you immediately for Green Mortgage fixed rates (from ~3.00%–3.20%) without any capital expenditure. The full asking price of €${agentPropertyVal.toLocaleString()} is verified by independent engineering certs.\n\nBest regards,`;
+    }
 
-      window.copyTextToClipboard(text, 'WhatsApp Defense Script Copied!');
-      const btn = document.getElementById('btnAgentWhatsappRebuttal');
-      if (btn) {
-        const orig = btn.innerHTML;
-        btn.innerHTML = '<span>✅ WhatsApp Script Copied! Ready to Send</span>';
-        btn.style.background = '#059669';
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.style.background = '';
-        }, 2500);
-      }
-    });
+    window.copyTextToClipboard(text, 'WhatsApp Defense Script Copied!');
+    const btn = document.getElementById('btnAgentWhatsappRebuttal');
+    if (btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>✅ WhatsApp Script Copied! Ready to Send</span>';
+      btn.style.background = '#059669';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+      }, 2500);
+    }
   };
 
   window.copyAgentListingPack = function() {
-    window.requireFreemiumPass(() => {
-      const surgePct = BER_SURGE_MULTIPLIERS[agentCurrentBER] || 0.070;
-      const equitySurge = Math.round(agentPropertyVal * surgePct);
+    const surgePct = BER_SURGE_MULTIPLIERS[agentCurrentBER] || 0.070;
+    const equitySurge = Math.round(agentPropertyVal * surgePct);
 
-      let textToCopy = '';
-      let successMsg = '';
-      let btnSuccessText = '';
+    let textToCopy = '';
+    let successMsg = '';
+    let btnSuccessText = '';
 
-      if (agentListingFormat === 'window') {
-        textToCopy = generateWindowDisplayCopy(agentCurrentBER, equitySurge, agentPropertyVal);
-        successMsg = 'Copied Window Display Teaser Card to Clipboard!';
-        btnSuccessText = '✅ Copied Window Display Teaser!';
-      } else if (agentListingFormat === 'pitch') {
-        textToCopy = generateVendorPitchCopy(agentCurrentBER, equitySurge, agentPropertyVal);
-        successMsg = 'Copied Kitchen-Table Vendor Pitch Script!';
-        btnSuccessText = '✅ Copied Vendor Pitch Script!';
-      } else {
-        textToCopy = generateDaftListingCopy(agentCurrentBER, equitySurge, agentPropertyVal);
-        successMsg = 'Copied Daft.ie Listing Blurb to Clipboard!';
-        btnSuccessText = '✅ Copied to Clipboard! Ready for Daft.ie';
-      }
+    if (agentListingFormat === 'window') {
+      textToCopy = generateWindowDisplayCopy(agentCurrentBER, equitySurge, agentPropertyVal);
+      successMsg = 'Copied Window Display Teaser Card to Clipboard!';
+      btnSuccessText = '✅ Copied Window Display Teaser!';
+    } else if (agentListingFormat === 'pitch') {
+      textToCopy = generateVendorPitchCopy(agentCurrentBER, equitySurge, agentPropertyVal);
+      successMsg = 'Copied Kitchen-Table Vendor Pitch Script!';
+      btnSuccessText = '✅ Copied Vendor Pitch Script!';
+    } else {
+      textToCopy = generateDaftListingCopy(agentCurrentBER, equitySurge, agentPropertyVal);
+      successMsg = 'Copied Daft.ie Listing Blurb to Clipboard!';
+      btnSuccessText = '✅ Copied to Clipboard! Ready for Daft.ie';
+    }
 
-      window.copyTextToClipboard(textToCopy, successMsg);
-      const btn = document.getElementById('btn-copy-daft-action');
+    window.copyTextToClipboard(textToCopy, successMsg);
+    const btn = document.getElementById('btn-copy-daft-action');
+    const lbl = document.getElementById('lbl-agent-pack-copy-btn');
+    if (agentPackCopyTimer) clearTimeout(agentPackCopyTimer);
+    if (lbl) lbl.innerText = btnSuccessText;
+    if (btn) {
+      btn.style.background = '#10b981';
+      btn.style.color = '#001711';
+    }
+    agentPackCopyTimer = setTimeout(() => {
+      const currentLbl = document.getElementById('lbl-agent-pack-copy-btn');
+      if (currentLbl) currentLbl.innerText = getAgentPackCopyLabel(agentListingFormat);
       if (btn) {
-        const orig = btn.innerHTML;
-        btn.innerHTML = `<span>${btnSuccessText}</span>`;
-        btn.style.background = '#10b981';
-        btn.style.color = '#001711';
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2400);
+        btn.style.background = '';
+        btn.style.color = '';
       }
-    });
+      agentPackCopyTimer = null;
+    }, 2400);
   };
 
   // Backwards-compatible alias
@@ -1587,31 +2184,49 @@
   // IDEA 3: BUYER BORROWING POWER BOOSTER (THE MORTGAGE CEILING EXPANDER)
   // ==========================================================================
   let buyerHouseholdIncome = 85000;
+  let buyerLtiType = 'ftb'; // 'ftb' (4.0x / 4.5x) | 'ssb' (3.5x / 4.0x)
+
+  window.setBuyerLtiType = function(type) {
+    buyerLtiType = type === 'ssb' ? 'ssb' : 'ftb';
+    const btnFtb = document.getElementById('btnLtiFtb');
+    const btnSsb = document.getElementById('btnLtiSsb');
+    if (btnFtb) {
+      btnFtb.classList.toggle('active', buyerLtiType === 'ftb');
+      btnFtb.setAttribute('aria-selected', buyerLtiType === 'ftb' ? 'true' : 'false');
+    }
+    if (btnSsb) {
+      btnSsb.classList.toggle('active', buyerLtiType === 'ssb');
+      btnSsb.setAttribute('aria-selected', buyerLtiType === 'ssb' ? 'true' : 'false');
+    }
+    updateBorrowingBoosterCalculations();
+  };
 
   function updateBorrowingBoosterCalculations() {
-    // Central Bank of Ireland 4x gross income limit
-    const baseLimit = buyerHouseholdIncome * 4;
+    const baseMultiple = buyerLtiType === 'ssb' ? 3.5 : 4.0;
+    const exceptionMultiple = buyerLtiType === 'ssb' ? 4.0 : 4.5;
+    const shortType = buyerLtiType === 'ssb' ? 'SSB' : 'FTB';
+    const longType = buyerLtiType === 'ssb' ? 'Second & Subsequent Buyer' : 'First-Time Buyer';
+
+    const baseLimit = Math.round(buyerHouseholdIncome * baseMultiple);
+    const expandedLimit = Math.round(buyerHouseholdIncome * exceptionMultiple);
+    const borrowingBoost = expandedLimit - baseLimit;
 
     // Monthly loan repayments on 25-yr term (300 months)
     const r_std = 0.0475 / 12; // 4.75% standard variable
-    const r_grn = 0.0320 / 12; // 3.20% green fixed (Dec 2026 range: 3.10%-3.25%)
+    const r_grn = 0.0320 / 12; // 3.20% green fixed
     const m_std = baseLimit * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
     const m_grn = baseLimit * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
     const mortgageMonthlySave = Math.max(0, Math.round(m_std - m_grn));
 
-    // Energy savings based on current BER rating (G to A0 saves ~€275/mo, D to A0 saves ~€215/mo, B saves ~€80/mo)
-    const annualFuelSave = BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] || 2580;
+    // Use nullish coalescing so BER A and A0 accurately yield €0/mo fuel slash
+    const annualFuelSave = BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] ?? 1850;
     const monthlyFuelSave = Math.round(annualFuelSave / 12);
 
     // Total monthly disposable surplus
     const totalMonthlySurplus = mortgageMonthlySave + monthlyFuelSave;
 
-    // Illustrative affordability headroom (Central Bank 4x FTB / 3.5x second-time LTI caps still apply unless a lender grants an exemption)
-    const borrowingBoost = Math.round((baseLimit * 0.125) / 500) * 500;
-    const expandedLimit = baseLimit + borrowingBoost;
-
-    // Dynamic pool uplift
-    const poolUplift = Math.min(28, Math.max(16, Math.round(18 + (borrowingBoost / baseLimit) * 35)));
+    // Dynamic exception headroom %
+    const headroomPct = ((borrowingBoost / baseLimit) * 100).toFixed(1).replace(/\.0$/, '');
 
     // DOM updates
     const lblIncome = document.getElementById('lbl-booster-income-val');
@@ -1619,6 +2234,9 @@
 
     const slider = document.getElementById('booster-income-slider');
     if (slider) slider.value = buyerHouseholdIncome;
+
+    const lblBaseTitle = document.getElementById('lbl-booster-base-title');
+    if (lblBaseTitle) lblBaseTitle.innerText = `Standard Loan Limit (${baseMultiple}× ${shortType})`;
 
     const lblBase = document.getElementById('lbl-booster-base-limit');
     if (lblBase) lblBase.innerText = `€${baseLimit.toLocaleString()}`;
@@ -1633,14 +2251,14 @@
     if (lblExpanded) lblExpanded.innerText = `€${expandedLimit.toLocaleString()}`;
 
     const lblNetUplift = document.getElementById('lbl-booster-net-uplift');
-    if (lblNetUplift) lblNetUplift.innerText = `Up to +€${borrowingBoost.toLocaleString()} (with LTI exemption)`;
+    if (lblNetUplift) lblNetUplift.innerText = `Up to +€${borrowingBoost.toLocaleString()} (${exceptionMultiple}× LTI exception)`;
 
     const lblPool = document.getElementById('lbl-booster-pool-uplift');
-    if (lblPool) lblPool.innerText = `🔥 +${poolUplift}% Affordability Pool`;
+    if (lblPool) lblPool.innerText = `🔥 +${headroomPct}% Exception Headroom`;
 
     const lblVerdict = document.getElementById('lbl-booster-verdict-text');
     if (lblVerdict) {
-      lblVerdict.innerHTML = `With a joint household income of <strong>€${buyerHouseholdIncome.toLocaleString()}</strong>, Central Bank LTI caps normally limit borrowing to <strong>€${baseLimit.toLocaleString()}</strong> (4× FTB / 3.5× second-time buyer). Qualifying this home for a <strong>3.20% Green Mortgage</strong> (from ~3.00% market min) delivers <strong>€${mortgageMonthlySave}/mo</strong> lower interest vs a 4.75% SVR, plus <strong>€${monthlyFuelSave}/mo</strong> in displaced energy costs (net <strong>+€${totalMonthlySurplus.toLocaleString()}/mo</strong> cash buffer). That surplus strengthens monthly affordability and stress-test capacity — supporting a lender LTI exemption case of up to <strong>€${expandedLimit.toLocaleString()}</strong> (+€${borrowingBoost.toLocaleString()}), subject to lender exemption availability.`;
+      lblVerdict.innerHTML = `With a joint household income of <strong>€${buyerHouseholdIncome.toLocaleString()}</strong> as a <strong>${longType} (${baseMultiple}× LTI)</strong>, Central Bank standard caps limit borrowing to <strong>€${baseLimit.toLocaleString()}</strong>. Qualifying this home for a <strong>3.20% Green Mortgage</strong> (from ~3.00% market min) delivers <strong>€${mortgageMonthlySave}/mo</strong> lower interest vs a 4.75% SVR, plus <strong>€${monthlyFuelSave}/mo</strong> in displaced energy costs (net <strong>+€${totalMonthlySurplus.toLocaleString()}/mo</strong> cash buffer). That surplus strengthens monthly affordability and stress-test capacity — supporting an illustrative lender exception ceiling of up to <strong>€${expandedLimit.toLocaleString()}</strong> (+€${borrowingBoost.toLocaleString()} at ${exceptionMultiple}× LTI), subject to the <strong>Central Bank 15% lender exception allowance</strong> and lender credit policy.`;
     }
   }
 
@@ -1659,16 +2277,6 @@
   };
 
   window.openAgentBorrowingBooster = function() {
-    const drawer = document.getElementById('agent-secondary-drawer');
-    const trigger = document.querySelector('[data-drawer-target="agent-secondary-drawer"]');
-    if (drawer && drawer.style.display === 'none') {
-      drawer.style.display = 'block';
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', 'true');
-        const caret = trigger.querySelector('.portal-drawer-caret');
-        if (caret) caret.textContent = '▴';
-      }
-    }
     const card = document.getElementById('agentBorrowingBoosterCard');
     if (card) {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1680,35 +2288,37 @@
   };
 
   window.copyBorrowingBoosterPitch = function() {
-    window.requireFreemiumPass(() => {
-      const baseLimit = buyerHouseholdIncome * 4;
-      const borrowingBoost = Math.round((baseLimit * 0.125) / 500) * 500;
-      const expandedLimit = baseLimit + borrowingBoost;
-      const annualFuelSave = BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] || 2580;
-      const monthlyFuelSave = Math.round(annualFuelSave / 12);
-      const r_std = 0.0475 / 12;
-      const r_grn = 0.0320 / 12;
-      const m_std = baseLimit * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
-      const m_grn = baseLimit * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
-      const mortgageMonthlySave = Math.max(0, Math.round(m_std - m_grn));
-      const totalMonthlySurplus = mortgageMonthlySave + monthlyFuelSave;
+    const baseMultiple = buyerLtiType === 'ssb' ? 3.5 : 4.0;
+    const exceptionMultiple = buyerLtiType === 'ssb' ? 4.0 : 4.5;
+    const longType = buyerLtiType === 'ssb' ? 'Second & Subsequent Buyer' : 'First-Time Buyer';
 
-      const pitchText = `Hi [Broker / Buyer Name],\n\nRegarding the mortgage assessment for this property:\n\nUnder standard 4× Central Bank LTI limits (3.5× for second-time buyers) on a €${buyerHouseholdIncome.toLocaleString()} gross income, the base borrowing cap is €${baseLimit.toLocaleString()}.\n\nBecause this home qualifies for (or is verified for an upgrade to) an A/B (A1–B3) BER rating:\n\n1️⃣ Green Mortgage Qualification: Accesses Green Mortgage fixed rates (from ~3.00%–3.20%, saving €${mortgageMonthlySave}/month vs a 4.75% standard variable rate; typical BER discount is 0.10%–0.35% vs standard fixed rates).\n2️⃣ Displaced Energy Running Costs: Advanced fabric and heat pump sizing reduces fossil fuel bills by an estimated €${monthlyFuelSave}/month.\n3️⃣ Net Monthly Affordability Buffer: +€${totalMonthlySurplus.toLocaleString()}/month in improved disposable cashflow.\n4️⃣ Lender Exemption Context: Central Bank LTI caps still apply unless a lender grants an LTI exemption, though this stronger affordability profile supports an exemption request (illustrative headroom up to €${expandedLimit.toLocaleString()}).\n\nFull independent engineering validation cert and SEAI grant breakdown can be supplied directly to your broker/underwriter.\n\nBest regards,\n[Listing Agent]`;
+    const baseLimit = Math.round(buyerHouseholdIncome * baseMultiple);
+    const expandedLimit = Math.round(buyerHouseholdIncome * exceptionMultiple);
+    const borrowingBoost = expandedLimit - baseLimit;
+    const annualFuelSave = BER_ANNUAL_ENERGY_SAVINGS[agentCurrentBER] ?? 1850;
+    const monthlyFuelSave = Math.round(annualFuelSave / 12);
+    const r_std = 0.0475 / 12;
+    const r_grn = 0.0320 / 12;
+    const m_std = baseLimit * (r_std * Math.pow(1 + r_std, 300)) / (Math.pow(1 + r_std, 300) - 1);
+    const m_grn = baseLimit * (r_grn * Math.pow(1 + r_grn, 300)) / (Math.pow(1 + r_grn, 300) - 1);
+    const mortgageMonthlySave = Math.max(0, Math.round(m_std - m_grn));
+    const totalMonthlySurplus = mortgageMonthlySave + monthlyFuelSave;
 
-      window.copyTextToClipboard(pitchText, 'Broker & Buyer Borrowing Booster Script Copied!');
-      const btn = document.getElementById('btnAgentBoosterCopy');
-      if (btn) {
-        const orig = btn.innerHTML;
-        btn.innerHTML = '<span>✅ Borrowing Script Copied! Ready to Send</span>';
-        btn.style.background = '#10b981';
-        btn.style.color = '#001711';
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2500);
-      }
-    });
+    const pitchText = `Hi [Broker / Buyer Name],\n\nRegarding the mortgage assessment for this property (BER ${agentCurrentBER}):\n\nUnder standard Central Bank LTI limits for a ${longType} (${baseMultiple}× gross income) on €${buyerHouseholdIncome.toLocaleString()}, the base borrowing cap is €${baseLimit.toLocaleString()}.\n\nBecause this home qualifies for (or is verified for an upgrade to) an A/B (A1–B3) BER rating:\n\n1️⃣ Green Mortgage Qualification: Accesses Green Mortgage fixed rates (from ~3.00%–3.20%, saving €${mortgageMonthlySave}/month vs a 4.75% standard variable rate).\n2️⃣ Displaced Energy Running Costs: Advanced fabric and heat pump sizing reduces fossil fuel bills by an estimated €${monthlyFuelSave}/month.\n3️⃣ Net Monthly Affordability Buffer: +€${totalMonthlySurplus.toLocaleString()}/month in improved disposable cashflow.\n4️⃣ Lender Exception Context: Under Central Bank of Ireland rules, lenders may grant exceptions above standard caps for up to 15% of the value of new lending in each buyer category (illustrative ${exceptionMultiple}× ceiling: €${expandedLimit.toLocaleString()}, +€${borrowingBoost.toLocaleString()}), subject to lender credit policy and quota availability.\n\nFull independent engineering validation cert and SEAI grant breakdown can be supplied directly to your broker/underwriter.\n\nBest regards,\n[Listing Agent]`;
+
+    window.copyTextToClipboard(pitchText, 'Broker & Buyer Borrowing Booster Script Copied!');
+    const btn = document.getElementById('btnAgentBoosterCopy');
+    if (btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>✅ Borrowing Script Copied! Ready to Send</span>';
+      btn.style.background = '#10b981';
+      btn.style.color = '#001711';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2500);
+    }
   };
 
   // Bootstrap initial Agent calculations
@@ -1717,11 +2327,15 @@
       updateAgentSurgeCalculations();
       updateAgentDefenseCalculations();
       updateBorrowingBoosterCalculations();
+      updateAgentProofPackLinks();
+      updateProofRoiSummary();
     });
   } else {
     updateAgentSurgeCalculations();
     updateAgentDefenseCalculations();
     updateBorrowingBoosterCalculations();
+    updateAgentProofPackLinks();
+    updateProofRoiSummary();
   }
 
   // ==========================================================================

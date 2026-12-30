@@ -1,9 +1,14 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.0.3",
   "info": {
     "title": "EcoSmartHomes AI Public Skills API",
-    "description": "Public AI Skills API for home energy retrofit advisory, BER assessments, SEAI grant guidance, upgrade timelines, energy insights, and realtime BER decision support in Ireland.",
-    "version": "v1.0.0"
+    "description": "Public machine-readable API for Irish home energy retrofit advisory (Dec 2026 SEAI framework, simplified A0-G BER scale, Budget 2027 carbon tax, CEG export rates, Green Mortgages, and SBCI loans).",
+    "version": "2.1.0",
+    "contact": {
+      "name": "EcoSmartHomes Advisory",
+      "email": "hello@ecosmarthomes.ie",
+      "url": "https://www.ecosmarthomes.ie/support/contact"
+    }
   },
   "servers": [
     {
@@ -12,11 +17,70 @@
     }
   ],
   "paths": {
-    "/api/ai/retrofit-advice": {
-      "post": {
-        "summary": "Get Retrofit Advice",
+    "/api/upgrades/recommendations.md": {
+      "get": {
+        "summary": "Get Retrofit Upgrade Recommendations (Markdown)",
         "operationId": "GetRetrofitAdvice",
-        "description": "Returns retrofit upgrade recommendations based on home type, BER rating, and homeowner goals.",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown retrofit recommendations.",
+            "content": { "text/markdown": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/api/ber/analysis.md": {
+      "get": {
+        "summary": "Get Simplified A0-G BER Analysis Standard (Markdown)",
+        "operationId": "AnalyzeBER",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown BER A0-G analysis.",
+            "content": { "text/markdown": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "/api/grants/guidance.md": {
+      "get": {
+        "summary": "Get Dec 2026 SEAI Grant Guidance (Markdown)",
+        "operationId": "GetGrantGuidance",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown SEAI grant rules and VAT rates.",
+            "content": { "text/markdown": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "/api/journey/timeline.md": {
+      "get": {
+        "summary": "Get Retrofit Journey Timeline (Markdown)",
+        "operationId": "GenerateTimeline",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown 5-phase retrofit timeline.",
+            "content": { "text/markdown": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "/api/insights/dashboard.md": {
+      "get": {
+        "summary": "Get Energy & Financial Insights Dashboard (Markdown)",
+        "operationId": "GetEnergyInsights",
+        "responses": {
+          "200": {
+            "description": "Structured Markdown energy and financial KPIs.",
+            "content": { "text/markdown": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "/api/solar-estimate": {
+      "post": {
+        "summary": "Estimate Irish Solar PV Yield, SEAI Grant & CEG Income",
+        "operationId": "EstimateSolarPV",
         "requestBody": {
           "required": true,
           "content": {
@@ -24,166 +88,46 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "homeType": { "type": "string", "example": "Semi-detached" },
-                  "berRating": { "type": "string", "example": "E1" },
-                  "goals": { "type": "string", "example": "Deep retrofit to B2 with heat pump" }
-                },
-                "required": ["homeType", "berRating"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful retrofit advice response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "summary": { "type": "string" },
-                    "upgradePlan": { "type": "array", "items": { "type": "string" } },
-                    "estimatedSavings": { "type": "string" },
-                    "confidence": { "type": "number" }
-                  }
+                  "eircode": { "type": "string", "example": "V94X892" },
+                  "county": { "type": "string", "example": "Limerick" },
+                  "panels": { "type": "integer", "example": 10 },
+                  "hasBattery": { "type": "boolean", "example": true },
+                  "orientation": { "type": "string", "example": "South" },
+                  "monthlyBill": { "type": "number", "example": 180 }
                 }
               }
             }
           }
-        }
-      }
-    },
-    "/api/ai/ber-analysis": {
-      "post": {
-        "summary": "Analyze BER Rating",
-        "operationId": "AnalyzeBER",
-        "description": "Returns BER insights, rating weak points, and upgrade pathways.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "berRating": { "type": "string", "example": "D2" },
-                  "homeData": { "type": "string", "example": "Built 1985, cavity walls, oil boiler" }
-                },
-                "required": ["berRating"]
-              }
-            }
-          }
         },
         "responses": {
           "200": {
-            "description": "Successful BER analysis response"
+            "description": "Calculated Solar PV generation, grant, and CEG export estimate."
           }
         }
       }
     },
-    "/api/ai/grant-guidance": {
-      "post": {
-        "summary": "Get SEAI Grant Guidance",
-        "operationId": "GetGrantGuidance",
-        "description": "Explains SEAI grant eligibility and optimal upgrade combinations.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "upgradePlan": { "type": "string", "example": "Attic insulation and heat pump" },
-                  "homeownerStatus": { "type": "string", "example": "Owner-occupied" }
-                },
-                "required": ["upgradePlan"]
-              }
-            }
-          }
-        },
+    "/api/articles-search": {
+      "get": {
+        "summary": "Search Independent Energy Retrofit Guides",
+        "operationId": "SearchArticles",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } }
+        ],
         "responses": {
-          "200": {
-            "description": "Successful SEAI grant guidance response"
-          }
+          "200": { "description": "Paginated matching guides." }
         }
       }
     },
-    "/api/ai/journey-timeline": {
-      "post": {
-        "summary": "Generate Retrofit Timeline",
-        "operationId": "GenerateTimeline",
-        "description": "Generates a personalized retrofit project timeline.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "upgradePlan": { "type": "string", "example": "Heat pump and solar PV" },
-                  "grantStatus": { "type": "string", "example": "Eligible" }
-                },
-                "required": ["upgradePlan"]
-              }
-            }
-          }
-        },
+    "/api/articles-feed": {
+      "get": {
+        "summary": "List Independent Energy Retrofit Guides",
+        "operationId": "GetArticlesFeed",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer" } }
+        ],
         "responses": {
-          "200": {
-            "description": "Successful timeline response"
-          }
-        }
-      }
-    },
-    "/api/ai/insights": {
-      "post": {
-        "summary": "Get Energy Insights",
-        "operationId": "GetEnergyInsights",
-        "description": "Provides energy insights and upgrade impact projections.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "homeData": { "type": "string", "example": "Single glazing, solid walls" },
-                  "upgradePlan": { "type": "string", "example": "Triple glazing, external insulation" }
-                },
-                "required": ["homeData"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful energy insights response"
-          }
-        }
-      }
-    },
-    "/api/ai/realtime-ber": {
-      "post": {
-        "summary": "Realtime BER Advice",
-        "operationId": "RealtimeBERAdvice",
-        "description": "Provides instant BER advisory based on natural language queries.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "query": { "type": "string", "example": "What is the best way to move from F to B2 in Limerick?" }
-                },
-                "required": ["query"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful realtime BER guidance response"
-          }
+          "200": { "description": "Paginated guides feed." }
         }
       }
     }

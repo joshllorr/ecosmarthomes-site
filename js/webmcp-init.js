@@ -64,7 +64,7 @@
       try {
         navigator.modelContext.provideContext({
           tools: webMcpTools,
-          manifestUrl: "https://ecosmarthomes.ie/ai/manifest.json"
+          manifestUrl: "https://www.ecosmarthomes.ie/ai/manifest.json"
         });
         console.log("WebMCP successfully registered with navigator.modelContext");
       } catch (err) {
@@ -74,7 +74,7 @@
       // Expose WebMCP standard object on window for client agents
       window.WebMCP = {
         tools: webMcpTools,
-        manifestUrl: "https://ecosmarthomes.ie/ai/manifest.json"
+        manifestUrl: "https://www.ecosmarthomes.ie/ai/manifest.json"
       };
     }
   };

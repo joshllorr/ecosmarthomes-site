@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agentskills.io/schemas/v0.2.0/index.json",
+  "version": "0.2.0",
+  "updated": "2026-12-30",
+  "provider": {
+    "name": "EcoSmartHomes Ireland",
+    "domain": "www.ecosmarthomes.ie",
+    "url": "https://www.ecosmarthomes.ie/"
+  },
+  "skills": [
+    {
+      "name": "retrofit-advisory",
+      "type": "markdown_spec",
+      "description": "Fabric-first home energy retrofit upgrade prioritization matrix for Irish properties (Dec 2026 SEAI framework).",
+      "url": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+      "sha256": "32ad8d3bcf7f2451f3ee2b98b871b3ded4f936550daaf7e0ebb3b499f847d7e7"
+    },
+    {
+      "name": "BER-analysis",
+      "type": "markdown_spec",
+      "description": "Simplified A0-G Building Energy Rating scale (effective 24 May 2026) and strategic retrofit progression routes.",
+      "url": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+      "sha256": "2eba006063fc62d536e2e22c57c00674253806eb68390776ccad69a21eb79503"
+    },
+    {
+      "name": "grant-guidance",
+      "type": "markdown_spec",
+      "description": "Dec 2026 SEAI grant allocations, VAT rules, boiler scrappage, Solar PV/battery, and SBCI loan eligibility.",
+      "url": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+      "sha256": "04647933a6ba341cfb87ecec4f0a4ac4973239470013c2fecab4599bc5f2dfc9"
+    },
+    {
+      "name": "journey-timeline",
+      "type": "markdown_spec",
+      "description": "5-phase homeowner retrofit journey from discovery and €149 survey through SEAI drawdown and Green Mortgage unlock.",
+      "url": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+      "sha256": "1fda32e5907a44cb32b1960952ce93fae20393797ca74a4660d10819fb9c247c"
+    },
+    {
+      "name": "insights-dashboard",
+      "type": "markdown_spec",
+      "description": "Dec 2026 CEG export rates, Smart EV tariffs, Green Mortgages, SBCI rates, and Budget 2027 carbon tax KPIs.",
+      "url": "https://www.ecosmarthomes.ie/api/insights/dashboard.md",
+      "sha256": "d8edbb24eb7f075cf00a4c7893ab07e20cbdd40a6808703aa93f06d859d9e382"
+    }
+  ]
+}

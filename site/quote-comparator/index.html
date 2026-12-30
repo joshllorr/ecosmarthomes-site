@@ -126,6 +126,55 @@
       box-shadow: 0 10px 40px rgba(245, 158, 11, 0.2);
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/quote-comparator#app",
+      "name": "Irish Contractor Quote Comparator & Dispute Generator",
+      "url": "https://www.ecosmarthomes.ie/quote-comparator",
+      "description": "Compare retrofit quotes side by side on buffer tanks, NSAI SR50-2 radiator sizing, and Dec 2026 SEAI grant deductions, with a 1-tap WhatsApp negotiation script.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/quote-comparator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can a higher gross heat pump quote end up cheaper net?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A compliant quote claiming the full €14,500 house grant (€10,500 unit + €2,000 central heating + €2,000 boiler scrappage) and including oversized Type 22/33 radiators can cost less net than a cheaper gross quote claiming only €10,500."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What technical items should I verify in every Irish heat pump quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check for room-by-room NSAI SR50-2:2024 heat loss calculations at 55°C flow temperature, an external buffer tank/low-loss header to prevent short-cycling, and written confirmation of SEAI grant deduction."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -191,11 +240,11 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace;">QUOTE A (PASTE TEXT / LINE ITEMS):</label>
-            <textarea id="input-raw-quote-a" placeholder="Paste quote text or email lines (e.g. Heat pump €18,500, SEAI grant -€6,500, re-use existing radiators...)" style="width: 100%; height: 100px; background: #001711; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; padding: 10px; font-family: inherit; font-size: 0.85rem; box-sizing: border-box;"></textarea>
+            <textarea id="input-raw-quote-a" placeholder="Paste quote text or email lines (e.g. Heat pump €18,500, SEAI grant -€10,500, re-use existing radiators...)" style="width: 100%; height: 100px; background: #001711; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; padding: 10px; font-family: inherit; font-size: 0.85rem; box-sizing: border-box;"></textarea>
           </div>
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace;">QUOTE B (PASTE TEXT / LINE ITEMS):</label>
-            <textarea id="input-raw-quote-b" placeholder="Paste quote B text (e.g. 8.5kW Heat pump €22,000, 50L buffer tank included, NSAI Type 22 radiators €2,000, SEAI grant -€12,500...)" style="width: 100%; height: 100px; background: #001711; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; padding: 10px; font-family: inherit; font-size: 0.85rem; box-sizing: border-box;"></textarea>
+            <textarea id="input-raw-quote-b" placeholder="Paste quote B text (e.g. 8.5kW Heat pump €22,000, 50L buffer tank included, NSAI Type 22 radiators €2,000, SEAI grant -€14,500...)" style="width: 100%; height: 100px; background: #001711; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; padding: 10px; font-family: inherit; font-size: 0.85rem; box-sizing: border-box;"></textarea>
           </div>
         </div>
         <div style="text-align: right; margin-top: 12px;">
@@ -231,11 +280,11 @@
           </div>
           <div class="price-row">
             <span style="color: #94a3b8;">SEAI Grant Deducted:</span>
-            <strong id="card-a-grant" style="color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">-€6,500</strong>
+            <strong id="card-a-grant" style="color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">-€10,500</strong>
           </div>
           <div class="price-row" style="border-bottom: 2px solid rgba(255,255,255,0.2); padding: 12px 0;">
             <span style="font-size: 1rem; font-weight: 700; color: #ffffff;">True Net Out-of-Pocket:</span>
-            <strong id="card-a-net" style="font-size: 1.3rem; font-weight: 900; color: #fca5a5; font-family: 'IBM Plex Mono', monospace;">€13,300</strong>
+            <strong id="card-a-net" style="font-size: 1.3rem; font-weight: 900; color: #fca5a5; font-family: 'IBM Plex Mono', monospace;">€9,300</strong>
           </div>
 
           <div style="margin-top: 16px; font-size: 0.84rem; line-height: 1.5; color: #cbd5e1; flex: 1;">
@@ -263,11 +312,11 @@
           </div>
           <div class="price-row">
             <span style="color: #94a3b8;">SEAI Grant Deducted:</span>
-            <strong id="card-b-grant" style="color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">-€12,500</strong>
+            <strong id="card-b-grant" style="color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">-€14,500</strong>
           </div>
           <div class="price-row" style="border-bottom: 2px solid rgba(255,255,255,0.2); padding: 12px 0;">
             <span style="font-size: 1rem; font-weight: 700; color: #ffffff;">True Net Out-of-Pocket:</span>
-            <strong id="card-b-net" style="font-size: 1.3rem; font-weight: 900; color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">€9,900</strong>
+            <strong id="card-b-net" style="font-size: 1.3rem; font-weight: 900; color: #34f5c5; font-family: 'IBM Plex Mono', monospace;">€7,900</strong>
           </div>
 
           <div style="margin-top: 16px; font-size: 0.84rem; line-height: 1.5; color: #cbd5e1; flex: 1;">
@@ -346,12 +395,12 @@
                   <div style="font-size: 0.72rem; color: #94a3b8; font-weight: normal; margin-top: 2px;">2026 Statutory Scheme Matrix</div>
                 </td>
                 <td style="padding: 12px 8px; color: #fca5a5;">
-                  <strong style="color: #ef4444;">-€6,500 (Basic Standalone Only)</strong>
-                  <div style="font-size: 0.74rem; color: #cbd5e1; margin-top: 4px;">Contractor quietly absorbs €6,000 in radiator and renewable heat bonuses into inflated gross markup.</div>
+                  <strong style="color: #ef4444;">-€10,500 (Heat Pump Unit Only)</strong>
+                  <div style="font-size: 0.74rem; color: #cbd5e1; margin-top: 4px;">Omits €2,000 central heating upgrade grant and €2,000 boiler scrappage bonus (up to €4,000 left on the table).</div>
                 </td>
                 <td style="padding: 12px 8px; color: #6ee7b7;">
-                  <strong style="color: #34f5c5;">-€12,500 (Full Statutory Package)</strong>
-                  <div style="font-size: 0.74rem; color: #cbd5e1; margin-top: 4px;">Passes 100% of the €6.5k Heat Pump + €2k NSAI Rads + €4k Fossil Fuel Phaseout grant directly to homeowner.</div>
+                  <strong style="color: #34f5c5;">-€14,500 (Full Statutory House Package)</strong>
+                  <div style="font-size: 0.74rem; color: #cbd5e1; margin-top: 4px;">Passes 100% of €10,500 Heat Pump + €2,000 Central Heating + €2,000 Boiler Scrappage (€11,500 apartments) directly to homeowner.</div>
                 </td>
               </tr>
 
@@ -362,12 +411,12 @@
                   <div style="font-size: 0.72rem; color: #34f5c5; font-weight: normal; margin-top: 2px;">Real cost after all grants</div>
                 </td>
                 <td style="padding: 14px 8px; color: #fca5a5; font-size: 1.1rem; font-weight: 900; font-family: 'IBM Plex Mono', monospace;">
-                  €13,300 Net
+                  €9,300 Net
                   <div style="font-size: 0.72rem; color: #ef4444; font-weight: normal; font-family: sans-serif; margin-top: 2px;">⚠️ High Cost for Undersized Spec</div>
                 </td>
                 <td style="padding: 14px 8px; color: #34f5c5; font-size: 1.1rem; font-weight: 900; font-family: 'IBM Plex Mono', monospace;">
-                  €9,900 Net
-                  <div style="font-size: 0.72rem; color: #34f5c5; font-weight: 700; font-family: sans-serif; margin-top: 2px;">🏆 Saves You €3,400 Net + Superior Hardware</div>
+                  €7,900 Net
+                  <div style="font-size: 0.72rem; color: #34f5c5; font-weight: 700; font-family: sans-serif; margin-top: 2px;">🏆 Saves You €1,400 Net + Superior Hardware</div>
                 </td>
               </tr>
             </tbody>

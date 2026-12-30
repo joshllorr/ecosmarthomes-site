@@ -1,106 +1,97 @@
 {
   "name": "EcoSmartHomesAI",
-  "description": "Home energy retrofit advisory, BER analysis, SEAI grants, timelines, insights, and realtime BER guidance.",
+  "description": "Independent Irish home energy retrofit advisory covering Dec 2026 SEAI grants, simplified A0-G BER ratings, Solar PV/CEG, SBCI loans, Green Mortgages, and Budget 2027 carbon tax.",
   "tools": [
     {
-      "name": "GetRetrofitAdvice",
-      "description": "Returns retrofit upgrade recommendations based on home type, BER rating, and homeowner goals.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "homeType": { "type": "string", "description": "Detached, semi-detached, terrace, apartment, etc." },
-          "berRating": { "type": "string", "description": "Current BER rating (G–A)" },
-          "goals": { "type": "string", "description": "Comfort, savings, grants, deep retrofit" }
-        },
-        "required": ["homeType", "berRating"]
-      },
+      "name": "GetRetrofitRecommendations",
+      "description": "Fetches Dec 2026 fabric-first Irish retrofit upgrade recommendations in Markdown.",
+      "input_schema": { "type": "object", "properties": {} },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/retrofit-advice",
-        "method": "POST"
+        "endpoint": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+        "method": "GET"
       }
     },
     {
-      "name": "AnalyzeBER",
-      "description": "Returns BER insights, weak points, and upgrade pathways.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "berRating": { "type": "string", "description": "Current BER rating" },
-          "homeData": { "type": "string", "description": "Optional home details (age, insulation, heating system)" }
-        },
-        "required": ["berRating"]
-      },
+      "name": "GetBERAnalysis",
+      "description": "Fetches the simplified A0-G Irish BER scale (effective 24 May 2026) and progression routes in Markdown.",
+      "input_schema": { "type": "object", "properties": {} },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/ber-analysis",
-        "method": "POST"
+        "endpoint": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+        "method": "GET"
       }
     },
     {
       "name": "GetGrantGuidance",
-      "description": "Explains SEAI grant eligibility and optimal upgrade combinations.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "upgradePlan": { "type": "string", "description": "Planned upgrades (insulation, heat pump, solar PV)" },
-          "homeownerStatus": { "type": "string", "description": "Owner-occupied, landlord, tenant" }
-        },
-        "required": ["upgradePlan"]
-      },
+      "description": "Fetches Dec 2026 SEAI grant allocations, VAT rules, and SBCI loan terms in Markdown.",
+      "input_schema": { "type": "object", "properties": {} },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/grant-guidance",
-        "method": "POST"
+        "endpoint": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+        "method": "GET"
       }
     },
     {
-      "name": "GenerateTimeline",
-      "description": "Generates a personalized retrofit timeline from assessment to BER certification.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "upgradePlan": { "type": "string", "description": "Chosen upgrade path" },
-          "grantStatus": { "type": "string", "description": "Eligible, pending, approved, not eligible" }
-        },
-        "required": ["upgradePlan"]
-      },
+      "name": "GetJourneyTimeline",
+      "description": "Fetches the 5-phase Irish retrofit journey timeline in Markdown.",
+      "input_schema": { "type": "object", "properties": {} },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/journey-timeline",
-        "method": "POST"
+        "endpoint": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+        "method": "GET"
       }
     },
     {
       "name": "GetEnergyInsights",
-      "description": "Provides energy insights, upgrade impact projections, and efficiency recommendations.",
+      "description": "Fetches Dec 2026 CEG export rates, Smart EV tariffs, Green Mortgages, and Budget 2027 carbon tax KPIs in Markdown.",
+      "input_schema": { "type": "object", "properties": {} },
+      "metadata": {
+        "endpoint": "https://www.ecosmarthomes.ie/api/insights/dashboard.md",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "EstimateSolarPV",
+      "description": "Calculates Irish county-specific Solar PV generation, SEAI grant, and CEG export income.",
       "input_schema": {
         "type": "object",
         "properties": {
-          "homeData": { "type": "string", "description": "Home details (age, insulation, heating system)" },
-          "upgradePlan": { "type": "string", "description": "Planned or completed upgrades" }
-        },
-        "required": ["homeData"]
+          "county": { "type": "string" },
+          "panels": { "type": "integer" },
+          "hasBattery": { "type": "boolean" },
+          "orientation": { "type": "string" }
+        }
       },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/insights",
+        "endpoint": "https://www.ecosmarthomes.ie/api/solar-estimate",
         "method": "POST"
       }
     },
     {
-      "name": "RealtimeBERAdvice",
-      "description": "Provides instant BER advisory and upgrade decision support based on natural language queries.",
+      "name": "SearchGuides",
+      "description": "Searches EcoSmartHomes independent retrofit guides.",
       "input_schema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string", "description": "Natural language question from the user" }
-        },
-        "required": ["query"]
+          "q": { "type": "string" }
+        }
       },
       "metadata": {
-        "endpoint": "https://www.ecosmarthomes.ie/api/ai/realtime-ber",
-        "method": "POST"
+        "endpoint": "https://www.ecosmarthomes.ie/api/articles-search",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "GetGuidesFeed",
+      "description": "Lists paginated EcoSmartHomes independent retrofit guides.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "pageSize": { "type": "integer" }
+        }
+      },
+      "metadata": {
+        "endpoint": "https://www.ecosmarthomes.ie/api/articles-feed",
+        "method": "GET"
       }
     }
-  ],
-  "rules": {
-    "never_call_dev_endpoints": true,
-    "fallback_behavior": "If intent is unclear, ask one clarifying question before selecting a tool."
-  }
+  ]
 }

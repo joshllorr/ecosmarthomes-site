@@ -1,0 +1,43 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "serverInfo": {
+    "name": "EcoSmartHomes MCP Server",
+    "version": "2.1.0",
+    "description": "Model Context Protocol metadata card for Irish Home Energy Retrofits, simplified A0-G BER Ratings & Dec 2026 SEAI Grants",
+    "vendor": "EcoSmartHomes Ireland",
+    "homepage": "https://www.ecosmarthomes.ie/"
+  },
+  "transport": {
+    "type": "https",
+    "endpoint": "https://www.ecosmarthomes.ie/ai/openapi.json",
+    "manifest": "https://www.ecosmarthomes.ie/ai/manifest.json"
+  },
+  "capabilities": {
+    "tools": {
+      "count": 3,
+      "list": [
+        "estimate_solar_pv",
+        "search_guides",
+        "get_guides_feed"
+      ]
+    },
+    "resources": {
+      "count": 5,
+      "list": [
+        "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+        "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+        "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+        "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+        "https://www.ecosmarthomes.ie/api/insights/dashboard.md"
+      ]
+    },
+    "prompts": {
+      "count": 0,
+      "list": []
+    }
+  },
+  "authentication": {
+    "type": "none",
+    "discovery": "https://www.ecosmarthomes.ie/.well-known/oauth-authorization-server"
+  }
+}

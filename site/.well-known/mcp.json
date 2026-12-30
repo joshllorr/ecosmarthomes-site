@@ -1,12 +1,13 @@
 {
   "mcp_version": "1.0",
   "name": "EcoSmartHomes MCP Server",
-  "description": "Model Context Protocol interface for EcoSmartHomes Irish Retrofit Advisory",
-  "endpoint": "https://ecosmarthomes.ie/api/mcp/manifest.json",
+  "description": "Model Context Protocol metadata interface for EcoSmartHomes Irish Retrofit Advisory",
+  "server_card": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
+  "endpoint": "https://www.ecosmarthomes.ie/ai/manifest.json",
   "protocol": "https",
   "capabilities": {
     "tools": true,
-    "prompts": true,
+    "prompts": false,
     "resources": true
   }
 }

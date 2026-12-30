@@ -214,7 +214,7 @@
   "endpoints": {
     "agent_skills_page": "https://www.ecosmarthomes.ie/agent-skills",
     "openapi_spec": "https://www.ecosmarthomes.ie/ai/openapi.json",
-    "mcp_manifest": "https://www.ecosmarthomes.ie/api/mcp/manifest.json",
+    "mcp_server_card": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
     "markdown_recommendations": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md"
   }
 }</code></pre>
@@ -223,30 +223,37 @@
         <!-- Tab 2: robots.txt -->
         <div id="tab-robots" class="tab-pane" style="display:none;">
 <pre><code id="code-tab-robots">User-agent: *
-Allow: /
-Disallow: /scratch/
-Disallow: /ai/manifest.json
-Disallow: /api/
-Disallow: /schema/
-Disallow: /data/
-Disallow: /.well-known/
-
-User-agent: ai
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Allow: /ai/manifest.json
+Allow: /ai/openapi.json
+Allow: /api/articles-feed
+Allow: /api/articles-search
+Allow: /api/articles-semantic
+Allow: /api/upgrades/recommendations.md
+Allow: /api/ber/analysis.md
+Allow: /api/grants/guidance.md
+Allow: /api/journey/timeline.md
+Allow: /api/insights/dashboard.md
+Disallow: /api/
+Disallow: /admin-portal
+Disallow: /claim-lead
+Disallow: /checkout
+Disallow: /dashboard
+Disallow: /site/
+Disallow: /scratch-test
+Disallow: /restored_index
 
-Sitemap: https://www.ecosmarthomes.ie/sitemap.xml
-AI-Manifest: https://www.ecosmarthomes.ie/ai/manifest.json
-MCP-Manifest: https://www.ecosmarthomes.ie/api/mcp/manifest.json
-Agent-Skills: https://www.ecosmarthomes.ie/agent-skills</code></pre>
+Sitemap: https://www.ecosmarthomes.ie/sitemap.xml</code></pre>
         </div>
 
         <!-- Tab 3: MCP Manifest -->
@@ -278,48 +285,36 @@ Agent-Skills: https://www.ecosmarthomes.ie/agent-skills</code></pre>
         <div id="tab-markdown" class="tab-pane" style="display:none;">
 <pre><code id="code-tab-markdown">---
 title: "EcoSmartHomes - Home Energy Upgrade Recommendations"
-version: "1.0.0"
-date: "2026-08-03"
-domain: "ecosmarthomes.ie"
+version: "2.1.0"
+date: "2026-12-30"
+domain: "www.ecosmarthomes.ie"
 format: "markdown/structured-agent-data"
 ---
 
-# EcoSmartHomes: Home Energy Retrofit Recommendations
+# EcoSmartHomes: Home Energy Retrofit Recommendations (Dec 2026)
 
 ## 1. Prioritised Upgrade Matrix (Fabric First Approach)
 
-| Step | Upgrade Category | Typical Target U-Value | Primary Benefit | Max SEAI Grant |
+| Step | Upgrade Category | Eligibility &amp; VAT | Primary Benefit | SEAI Grant (Dec 2026) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Attic Insulation | ≤ 0.16 W/m²K | Eliminates top-floor thermal leakage | €1,500 |
-| 2 | Cavity Wall Pumping | ≤ 0.27 W/m²K | Low-disruption wall heat retention | €1,700 |
-| 3 | External Wall Insulation | ≤ 0.18 W/m²K | High thermal mass enclosure | €8,000 |
-| 4 | Triple Glazing | ≤ 0.8 W/m²K | Eliminates draughts & acoustic noise | One-Stop-Shop |
-| 5 | Air-to-Water Heat Pump | COP ≥ 4.0 | Replaces fossil oil/gas boilers | Up to €14,500 (€12,500 base + €2,000 scrappage) |
-| 6 | Solar PV & Battery System | 4kWp + 5kWh | Direct micro-generation offset | €1,800 |</code></pre>
+| 1 | Attic Insulation (300mm) | Pre-2011 · 13.5% VAT | Eliminates top-floor thermal leakage | €1,100 apt / €1,400 mid-terrace / €1,500 semi-D / €2,000 detached std (€1,400–€2,500 enhanced) |
+| 2 | Cavity Wall Insulation | Pre-2011 · 13.5% VAT | Low-disruption wall heat retention | €700–€1,800 (enhanced welfare) |
+| 3 | Internal / External Wall Insulation | Pre-2011 · 13.5% VAT | Thermal envelope upgrade (second wall rule) | Internal €1,500–€4,500 / External €3,000–€8,000 |
+| 4 | Air-to-Water Heat Pump | Pre-2021 · 0% VAT · HLI ≤ 2.0 (2.0–2.3 exemption) | Replaces fossil oil/gas boilers | Up to €14,500 houses (€12,500 base + €2,000 scrappage) / €11,500 apts |
+| 5 | Solar PV &amp; Battery (Oct 2026) | Pre-2025 · 0% bundled / 23% standalone battery | Micro-generation &amp; CEG (17.16c–19.50c/kWh) | €1,800 PV + €600 battery = €2,400 std (up to €9,000 welfare/RAS) |
+| 6 | One-Stop-Shop / Warmer Homes | Fixed per-measure upfront deduction | Whole-house deep retrofit | No single €35k/€50k cap; Warmer Homes 100% funded (E/F/G prioritised) |</code></pre>
         </div>
 
         <!-- Tab 5: Worker Script -->
         <div id="tab-worker" class="tab-pane" style="display:none;">
-<pre><code id="code-tab-worker">// Cloudflare Worker for AI Agent OAuth & MCP Hooks
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const corsHeaders = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
-    };
-
-    if (url.pathname === "/api/oauth/token" && request.method === "POST") {
-      return new Response(JSON.stringify({
-        access_token: "esh_agent_live_" + Math.random().toString(36).substring(2),
-        token_type: "Bearer",
-        expires_in: 86400,
-        mcp_manifest: "https://www.ecosmarthomes.ie/api/mcp/manifest.json"
-      }), { headers: { "Content-Type": "application/json", ...corsHeaders } });
-    }
-    return fetch(request);
-  }
-};</code></pre>
+<pre><code id="code-tab-worker">// Public Advisory & Discovery Reference (Static Vercel Host)
+// No live OAuth token endpoint is exposed; all advisory specs are public-read.
+// Discovery metadata:
+// - https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json
+// - https://www.ecosmarthomes.ie/.well-known/oauth-authorization-server
+// - https://www.ecosmarthomes.ie/.well-known/oauth-protected-resource
+// - https://www.ecosmarthomes.ie/ai/manifest.json
+// - https://www.ecosmarthomes.ie/ai/openapi.json</code></pre>
         </div>
 
       </div>

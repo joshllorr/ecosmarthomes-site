@@ -1,74 +1,93 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "EcoSmartHomes",
-  "version": "1.0.0",
-  "description": "Premium Home Energy Retrofit Advisory in Ireland",
+  "version": "2.1.0",
+  "updated": "2026-12-30",
+  "description": "100% independent, conflict-free home energy retrofit advisory across all 32 counties in Ireland (Dec 2026 SEAI Framework, Budget 2027, simplified A0-G BER scale).",
   "legal_entity": "EcoSmartHomes Ireland",
-  "homepage": "https://ecosmarthomes.ie",
-  "contact": "https://ecosmarthomes.ie/#contact",
+  "homepage": "https://www.ecosmarthomes.ie/",
+  "contact": "https://www.ecosmarthomes.ie/support/contact",
+  "contact_email": "hello@ecosmarthomes.ie",
   "skills": [
     "retrofit-advisory",
     "BER-analysis",
     "grant-guidance",
     "journey-timeline",
-    "upgrade-recommendations",
     "insights-dashboard"
   ],
   "capabilities": {
     "markdown_responses": true,
     "mcp_support": true,
-    "oauth_skills": true,
+    "oauth_metadata": true,
     "dns_aid_discovery": true,
-    "realtime_ber_advisor": true,
+    "llms_txt": true,
+    "llms_full_txt": true,
     "structured_data_negotiation": true
   },
   "endpoints": {
-    "agent_skills_page": "https://ecosmarthomes.ie/agent-skills.html",
-    "openapi_spec": "https://ecosmarthomes.ie/ai/openapi.json",
-    "ai_plugin": "https://ecosmarthomes.ie/.well-known/ai-plugin.json",
-    "mcp_manifest": "https://ecosmarthomes.ie/api/mcp/manifest.json",
-    "dns_aid_json": "https://ecosmarthomes.ie/.well-known/dns-aid.json",
-    "oauth_metadata": "https://ecosmarthomes.ie/api/oauth/metadata.json",
+    "agent_skills_page": "https://www.ecosmarthomes.ie/agent-skills",
+    "agent_skills_index": "https://www.ecosmarthomes.ie/.well-known/agent-skills/index.json",
+    "llms_txt": "https://www.ecosmarthomes.ie/llms.txt",
+    "llms_full_txt": "https://www.ecosmarthomes.ie/llms-full.txt",
+    "openapi_spec": "https://www.ecosmarthomes.ie/ai/openapi.json",
+    "ai_plugin": "https://www.ecosmarthomes.ie/.well-known/ai-plugin.json",
+    "api_catalog": "https://www.ecosmarthomes.ie/.well-known/api-catalog",
+    "mcp_server_card": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
+    "mcp_well_known": "https://www.ecosmarthomes.ie/.well-known/mcp.json",
+    "dns_aid_json": "https://www.ecosmarthomes.ie/.well-known/dns-aid.json",
+    "oauth_authorization_server": "https://www.ecosmarthomes.ie/.well-known/oauth-authorization-server",
+    "oauth_protected_resource": "https://www.ecosmarthomes.ie/.well-known/oauth-protected-resource",
+    "openid_configuration": "https://www.ecosmarthomes.ie/.well-known/openid-configuration",
+    "solar_estimate_api": "https://www.ecosmarthomes.ie/api/solar-estimate",
+    "articles_feed_api": "https://www.ecosmarthomes.ie/api/articles-feed",
+    "articles_search_api": "https://www.ecosmarthomes.ie/api/articles-search",
+    "health_check": "https://www.ecosmarthomes.ie/api/health.json",
     "markdown_endpoints": {
-      "upgrade_recommendations": "https://ecosmarthomes.ie/api/upgrades/recommendations.md",
-      "ber_analysis": "https://ecosmarthomes.ie/api/ber/analysis.md",
-      "grant_guidance": "https://ecosmarthomes.ie/api/grants/guidance.md",
-      "journey_timeline": "https://ecosmarthomes.ie/api/journey/timeline.md",
-      "insights_dashboard": "https://ecosmarthomes.ie/api/insights/dashboard.md"
+      "upgrade_recommendations": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+      "ber_analysis": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+      "grant_guidance": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+      "journey_timeline": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+      "insights_dashboard": "https://www.ecosmarthomes.ie/api/insights/dashboard.md"
     }
   },
   "authentication": {
+    "public_read_access": true,
     "type": "oauth2",
-    "authorization_server": "https://ecosmarthomes.ie/api/oauth/metadata.json",
+    "authorization_server": "https://www.ecosmarthomes.ie/.well-known/oauth-authorization-server",
+    "protected_resource_metadata": "https://www.ecosmarthomes.ie/.well-known/oauth-protected-resource",
     "supported_scopes": [
       "read:retrofit_plans",
       "read:ber_analysis",
       "read:grant_guidance",
-      "execute:skills"
+      "read:insights"
     ]
   },
   "mcp": {
     "protocol_version": "2024-11-05",
+    "server_card": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
     "server_info": {
       "name": "ecosmarthomes-mcp-server",
-      "version": "1.0.0"
+      "version": "2.1.0"
     },
+    "resources": [
+      "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+      "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+      "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+      "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+      "https://www.ecosmarthomes.ie/api/insights/dashboard.md"
+    ],
     "tools": [
       {
-        "name": "get_ber_analysis",
-        "description": "Calculates expected BER band improvement and primary energy savings for home retrofit options."
+        "name": "estimate_solar_pv",
+        "description": "Calculates Irish county-specific Solar PV generation, SEAI grant (€1,800 PV + €600 battery), and CEG export income."
       },
       {
-        "name": "get_retrofit_recommendations",
-        "description": "Returns prioritized energy efficiency upgrade options based on house age, wall construction, and heat loss index."
+        "name": "search_guides",
+        "description": "Searches EcoSmartHomes independent retrofit guides and SEAI grant documentation."
       },
       {
-        "name": "calculate_seai_grants",
-        "description": "Computes exact SEAI grant entitlements, heat pump readiness bonuses, and net out-of-pocket costs for Irish homeowners."
-      },
-      {
-        "name": "get_journey_timeline",
-        "description": "Provides step-by-step guidance timeline from initial assessment to grant payout."
+        "name": "get_guides_feed",
+        "description": "Lists paginated EcoSmartHomes independent energy retrofit guides."
       }
     ]
   }

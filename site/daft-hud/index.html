@@ -115,6 +115,55 @@
       position: relative;
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/daft-hud#app",
+      "name": "Daft.ie & MyHome.ie EcoSmart HUD Bookmarklet",
+      "url": "https://www.ecosmarthomes.ie/daft-hud",
+      "description": "Browser bookmarklet overlay displaying estimated SEAI grants (heat pump up to €14,500), carbon tax exposure, and green mortgage savings directly on Irish property listings.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/daft-hud#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the EcoSmart HUD bookmarklet modify my Daft.ie or MyHome.ie account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It runs client-side in your browser only when you click the bookmarklet, reading publicly visible listing details to display estimated SEAI grants and green mortgage impact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the grant figures aligned with Dec 2026 SEAI rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—including up to €14,500 heat pump (€12,500 + €2,000 boiler scrappage; €11,500 apts), €3,000–€8,000 external wall wrap, €1,100–€2,500 attic, and €1,800 Solar PV + €600 battery."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 

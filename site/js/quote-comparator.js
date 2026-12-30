@@ -13,7 +13,7 @@
       quoteA: {
         contractor: 'FastHeat Retrofits Ltd',
         grossPrice: 19800,
-        grantDeducted: 6500,
+        grantDeducted: 10500,
         hpModel: '8kW Air-to-Water Heat Pump',
         bufferTank: 'Not Listed / Int. Bypass only',
         bufferTankOk: false,
@@ -25,14 +25,14 @@
       quoteB: {
         contractor: 'EcoPro Engineering Services',
         grossPrice: 22400,
-        grantDeducted: 12500, // Includes HP (€6.5k) + NSAI rads (€2k) + Renewable Heat bonus (€4k)
+        grantDeducted: 14500, // Includes HP unit (€10.5k) + central heating (€2k) + boiler scrappage (€2k); €11.5k apts
         hpModel: '8.5kW Split Heat Pump (SCOP 4.85)',
         bufferTank: '50L External Low-Loss Header & Volumizer Included',
         bufferTankOk: true,
         rads: '8x Type 22 High-Output Radiators (NSAI SR50 ΔT30 Sized)',
         radsOk: true,
         warranty: '7 Years Parts & Labour (SEAI Certified)',
-        complianceNotes: '✅ Recommended: 100% compliant with NSAI SR50-2:2024. Full €12,500 system grant package applied. Guaranteed 55°C design flow temp with zero short-cycling risk.'
+        complianceNotes: '✅ Recommended: 100% compliant with NSAI SR50-2:2024. Full €14,500 house grant package applied (€12,500 base + €2,000 boiler scrappage). Guaranteed 55°C design flow temp with zero short-cycling risk.'
       }
     },
     'cork-detached': {
@@ -40,19 +40,19 @@
       quoteA: {
         contractor: 'Southern Thermal Solutions',
         grossPrice: 27500,
-        grantDeducted: 6500,
+        grantDeducted: 10500,
         hpModel: '12kW Monobloc Heat Pump',
         bufferTank: 'Standard 20L in-line cylinder',
         bufferTankOk: false,
         rads: '12x Mixed Type 11/21 rads (Survey Pending)',
         radsOk: false,
         warranty: '3 Years Standard',
-        complianceNotes: '⚠️ Incomplete Spec: Missing NSAI room-by-room heat loss calculations. Only standard €6.5k single measure claimed, omitting €6k in available radiator & fossil fuel phaseout bonuses.'
+        complianceNotes: '⚠️ Incomplete Spec: Missing NSAI room-by-room heat loss calculations. Only €10.5k heat pump unit claimed, omitting €2k central heating + €2k boiler scrappage bonus.'
       },
       quoteB: {
         contractor: 'Munster Green Retrofits & Solar',
         grossPrice: 31000,
-        grantDeducted: 16500, // HP bundle €12.5k + Solar PV €1.8k + Controls €2.2k
+        grantDeducted: 18500, // HP bundle €14.5k (incl. scrappage) + Solar PV €1.8k + Battery €600 + controls/attic
         hpModel: '11.2kW High-COP Inverter Heat Pump + 4.2kWp Solar PV',
         bufferTank: '100L Buffer Tank + Magnetic Filtration System',
         bufferTankOk: true,
@@ -67,7 +67,7 @@
       quoteA: {
         contractor: 'Atlantic Green Energy',
         grossPrice: 24900,
-        grantDeducted: 6500,
+        grantDeducted: 10500,
         hpModel: '10kW Air-to-Water Unit',
         bufferTank: 'Internal Volumizer',
         bufferTankOk: false,
@@ -79,14 +79,14 @@
       quoteB: {
         contractor: 'Connacht EcoEnergy Ltd',
         grossPrice: 19500,
-        grantDeducted: 12500,
+        grantDeducted: 14500,
         hpModel: '9kW Air-to-Water Heat Pump (A+++)',
         bufferTank: '60L Buffer Vessel & Micro-bubble Deaerator',
         bufferTankOk: true,
         rads: '10x NSAI SR50-2:2024 Certified Low-Flow Rads',
         radsOk: true,
         warranty: '7 Years Comprehensive',
-        complianceNotes: '✅ Recommended: Fair itemized pricing with full €12,500 SEAI grant stack applied. Lowest net out-of-pocket cost.'
+        complianceNotes: '✅ Recommended: Fair itemized pricing with full €14,500 SEAI house grant stack applied (€12,500 base + €2,000 boiler scrappage). Lowest net out-of-pocket cost.'
       }
     }
   };
@@ -161,7 +161,7 @@
           🏆 Engineer's Verdict: ${qB.contractor} (Quote B) Saves You €${diff.toLocaleString()} Net + Protects Equipment Longevity
         </div>
         <div style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.4;">
-          Quote A omits statutory NSAI SR50-2 low-temperature radiator sizing and dedicated buffer tank filtration. Quote B applies the full 2026 statutory €12,500 grant package and guarantees 55°C flow design.
+          Quote A omits statutory NSAI SR50-2 low-temperature radiator sizing and dedicated buffer tank filtration. Quote B applies the full Dec 2026 statutory €14,500 house grant package (€12,500 base + €2,000 boiler scrappage) and guarantees 55°C flow design.
         </div>
       `;
     }
@@ -174,7 +174,7 @@
   }
 
   function generateDisputeScript(qA, qB) {
-    const message = `Hi ${qA.contractor},\n\nThank you for providing your retrofit quote (€${qA.grossPrice.toLocaleString()} gross / €${(qA.grossPrice - qA.grantDeducted).toLocaleString()} net). We had our quote specifications independently reviewed against the 2026 Irish Building Regulations and NSAI SR50-2:2024 standards via EcoSmartHomes.\n\nOur independent engineer flagged the following points for clarification:\n1. 🛢️ Buffer Tank & Volumizer: The quote does not specify an external dedicated buffer vessel / low-loss header to prevent short-cycling.\n2. 📐 NSAI SR50-2 Radiator Delta-T: Existing radiators are listed without ΔT30 room-by-room heat loss calculations for 55°C flow temp.\n3. 💶 Grant Deduction: You have listed €${qA.grantDeducted.toLocaleString()} in SEAI grants, whereas under the 2026 scheme, a heat pump + radiator + fossil fuel replacement package qualifies for up to €12,500.\n\nCould you please provide an itemized revision addressing the NSAI SR50-2 radiator schedule, buffer vessel inclusion, and updated grant deduction?\n\nKind regards,\n[Your Name]`;
+    const message = `Hi ${qA.contractor},\n\nThank you for providing your retrofit quote (€${qA.grossPrice.toLocaleString()} gross / €${(qA.grossPrice - qA.grantDeducted).toLocaleString()} net). We had our quote specifications independently reviewed against the 2026 Irish Building Regulations and NSAI SR50-2:2024 standards via EcoSmartHomes.\n\nOur independent engineer flagged the following points for clarification:\n1. 🛢️ Buffer Tank & Volumizer: The quote does not specify an external dedicated buffer vessel / low-loss header to prevent short-cycling.\n2. 📐 NSAI SR50-2 Radiator Delta-T: Existing radiators are listed without ΔT30 room-by-room heat loss calculations for 55°C flow temp.\n3. 💶 Grant Deduction: You have listed €${qA.grantDeducted.toLocaleString()} in SEAI grants, whereas under the Dec 2026 scheme, a qualifying house heat pump + central heating + boiler scrappage package qualifies for up to €14,500 (€11,500 apartments).\n\nCould you please provide an itemized revision addressing the NSAI SR50-2 radiator schedule, buffer vessel inclusion, and updated grant deduction?\n\nKind regards,\n[Your Name]`;
 
     const txtBox = document.getElementById('whatsapp-dispute-text');
     if (txtBox) txtBox.value = message;
@@ -221,8 +221,8 @@
 
       const hasBuffer = /buffer|volumizer|low[- ]loss|header|50l|100l/i.test(txt);
       const hasRads = /nsai|sr50|type 22|type 33|rad upgrade|radiator upgrade|oversiz/i.test(txt);
-      const hasFullGrant = /12,?500|grant stack|renewable heat/i.test(txt);
-      const grant = hasFullGrant ? 12500 : 6500;
+      const hasFullGrant = /14,?500|12,?500|grant stack|scrappage|renewable heat/i.test(txt);
+      const grant = /14,?500|scrappage/i.test(txt) ? 14500 : (hasFullGrant ? 12500 : 10500);
 
       return {
         contractor: defaultName,

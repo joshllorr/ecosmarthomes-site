@@ -216,6 +216,7 @@
     }
   </style>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg" />
 </head>
 
 <body>
@@ -311,12 +312,14 @@
             <button type="button" class="tier-pill-btn" id="pill-masterplan" onclick="switchTier('masterplan')">🧭 Masterplan<br><strong style="color:#f59e0b;">€299</strong></button>
             <button type="button" class="tier-pill-btn" id="pill-tender" onclick="switchTier('tender')">📐 Tender Pack<br><strong style="color:#f59e0b;">€199</strong></button>
             <button type="button" class="tier-pill-btn" id="pill-installer" onclick="switchTier('installer')">📦 Digital Pack<br><strong style="color:#f59e0b;">€49</strong></button>
+            <button type="button" class="tier-pill-btn" id="pill-vendor-proof" style="display: none; grid-column: 1 / -1;" onclick="switchTier('vendor-proof')">⭐ Vendor Proof Pack (Estate Agent Survey &amp; Dossier) · <strong style="color:#f59e0b;">€149</strong></button>
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px;">
             <div>
               <h2 id="order-package-name" style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #fff;">Home Energy Survey</h2>
               <div id="order-package-sub" style="font-size: 0.8rem; color: #94a3b8;">Full On-Site Engineering Assessment</div>
+              <div id="agent-prefill-summary" style="display: none; margin-top: 6px; font-size: 0.75rem; color: #34f5c5; font-family: 'IBM Plex Mono', monospace;"></div>
             </div>
             <div style="text-align: right;">
               <div id="order-price-display" style="font-size: 1.8rem; font-weight: 900; color: #f59e0b; font-family: 'IBM Plex Mono', monospace;">€149.00</div>
@@ -483,10 +486,25 @@
           '<strong>Clean Export Guarantee (CEG) Income:</strong> ~18.5c–19.5c/kWh grid export model.',
           '<strong>Battery Day/Night Arbitrage:</strong> Payback period and annual electricity bill savings.'
         ]
+      },
+      'vendor-proof': {
+        title: 'Order Certified Vendor Proof Pack',
+        desc: 'Defend asking prices, cut sale-agreed renegotiations, and hand buyers & brokers an independent SEAI grant and equity dossier in 48 hours.',
+        orderName: 'Vendor Proof Pack',
+        sub: 'Estate Agent On-Site Survey & Branded Dossier',
+        priceStr: '€149.00',
+        btnText: '⭐ Pay €149 & Book Vendor Proof Pack →',
+        deliverables: [
+          '<strong>32-County On-Site Engineering & HLI Check:</strong> Physical assessment verifying fabric condition, glazing, and SR50-2 heat pump readiness.',
+          '<strong>Certified SEAI Per-Measure Grant Schedule:</strong> Itemized breakdown of eligible grants (up to €35,000+ stacked) and net upgrade cost.',
+          '<strong>Buyer Price-Chipping Defense & Broker Brief:</strong> Independent rebuttal pack plus BER A/B Green Mortgage rate & stress-test summary.',
+          '<strong>Branded Vendor Grant & Equity Dossier (PDF):</strong> Listing-ready document for Daft.ie, viewings, and mortgage brokers (48h turnaround).'
+        ]
       }
     };
 
     let currentTier = 'survey';
+    let agentMeta = { ber: '', asking: '', agency: '' };
 
     function switchTier(tierKey) {
       if (!TIERS[tierKey]) tierKey = 'survey';
@@ -509,24 +527,46 @@
       `).join('');
 
       document.querySelectorAll('.tier-pill-btn').forEach(btn => btn.classList.remove('active'));
+      const vendorPill = document.getElementById('pill-vendor-proof');
+      if (vendorPill && tierKey === 'vendor-proof') {
+        vendorPill.style.display = 'block';
+      }
       const activePill = document.getElementById(`pill-${tierKey}`);
       if (activePill) activePill.classList.add('active');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
-      const urlTier = params.get('tier');
+      const urlTier = (params.get('tier') || '').trim();
       if (urlTier && TIERS[urlTier]) {
         switchTier(urlTier);
       } else {
         switchTier('survey');
       }
 
-      const prefillTown = params.get('town');
-      const prefillCounty = params.get('county');
+      const prefillEircode = (params.get('eircode') || '').trim();
+      const prefillTown = (params.get('town') || '').trim();
+      const prefillCounty = (params.get('county') || '').trim();
       const eircodeField = document.getElementById('cust-eircode');
-      if (eircodeField && (prefillTown || prefillCounty)) {
-        eircodeField.value = [prefillTown, prefillCounty].filter(Boolean).join(', ');
+      const fallbackLocation = [prefillTown, prefillCounty].filter(Boolean).join(', ');
+      if (eircodeField && (prefillEircode || fallbackLocation)) {
+        eircodeField.value = prefillEircode || fallbackLocation;
+      }
+
+      agentMeta.ber = (params.get('ber') || '').trim();
+      agentMeta.asking = (params.get('asking') || '').trim();
+      agentMeta.agency = (params.get('agency') || '').trim();
+
+      const summaryEl = document.getElementById('agent-prefill-summary');
+      if (summaryEl) {
+        const parts = [];
+        if (agentMeta.ber) parts.push(`BER ${agentMeta.ber}`);
+        if (agentMeta.asking) parts.push(`Asking ${agentMeta.asking}`);
+        if (agentMeta.agency) parts.push(agentMeta.agency);
+        if (parts.length > 0) {
+          summaryEl.textContent = parts.join(' · ');
+          summaryEl.style.display = 'block';
+        }
       }
     });
 
@@ -539,18 +579,28 @@
       btn.innerHTML = '<span>⏳ Initializing Secure Stripe Checkout...</span>';
       msg.style.display = 'none';
 
+      const customerData = {
+        full_name: document.getElementById('cust-name').value.trim(),
+        email: document.getElementById('cust-email').value.trim(),
+        phone_number: document.getElementById('cust-phone').value.trim(),
+        county: document.getElementById('cust-eircode').value.trim()
+      };
+      if (agentMeta.agency) {
+        customerData.agency_name = agentMeta.agency;
+      }
+
+      const propertyProfile = {
+        archetype: document.getElementById('cust-archetype').value,
+        ber_start: agentMeta.ber || 'D1'
+      };
+      if (agentMeta.asking) {
+        propertyProfile.asking_price = agentMeta.asking;
+      }
+
       const payload = {
         tier: currentTier,
-        customer: {
-          full_name: document.getElementById('cust-name').value.trim(),
-          email: document.getElementById('cust-email').value.trim(),
-          phone_number: document.getElementById('cust-phone').value.trim(),
-          county: document.getElementById('cust-eircode').value.trim()
-        },
-        property_profile: {
-          archetype: document.getElementById('cust-archetype').value,
-          ber_start: 'D1'
-        },
+        customer: customerData,
+        property_profile: propertyProfile,
         financials: {
           annual_heating_bill: 3500,
           estimated_savings: 2850,

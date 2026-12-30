@@ -268,6 +268,55 @@
     .ber-A { background: #10b981; color: #fff; }
     .ber-A0 { background: #34f5c5; color: #001711; }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ecosmarthomes.ie/digital-twin#app",
+      "name": "Irish Home Digital Twin & Retrofit Simulator",
+      "url": "https://www.ecosmarthomes.ie/digital-twin",
+      "description": "Interactive cross-section simulator showing simplified 8-band BER jumps (A0–G), stacked Dec 2026 SEAI grants, EV night-rate charging, and bill savings.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "EcoSmartHomes Ireland",
+        "url": "https://www.ecosmarthomes.ie/",
+        "logo": "https://www.ecosmarthomes.ie/imgs/og-ecosmarthomes.png"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ecosmarthomes.ie/digital-twin#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the May 2026 simplified BER scale work in this simulator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On 24 May 2026, SEAI consolidated 15 legacy bands into 8 categories: A0 (zero fossil fuels), A, B, C, D, E, F, and G. Existing 10-year A1–G certificates remain valid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can SEAI grants be stacked with no €35,000 cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dec 2026 SEAI per-measure grants stack individually with no single €35k or €50k headline cap—for example up to €14,500 heat pump (€12,500 + €2,000 scrappage), up to €8,000 external wall wrap, €1,100–€2,500 attic, and €1,800 PV + €600 battery."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -416,7 +465,7 @@
           <g id="svgEvWallbox" style="opacity: 0.25; transition: all 0.4s ease; cursor: pointer;" onclick="window.toggleMeasure('ev')">
             <rect x="40" y="330" width="22" height="35" rx="3" fill="#00241b" stroke="#38bdf8" stroke-width="2"/>
             <circle cx="51" cy="342" r="5" fill="#38bdf8"/>
-            <text x="36" y="376" fill="#38bdf8" font-size="8" font-weight="900" font-family="monospace">⚡ EV 7c</text>
+            <text x="36" y="376" fill="#38bdf8" font-size="8" font-weight="900" font-family="monospace">⚡ EV ~8.9c+</text>
           </g>
 
           <!-- Energy Wave Animations (Hidden by default) -->
@@ -515,7 +564,7 @@
           <span style="font-size: 1.8rem;">🔋</span>
           <div>
             <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem;">Smart EV Charger (Night Arbitrage)</div>
-            <div style="font-size: 0.75rem; color: #38bdf8;">+€300 Grant · 7c/kWh Super-Off-Peak Rate</div>
+            <div style="font-size: 0.75rem; color: #38bdf8;">+€300 Grant · ~8.9c–13.3c/kWh Night-Boost Rate</div>
           </div>
         </div>
         <div class="switch-pill"></div>
@@ -748,7 +797,7 @@
         if (state.hp) selected.push('Heat Pump & NSAI SR50 Radiators');
         if (state.insulation) selected.push('External Wall Wrap (EWI) & Attic');
         if (state.windows) selected.push('Triple Glazed Windows');
-        if (state.ev) selected.push('Smart EV Charger (7c Night Rate)');
+        if (state.ev) selected.push('Smart EV Charger (~8.9c–13.3c/kWh Night Rate)');
 
         const grantCash = document.getElementById('hudGrantCash')?.innerText || '€2,400';
         const bill = document.getElementById('hudAnnualBill')?.innerText || '€3,600/yr';

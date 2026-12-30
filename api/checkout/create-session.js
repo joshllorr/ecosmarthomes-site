@@ -12,6 +12,7 @@ const TIER_PRICES = {
   'ber-report': { name: 'BER Upgrade Simulator Report (Digital)', amount: 2900, desc: 'Instant 8-band BER uplift simulation, property equity surge & green mortgage savings.' },
   'solar-report': { name: 'Solar PV + Battery Yield Report (Digital)', amount: 2900, desc: 'Instant regional solar yield, CEG ~18.5c–19.5c/kWh export income & battery ROI timeline.' },
   'estate-agent': { name: 'Estate Agent Energy Pack', amount: 9900, desc: 'Listing-ready marketing summary and buyer upgrade roadmap.' },
+  'vendor-proof': { name: 'Vendor Proof Pack (Estate Agent On-Site Survey & Dossier)', amount: 14900, desc: 'Full 32-county on-site inspection, HLI/SR50-2 check, SEAI grant schedule & branded Buyer/Broker PDF Dossier.' },
   'developer-audit': { name: 'Developer Pre-Retrofit Audit', amount: 49900, desc: 'Full building engineering audit and NZEB Part L zero-emission roadmap.' }
 };
 
@@ -55,6 +56,10 @@ export default async function handler(req, res) {
     const customerPhone = (customer?.phone_number || '').trim();
     const customerEmail = (customer?.email || '').trim().toLowerCase();
     const customerCounty = customer?.county || 'Ireland';
+    const agencyName = (customer?.agency_name || '').trim();
+    const askingPrice = property_profile?.asking_price !== undefined && property_profile?.asking_price !== null
+      ? String(property_profile.asking_price).trim()
+      : '';
 
     // Structured booking log preserved in Vercel Runtime Logs
     console.log(
@@ -65,7 +70,9 @@ export default async function handler(req, res) {
         packageName: tierConfig.name,
         priceEur,
         customer,
-        property_profile
+        property_profile,
+        ...(agencyName ? { agency_name: agencyName } : {}),
+        ...(askingPrice ? { asking_price: askingPrice } : {})
       })
     );
 
@@ -92,6 +99,8 @@ export default async function handler(req, res) {
                 <p style="margin: 0 0 8px 0;"><strong>Phone:</strong> ${customerPhone ? `<a href="tel:${escapeHtml(customerPhone)}">${escapeHtml(customerPhone)}</a>` : 'Not provided'}</p>
                 <p style="margin: 0 0 8px 0;"><strong>Email:</strong> ${customerEmail ? `<a href="mailto:${escapeHtml(customerEmail)}">${escapeHtml(customerEmail)}</a>` : 'Not provided'}</p>
                 <p style="margin: 0 0 8px 0;"><strong>County / Eircode:</strong> ${escapeHtml(customerCounty)}</p>
+                ${agencyName ? `<p style="margin: 0 0 8px 0;"><strong>Agency / Valuer:</strong> ${escapeHtml(agencyName)}</p>` : ''}
+                ${askingPrice ? `<p style="margin: 0 0 8px 0;"><strong>Asking Price:</strong> ${escapeHtml(askingPrice)}</p>` : ''}
                 <p style="margin: 0 0 8px 0;"><strong>Package:</strong> ${escapeHtml(tierConfig.name)} (€${escapeHtml(priceEur)})</p>
                 <p style="margin: 0 0 14px 0;"><strong>Property Profile:</strong> ${escapeHtml(property_profile?.archetype || 'semi-detached')} · Start BER ${escapeHtml(property_profile?.ber_start || 'D')}</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -152,7 +161,9 @@ export default async function handler(req, res) {
           customer_county: customerCounty,
           property_archetype: property_profile?.archetype || 'semi-detached',
           ber_start: property_profile?.ber_start || 'D',
-          boiler_image: scanner_data?.boiler_image_url || 'none'
+          boiler_image: scanner_data?.boiler_image_url || 'none',
+          ...(askingPrice ? { asking_price: askingPrice } : {}),
+          ...(agencyName ? { agency_name: agencyName } : {})
         }
       });
 

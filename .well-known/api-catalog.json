@@ -1,0 +1,59 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.ecosmarthomes.ie/api/",
+      "service-desc": [
+        {
+          "href": "https://www.ecosmarthomes.ie/ai/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.ecosmarthomes.ie/agent-skills",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://www.ecosmarthomes.ie/api/health.json",
+          "type": "application/json"
+        }
+      ],
+      "agent-manifest": [
+        {
+          "href": "https://www.ecosmarthomes.ie/ai/manifest.json",
+          "type": "application/json"
+        }
+      ],
+      "mcp-server-card": [
+        {
+          "href": "https://www.ecosmarthomes.ie/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://www.ecosmarthomes.ie/api/upgrades/recommendations.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://www.ecosmarthomes.ie/api/ber/analysis.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://www.ecosmarthomes.ie/api/grants/guidance.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://www.ecosmarthomes.ie/api/journey/timeline.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://www.ecosmarthomes.ie/api/insights/dashboard.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
