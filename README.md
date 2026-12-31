@@ -90,6 +90,34 @@ If you are integrating this codebase into a dynamic framework (like React, Next.
 
 ---
 
+## Cloudflare Worker article publishing
+
+The Worker `POST /api/publish` endpoint (including `/api/publish/`) requires
+`Authorization: Bearer <PUBLISH_API_TOKEN>`. Before deploying this change, an
+operator must set a strong, randomly generated `PUBLISH_API_TOKEN` as a Cloudflare
+Worker secret (for example, run `npx wrangler secret put PUBLISH_API_TOKEN` from the
+repository root and enter the value at the prompt). Configure the trusted SEO Hub
+publisher to send that token from its server, not from browser JavaScript. Never
+commit the token or put it in `wrangler.jsonc` or static assets.
+
+Missing/blank Worker configuration disables publishing with HTTP 503; absent or
+incorrect authorization returns HTTP 401 without reading the body or writing to
+KV, R2, or AI Search. CORS preflight remains public.
+
+Article payloads are stored only at `article:<slug>`; the fixed
+`articles_feed_index` key remains an array of summaries. Legacy raw article keys
+remain readable, but new publishes do not update them. In particular, publishing
+an article named `articles.json` cannot overwrite the homepage feed, even when
+`ARTICLES` and `ARTICLES_FEED` use the same KV namespace. If that feed is already
+invalid or KV is unavailable, `/` and `/index.html` serve the static homepage
+without waiting for the scheduled feed refresh. Valid feeds retain their existing
+server-rendered previews.
+
+This configuration applies to the Cloudflare Worker (`src/index.ts`), not the
+separate Vercel in-memory publishing handler (`api/publish.js`).
+
+---
+
 ## 🛡️ Pre-Deployment Verification
 
 We have included automated verification systems to ensure that the production environment is completely hardened against SEO, duplicate pathing, and Stripe checkout issues before code merges.

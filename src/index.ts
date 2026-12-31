@@ -1,3 +1,5 @@
+import { timingSafeEqual } from "node:crypto";
+
 // RFC 8288 & RFC 9727 HTTP Link response headers for agent discovery
 const linkHeaderValue = [
   '</.well-known/api-catalog>; rel="api-catalog"',
@@ -663,6 +665,23 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
     // Bridge: Hub (Vercel) ➔ Main Site (Cloudflare Worker)
     // ---------------------------------------------------------
     if ((url.pathname === "/api/publish" || url.pathname === "/api/publish/") && method === "POST") {
+      // Fail closed before parsing the body or touching any publishing bindings.
+      if (typeof env.PUBLISH_API_TOKEN !== "string" || !env.PUBLISH_API_TOKEN.trim()) {
+        return new Response(JSON.stringify({ error: "Publishing is not configured" }), {
+          status: 503,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders }
+        });
+      }
+      const encoder = new TextEncoder();
+      const expectedAuth = encoder.encode(`Bearer ${env.PUBLISH_API_TOKEN}`);
+      const suppliedAuth = encoder.encode(request.headers.get("Authorization") || "");
+      if (suppliedAuth.byteLength !== expectedAuth.byteLength || !timingSafeEqual(suppliedAuth, expectedAuth)) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "WWW-Authenticate": "Bearer", ...corsHeaders }
+        });
+      }
+
       try {
         let body: any = {};
         const contentType = request.headers.get("content-type") || "";
@@ -704,8 +723,8 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
         const kv = env.ARTICLES || env.KV_BINDING || env.ARTICLES_FEED || env.ARTICLES_FEED_KV || null;
         if (kv && typeof kv.put === 'function') {
           try {
+            // Never write raw slugs: all bindings may share the feed namespace.
             await kv.put(`article:${cleanSlug}`, JSON.stringify(articleData));
-            await kv.put(cleanSlug, JSON.stringify(articleData));
 
             // Also maintain dynamic articles feed index in KV
             let feedIndex: any[] = [];
@@ -1483,47 +1502,49 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
 
     // 15. Server-rendered homepage with latest articles: / or /index.html
     if ((url.pathname === '/' || url.pathname === '/index.html') && method === 'GET') {
-      let feed: any[] = [];
-      if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-        try {
-          const stored = await env.ARTICLES_FEED.get("articles.json");
-          if (stored) feed = JSON.parse(stored);
-        } catch (e) {}
-      }
-      if (!feed || feed.length === 0) {
-        feed = [
-          {
-            title: "Raising BER from G to A",
-            slug: "raising-ber-g-to-a",
-            summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-            date: "2026-08-01",
-            hero: "/imgs/ber-improvements-visual.svg",
-            tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-          },
-          {
-            title: "Carbon Tax 2026 Explained",
-            slug: "carbon-tax-2026",
-            summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-            date: "2026-07-20",
-            hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-            tags: ["Carbon Tax", "Energy Costs", "Grants"]
-          },
-          {
-            title: "Full Retrofit Roadmap",
-            slug: "retrofit-roadmap",
-            summary: "How to plan, budget, and execute a full home energy retrofit.",
-            date: "2026-07-10",
-            hero: "/imgs/Full Retrofit Roadmap.png",
-            tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-          }
-        ];
-      }
-
-      const latest = feed
-        .sort((a: any, b: any) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
-        .slice(0, 4);
-
       try {
+        let feed: any[] = [];
+        if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
+          const stored = await env.ARTICLES_FEED.get("articles.json");
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (!Array.isArray(parsed)) throw new Error("Invalid homepage articles feed");
+            feed = parsed;
+          }
+        }
+        if (!feed || feed.length === 0) {
+          feed = [
+            {
+              title: "Raising BER from G to A",
+              slug: "raising-ber-g-to-a",
+              summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
+              date: "2026-08-01",
+              hero: "/imgs/ber-improvements-visual.svg",
+              tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
+            },
+            {
+              title: "Carbon Tax 2026 Explained",
+              slug: "carbon-tax-2026",
+              summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
+              date: "2026-07-20",
+              hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
+              tags: ["Carbon Tax", "Energy Costs", "Grants"]
+            },
+            {
+              title: "Full Retrofit Roadmap",
+              slug: "retrofit-roadmap",
+              summary: "How to plan, budget, and execute a full home energy retrofit.",
+              date: "2026-07-10",
+              hero: "/imgs/Full Retrofit Roadmap.png",
+              tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
+            }
+          ];
+        }
+
+        const latest = feed
+          .sort((a: any, b: any) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
+          .slice(0, 4);
+
         const homeReq = new Request(new URL('/index.html', request.url).toString(), request);
         const homeRes = await env.ASSETS.fetch(homeReq);
         if (homeRes.ok) {
@@ -1560,6 +1581,8 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
         }
       } catch (e) {
         console.error("Homepage SSR error:", e);
+        // Invalid/stale KV data must never prevent serving the static homepage.
+        return env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), request));
       }
     }
 
