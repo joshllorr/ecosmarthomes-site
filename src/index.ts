@@ -15,11 +15,113 @@ const linkHeaderValue = [
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept, X-Agent-ID',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept, X-Agent-ID, X-Publish-Secret',
   'Link': linkHeaderValue,
   'Vary': 'Accept',
   'X-Agent-Readiness': '100'
 };
+
+const PUBLISH_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+const RESERVED_ARTICLE_SLUGS = new Set([
+  'articles.json',
+  'articles_feed_index',
+  'sitemap.xml',
+  'robots.txt'
+]);
+
+const DEFAULT_ARTICLES_FEED = [
+  {
+    title: "Raising BER from G to A",
+    slug: "raising-ber-g-to-a",
+    summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
+    date: "2026-08-01",
+    hero: "/imgs/ber-improvements-visual.svg",
+    tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
+  },
+  {
+    title: "Carbon Tax 2026 Explained",
+    slug: "carbon-tax-2026",
+    summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
+    date: "2026-07-20",
+    hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
+    tags: ["Carbon Tax", "Energy Costs", "Grants"]
+  },
+  {
+    title: "Full Retrofit Roadmap",
+    slug: "retrofit-roadmap",
+    summary: "How to plan, budget, and execute a full home energy retrofit.",
+    date: "2026-07-10",
+    hero: "/imgs/Full Retrofit Roadmap.png",
+    tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
+  }
+];
+
+function timingSafeEqualString(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const ab = enc.encode(a);
+  const bb = enc.encode(b);
+  const maxLen = Math.max(ab.length, bb.length);
+  let diff = ab.length ^ bb.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (ab[i] || 0) ^ (bb[i] || 0);
+  }
+  return diff === 0;
+}
+
+function verifyPublishAuth(request: Request, env: any): { ok: boolean; status: number; error?: string } {
+  const expected = String(env?.PUBLISH_API_KEY || env?.ADMIN_API_KEY || env?.CRON_SECRET || '').trim();
+  if (!expected) {
+    return {
+      ok: false,
+      status: 503,
+      error: 'Publishing disabled: PUBLISH_API_KEY is not configured'
+    };
+  }
+  const authHeader = String(request.headers.get('authorization') || '');
+  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const headerToken = String(request.headers.get('x-publish-secret') || '').trim();
+  const provided = bearerToken || headerToken;
+  if (!provided || !timingSafeEqualString(provided, expected)) {
+    return {
+      ok: false,
+      status: 401,
+      error: 'Unauthorized: valid publish token required'
+    };
+  }
+  return { ok: true, status: 200 };
+}
+
+function normalizeAndValidateSlug(rawSlug: any): string | null {
+  const clean = String(rawSlug || '')
+    .replace(/^\/articles\//, '')
+    .replace(/\.html$/, '')
+    .trim()
+    .toLowerCase();
+  if (!clean || !PUBLISH_SLUG_RE.test(clean) || RESERVED_ARTICLE_SLUGS.has(clean)) {
+    return null;
+  }
+  return clean;
+}
+
+async function loadValidatedArticlesFeed(env: any): Promise<any[]> {
+  if (env?.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
+    try {
+      const stored = await env.ARTICLES_FEED.get("articles.json");
+      if (stored) {
+        const parsed = typeof stored === 'string' ? JSON.parse(stored) : stored;
+        if (Array.isArray(parsed)) {
+          const validItems = parsed.filter(
+            (item: any) => item && typeof item === 'object' && !Array.isArray(item)
+          );
+          if (validItems.length > 0) {
+            return validItems;
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  return DEFAULT_ARTICLES_FEED.map((item) => ({ ...item, tags: [...item.tags] }));
+}
 
 function serveAgentHealth(headers: Record<string, string>) {
   return new Response(
@@ -663,6 +765,14 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
     // Bridge: Hub (Vercel) ➔ Main Site (Cloudflare Worker)
     // ---------------------------------------------------------
     if ((url.pathname === "/api/publish" || url.pathname === "/api/publish/") && method === "POST") {
+      const auth = verifyPublishAuth(request, env);
+      if (!auth.ok) {
+        return new Response(JSON.stringify({ error: auth.error }), {
+          status: auth.status,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders }
+        });
+      }
+
       try {
         let body: any = {};
         const contentType = request.headers.get("content-type") || "";
@@ -689,7 +799,13 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
           });
         }
 
-        const cleanSlug = slug.replace(/^\/articles\//, "").replace(/\.html$/, "").trim();
+        const cleanSlug = normalizeAndValidateSlug(slug);
+        if (!cleanSlug) {
+          return new Response(JSON.stringify({ error: "Invalid slug: must use lowercase letters, numbers, and hyphens only" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders }
+          });
+        }
         const articleData = {
           title: title || cleanSlug,
           slug: cleanSlug,
@@ -700,12 +816,11 @@ async function handleFetch(request: Request, env: any, ctx: any): Promise<Respon
           published_at: new Date().toISOString()
         };
 
-        // 1. Store in KV (ARTICLES, KV_BINDING, ARTICLES_FEED, or ARTICLES_FEED_KV)
+        // 1. Store in KV (ARTICLES, KV_BINDING, ARTICLES_FEED, or ARTICLES_FEED_KV) under dedicated prefix only
         const kv = env.ARTICLES || env.KV_BINDING || env.ARTICLES_FEED || env.ARTICLES_FEED_KV || null;
         if (kv && typeof kv.put === 'function') {
           try {
             await kv.put(`article:${cleanSlug}`, JSON.stringify(articleData));
-            await kv.put(cleanSlug, JSON.stringify(articleData));
 
             // Also maintain dynamic articles feed index in KV
             let feedIndex: any[] = [];
@@ -1483,47 +1598,13 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
 
     // 15. Server-rendered homepage with latest articles: / or /index.html
     if ((url.pathname === '/' || url.pathname === '/index.html') && method === 'GET') {
-      let feed: any[] = [];
-      if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-        try {
-          const stored = await env.ARTICLES_FEED.get("articles.json");
-          if (stored) feed = JSON.parse(stored);
-        } catch (e) {}
-      }
-      if (!feed || feed.length === 0) {
-        feed = [
-          {
-            title: "Raising BER from G to A",
-            slug: "raising-ber-g-to-a",
-            summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-            date: "2026-08-01",
-            hero: "/imgs/ber-improvements-visual.svg",
-            tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-          },
-          {
-            title: "Carbon Tax 2026 Explained",
-            slug: "carbon-tax-2026",
-            summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-            date: "2026-07-20",
-            hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-            tags: ["Carbon Tax", "Energy Costs", "Grants"]
-          },
-          {
-            title: "Full Retrofit Roadmap",
-            slug: "retrofit-roadmap",
-            summary: "How to plan, budget, and execute a full home energy retrofit.",
-            date: "2026-07-10",
-            hero: "/imgs/Full Retrofit Roadmap.png",
-            tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-          }
-        ];
-      }
-
-      const latest = feed
-        .sort((a: any, b: any) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
-        .slice(0, 4);
+      const feed = await loadValidatedArticlesFeed(env);
 
       try {
+        const latest = (Array.isArray(feed) ? [...feed] : [])
+          .sort((a: any, b: any) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
+          .slice(0, 4);
+
         const homeReq = new Request(new URL('/index.html', request.url).toString(), request);
         const homeRes = await env.ASSETS.fetch(homeReq);
         if (homeRes.ok) {
@@ -1560,6 +1641,10 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
         }
       } catch (e) {
         console.error("Homepage SSR error:", e);
+        try {
+          const fallbackRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), request));
+          if (fallbackRes.ok) return fallbackRes;
+        } catch {}
       }
     }
 
@@ -2064,9 +2149,24 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
 
     // 🚀 5. Publish Endpoint — /ui/publish (POST)
     if (url.pathname === "/ui/publish" && method === "POST") {
+      const auth = verifyPublishAuth(request, env);
+      if (!auth.ok) {
+        return new Response(JSON.stringify({ error: auth.error }), {
+          status: auth.status,
+          headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders }
+        });
+      }
+
       try {
         const formData = await request.formData();
-        const id = formData.get("id")?.toString().trim() || `article-${Date.now()}`;
+        const rawId = formData.get("id")?.toString().trim() || "";
+        const id = rawId ? normalizeAndValidateSlug(rawId) : `article-${Date.now()}`;
+        if (!id) {
+          return new Response(JSON.stringify({ error: "Invalid slug: must use lowercase letters, numbers, and hyphens only" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders }
+          });
+        }
         const content = formData.get("content")?.toString() || "";
 
         // Store in R2 bucket (MY_SEARCH binding)
@@ -2287,41 +2387,7 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
         });
       }
 
-      let articles: any[] = [];
-      if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-        try {
-          const stored = await env.ARTICLES_FEED.get("articles.json");
-          if (stored) articles = JSON.parse(stored);
-        } catch (e) {}
-      }
-      if (!articles || articles.length === 0) {
-        articles = [
-          {
-            title: "Raising BER from G to A",
-            slug: "raising-ber-g-to-a",
-            summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-            date: "2026-08-01",
-            hero: "/imgs/ber-improvements-visual.svg",
-            tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-          },
-          {
-            title: "Carbon Tax 2026 Explained",
-            slug: "carbon-tax-2026",
-            summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-            date: "2026-07-20",
-            hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-            tags: ["Carbon Tax", "Energy Costs", "Grants"]
-          },
-          {
-            title: "Full Retrofit Roadmap",
-            slug: "retrofit-roadmap",
-            summary: "How to plan, budget, and execute a full home energy retrofit.",
-            date: "2026-07-10",
-            hero: "/imgs/Full Retrofit Roadmap.png",
-            tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-          }
-        ];
-      }
+      const articles = await loadValidatedArticlesFeed(env);
 
       const suggestions = articles
         .filter((a: any) => {
@@ -2355,41 +2421,7 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
         });
       }
 
-      let articles: any[] = [];
-      if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-        try {
-          const stored = await env.ARTICLES_FEED.get("articles.json");
-          if (stored) articles = JSON.parse(stored);
-        } catch (e) {}
-      }
-      if (!articles || articles.length === 0) {
-        articles = [
-          {
-            title: "Raising BER from G to A",
-            slug: "raising-ber-g-to-a",
-            summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-            date: "2026-08-01",
-            hero: "/imgs/ber-improvements-visual.svg",
-            tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-          },
-          {
-            title: "Carbon Tax 2026 Explained",
-            slug: "carbon-tax-2026",
-            summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-            date: "2026-07-20",
-            hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-            tags: ["Carbon Tax", "Energy Costs", "Grants"]
-          },
-          {
-            title: "Full Retrofit Roadmap",
-            slug: "retrofit-roadmap",
-            summary: "How to plan, budget, and execute a full home energy retrofit.",
-            date: "2026-07-10",
-            hero: "/imgs/Full Retrofit Roadmap.png",
-            tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-          }
-        ];
-      }
+      const articles = await loadValidatedArticlesFeed(env);
 
       const qEmbed = generateSemanticEmbedding(q);
 
@@ -2601,41 +2633,7 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
     if (url.pathname.startsWith('/articles/tag/') && method === 'GET') {
       const targetTag = decodeURIComponent(url.pathname.replace('/articles/tag/', '')).trim();
 
-      let feed: any[] = [];
-      if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-        try {
-          const stored = await env.ARTICLES_FEED.get("articles.json");
-          if (stored) feed = JSON.parse(stored);
-        } catch (e) {}
-      }
-      if (!feed || feed.length === 0) {
-        feed = [
-          {
-            title: "Raising BER from G to A",
-            slug: "raising-ber-g-to-a",
-            summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-            date: "2026-08-01",
-            hero: "/imgs/ber-improvements-visual.svg",
-            tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-          },
-          {
-            title: "Carbon Tax 2026 Explained",
-            slug: "carbon-tax-2026",
-            summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-            date: "2026-07-20",
-            hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-            tags: ["Carbon Tax", "Energy Costs", "Grants"]
-          },
-          {
-            title: "Full Retrofit Roadmap",
-            slug: "retrofit-roadmap",
-            summary: "How to plan, budget, and execute a full home energy retrofit.",
-            date: "2026-07-10",
-            hero: "/imgs/Full Retrofit Roadmap.png",
-            tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-          }
-        ];
-      }
+      const feed = await loadValidatedArticlesFeed(env);
 
       const tagged = feed.filter((a: any) =>
         a.tags && Array.isArray(a.tags) && a.tags.some((t: string) => t.toLowerCase() === targetTag.toLowerCase() || t.toLowerCase().includes(targetTag.toLowerCase()))
@@ -2824,12 +2822,12 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
     if (url.pathname.startsWith('/articles/') && method === 'GET') {
       const rawSlug = url.pathname.replace('/articles/', '').replace('.html', '').trim();
 
-      // 1. Check KV storage for dynamically published article (from POST /api/publish)
+      // 1. Check KV storage for dynamically published article (from POST /api/publish) under dedicated prefix only
       const kv = env.ARTICLES || env.KV_BINDING || env.ARTICLES_FEED || env.ARTICLES_FEED_KV || null;
       let kvArticle: any = null;
       if (kv && typeof kv.get === 'function') {
         try {
-          const stored = (await kv.get(`article:${rawSlug}`)) || (await kv.get(rawSlug));
+          const stored = await kv.get(`article:${rawSlug}`);
           if (stored) {
             kvArticle = typeof stored === 'string' ? JSON.parse(stored) : stored;
           }
@@ -2916,41 +2914,7 @@ ${unique.map(u => `  <url>\n    <loc>${u}</loc>\n  </url>`).join("\n")}
           const htmlBody = renderMarkdownToHtml(mdText);
 
             // Fetch article feed metadata for rich SEO tags
-            let feed: any[] = [];
-            if (env.ARTICLES_FEED && typeof env.ARTICLES_FEED.get === 'function') {
-              try {
-                const stored = await env.ARTICLES_FEED.get("articles.json");
-                if (stored) feed = JSON.parse(stored);
-              } catch (e) {}
-            }
-            if (!feed || feed.length === 0) {
-              feed = [
-                {
-                  title: "Raising BER from G to A",
-                  slug: "raising-ber-g-to-a",
-                  summary: "A practical roadmap for Irish homeowners upgrading from BER G to A.",
-                  date: "2026-08-01",
-                  hero: "/imgs/ber-improvements-visual.svg",
-                  tags: ["BER Rating", "Retrofit Roadmap", "SEAI Grants"]
-                },
-                {
-                  title: "Carbon Tax 2026 Explained",
-                  slug: "carbon-tax-2026",
-                  summary: "What Irish homeowners need to know about the 2026 carbon tax changes.",
-                  date: "2026-07-20",
-                  hero: "/imgs/Grant Eligibility & Readiness Audit.jpg",
-                  tags: ["Carbon Tax", "Energy Costs", "Grants"]
-                },
-                {
-                  title: "Full Retrofit Roadmap",
-                  slug: "retrofit-roadmap",
-                  summary: "How to plan, budget, and execute a full home energy retrofit.",
-                  date: "2026-07-10",
-                  hero: "/imgs/Full Retrofit Roadmap.png",
-                  tags: ["Retrofit Roadmap", "Heat Pump", "Solar PV"]
-                }
-              ];
-            }
+            const feed = await loadValidatedArticlesFeed(env);
 
             const article = feed.find((a: any) => a.slug === rawSlug);
             const titleFormatted = article?.title || rawSlug.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');

@@ -12,7 +12,14 @@
       toast.id = 'esh-global-toast';
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span style="font-size: 1.1rem;">${icon}</span> <span>${msg}</span>`;
+    toast.textContent = '';
+    const iconSpan = document.createElement('span');
+    iconSpan.style.fontSize = '1.1rem';
+    iconSpan.textContent = icon == null ? '' : String(icon);
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = msg == null ? '' : String(msg);
+    toast.appendChild(iconSpan);
+    toast.appendChild(msgSpan);
     toast.classList.add('show');
     clearTimeout(window.eshToastTimer);
     window.eshToastTimer = setTimeout(() => {
