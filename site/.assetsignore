@@ -1,0 +1,58 @@
+# Cloudflare Workers Static Assets ignore rules
+# Prevents server code, local secrets, configs, scripts, and internal docs
+# from being uploaded as publicly downloadable static assets.
+
+# Dotfiles, secrets, and tooling state
+.dev.vars
+.env
+.env.*
+.git/
+.github/
+.gitignore
+.gitattributes
+.htaccess
+.vercelignore
+.wrangler/
+.wrangler-home/
+
+# Non-public directories & server code
+src/
+scripts/
+workers/
+prisma/
+cypress/
+config/
+docs/
+dns/
+dist/
+app/
+api/*.js
+api/**/*.js
+
+# Build/deploy configs & internal root files
+package.json
+package-lock.json
+tsconfig.json
+vitest.config.ts
+tailwind.config.js
+vercel.json
+vercel-v2.json
+wrangler.jsonc
+*.sql
+*.ps1
+*.bat
+*.sh
+*.py
+*.ipynb
+sync-log.txt
+audit-performance.js
+ecosmarthomes-checkout-handler.js
+ecosmarthomes-email-reporter.js
+ecosmarthomes-disaster-recovery.md
+ecosmarthomes-webhook-architecture.md
+README.md
+SECURITY.md
+staging-review-checklist.md
+restored_index.html
+scratch-test.html
+articles/test-article.html
