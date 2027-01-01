@@ -123,7 +123,7 @@ Always include a clear recommendation and invitation to view their Roadmap or bo
             'Api-Revision': '2026-05-20'
           },
           body: JSON.stringify({
-            model: 'gemini-helium',
+            model: 'gemini-3.5-flash-lite',
             store: false,
             system_instruction: aiPrompt,
             generation_config: { thinking_level: 'minimal' },
@@ -136,7 +136,7 @@ Always include a clear recommendation and invitation to view their Roadmap or bo
           const extracted = extractInteractionText(geminiData);
           if (extracted) {
             replyText = extracted;
-            provider = 'gemini-helium';
+            provider = 'gemini-3.5-flash-lite';
           }
         } else {
           const errText = await geminiRes.text().catch(() => '');

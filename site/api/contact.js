@@ -191,7 +191,7 @@ Generate a warm, concise, professional Irish email draft responding to this expr
             'Api-Revision': '2026-05-20'
           },
           body: JSON.stringify({
-            model: 'gemini-helium',
+            model: 'gemini-3.5-flash-lite',
             store: false,
             generation_config: { thinking_level: 'minimal' },
             system_instruction: systemPrompt,

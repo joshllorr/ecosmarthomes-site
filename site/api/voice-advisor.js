@@ -200,7 +200,7 @@ Location Context: ${town || 'Ireland'}
             'Api-Revision': '2026-05-20'
           },
           body: JSON.stringify({
-            model: 'gemini-helium',
+            model: 'gemini-3.5-flash-lite',
             store: false,
             generation_config: { thinking_level: 'minimal' },
             system_instruction: combinedSystemPrompt,
@@ -229,7 +229,7 @@ Location Context: ${town || 'Ireland'}
           if (rawJson) {
             try {
               const parsed = JSON.parse(rawJson);
-              return res.status(200).json({ success: true, persona: activePersona.key, data: parsed, provider: 'gemini-helium' });
+              return res.status(200).json({ success: true, persona: activePersona.key, data: parsed, provider: 'gemini-3.5-flash-lite' });
             } catch (e) {
               console.error('[voice-advisor] JSON parse error:', e);
             }
