@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Irish Green Mortgage Arbitrage & Bank Interest Slasher | EcoSmartHomes</title>
-  <meta name="description" content="See how reaching BER A or B unlocks Irish green mortgage fixed rates (~3.10%–3.25%, below standard fixed and 4.75% SVR) with AIB, BOI, PTSB, and Haven.">
+  <meta name="description" content="See how reaching BER A or B unlocks Irish green mortgage fixed rates (~3.10%–3.25%, below standard fixed and ~4.15% market SVR) with AIB, BOI, PTSB, and Haven.">
   <link rel="icon" type="image/svg+xml" href="/imgs/logo.svg" />
   
   <!-- Fonts -->
@@ -158,7 +158,7 @@
           "name": "Which Irish banks offer the lowest Green Mortgage rates in Dec 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Representative Dec 2026 green fixed rates include AIB 3.10% (3-yr, ≤80% LTV), BOI EcoSaver 3.10% (4-yr A-rated, tiered incl. C), Haven 3.20% (4-yr), and PTSB 3.25% (5-yr), with the ECB deposit rate at 2.90%."
+            "text": "Representative Dec 2026 green fixed rates include AIB 3.10% (3-yr, ≤80% LTV), BOI EcoSaver 3.10% (4-yr A-rated, tiered incl. C), Haven 3.20% (4-yr), and PTSB 3.25% (5-yr), with the ECB main refinancing rate at 2.90% (deposit facility rate 2.75%, eff. 23 Dec 2026)."
           }
         },
         {
@@ -183,7 +183,7 @@
       <div class="top-bar-left">
         <span class="pulse-dot" aria-hidden="true"></span>
         <span class="protocol-tag">IRISH GREEN MORTGAGE ARBITRAGE</span>
-        <span>AIB · BOI · PTSB · Haven Green Fixed (~3.10%–3.25% vs 4.75% SVR)</span>
+        <span>AIB · BOI · PTSB · Haven Green Fixed (~3.10%–3.25% vs ~4.15% Avg SVR)</span>
       </div>
       <div class="top-bar-right">
         <a href="/pricing" class="top-bar-cta">
@@ -228,7 +228,7 @@
           ● BANK RATE ARBITRAGE
         </span>
         <span class="mono-tag" style="background: rgba(245, 158, 11, 0.12); color: var(--color-amber-gold); border-color: rgba(245, 158, 11, 0.3);">
-          ⚡ SAVE ~€256/MO (€3,072/YR) VS 4.75% SVR
+          ⚡ SAVE ~€154/MO (€1,848/YR) VS 4.15% AVG SVR
         </span>
         <span class="mono-tag" style="background: rgba(255, 255, 255, 0.08); color: #fff;">
           📈 +16% IMMEDIATE PROPERTY EQUITY SURGE
@@ -239,7 +239,7 @@
         How the Irish Banks Pay For Your Home Retrofit
       </h1>
       <p style="font-size: 1.1rem; color: #cbd5e1; max-width: 780px; line-height: 1.6; margin: 0 0 28px 0;">
-        Stop thinking a retrofit only saves you €1,500 on kerosene oil. Upgrading your BER from <strong>G/D to B or A (A1–B3 / simplified A–B)</strong> qualifies your home for Ireland's lowest <strong>Green Mortgage fixed rates (~3.10%–3.25% — typically 0.10%–0.35% below standard fixed rates, and larger savings vs a 4.75% SVR)</strong> plus major annual fuel savings.
+        Stop thinking a retrofit only saves you €1,500 on kerosene oil. Upgrading your BER from <strong>G/D to B or A (A1–B3 / simplified A–B)</strong> qualifies your home for Ireland's lowest <strong>Green Mortgage fixed rates (~3.10%–3.25% — typically 0.10%–0.35% below standard fixed rates, and larger savings vs ~4.15%–4.75% SVR)</strong> plus major annual fuel savings.
       </p>
 
       <!-- Bank Eligibility Strip -->
@@ -261,8 +261,8 @@
           <span>3.20% Fixed</span>
         </div>
         <div class="bank-pill" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
-          <strong style="color: #fca5a5;">Standard Variable</strong>
-          <span style="color: #ef4444;">4.75% SVR</span>
+          <strong style="color: #fca5a5;">Market Avg Variable</strong>
+          <span style="color: #ef4444;">~4.15% SVR</span>
         </div>
       </div>
     </div>
@@ -314,11 +314,12 @@
               🏦 Current Bank Interest Rate
             </label>
             <select id="current-rate-select" style="width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; font-weight: 600; background: #fff;">
-              <option value="4.75" selected>4.75% (Standard Variable Rate - SVR)</option>
-              <option value="4.50">4.50% (Standard Higher Fixed / Variable)</option>
-              <option value="4.25">4.25% (Semi-Discounted Standard Tier)</option>
+              <option value="4.15" selected>4.15% (Current Market Avg Variable - SVR)</option>
+              <option value="3.85">3.85% (Pillar Bank Lower SVR Band)</option>
+              <option value="4.50">4.50% (Higher Standard Fixed / Variable)</option>
+              <option value="4.75">4.75% (Legacy / High Standard Variable)</option>
               <option value="3.50">3.50% (Standard Non-Green Fixed Rate)</option>
-              <option value="5.00">5.00% (High Standard Variable)</option>
+              <option value="5.00">5.00% (High Legacy Variable Rate)</option>
             </select>
           </div>
 
@@ -374,12 +375,12 @@
               📉 BANK MORTGAGE INTEREST SLASH (3.20% Green Rate · From 3.10% market min)
             </span>
             <span id="rate-drop-tag" style="background: #10b981; color: #000; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
-              -1.55% VS SELECTED RATE
+              -0.95% VS SELECTED RATE
             </span>
           </div>
-          <div id="mortgage-monthly-savings" class="metric-value-huge">€230 / mo</div>
+          <div id="mortgage-monthly-savings" class="metric-value-huge">€154 / mo</div>
           <div style="font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;">
-            = <strong id="mortgage-annual-savings" style="color: #fff;">€2,760 / year</strong> in pure bank interest savings
+            = <strong id="mortgage-annual-savings" style="color: #fff;">€1,848 / year</strong> in pure bank interest savings
           </div>
         </div>
 
@@ -388,7 +389,7 @@
           <span style="font-family: var(--font-mono); font-size: 11px; color: #f59e0b; text-transform: uppercase;">
             🔥 HEATING FUEL & CARBON TAX SAVINGS
           </span>
-          <div id="fuel-annual-savings" class="metric-value-huge" style="color: var(--color-amber-gold);">€2,200 / yr</div>
+          <div id="fuel-annual-savings" class="metric-value-huge" style="color: var(--color-amber-gold);">€2,100 / yr</div>
           <div style="font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;">
             Oil/Gas boiler eliminated · Heat Pump & Solar PV self-generation
           </div>
@@ -405,7 +406,7 @@
             </span>
           </div>
           <div id="grand-total-savings" style="font-family: var(--font-display); font-size: 3.2rem; font-weight: 300; letter-spacing: -0.03em; color: #ffffff; line-height: 1.1; margin: 8px 0;">
-            €4,960 / yr
+            €3,948 / yr
           </div>
           <p style="margin: 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5;">
             💵 <strong>The Bank Pays For Your Retrofit:</strong> Slashes net retrofit costs to zero in approximately <strong>2.4 years</strong> through mortgage discount + fuel savings alone.
