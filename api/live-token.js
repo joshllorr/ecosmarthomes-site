@@ -21,7 +21,7 @@ Verified Republic of Ireland Facts (January 2027):
 - EcoSmartHomes Ireland: 100% independent, zero installer commissions or referral kickbacks. Phone/WhatsApp: 089 981 2266. Advisor: Joe.
 - Pricing: €149 On-Site Home Energy Diagnostic Survey | €299 Retrofit Masterplan | €99 Estate Agent Energy Pack | €49 Digital Installer Pack (24–48h turnaround).
 - BER Scale: Simplified 8-band scale (A0, A, B, C, D, E, F, G) effective 24 May 2026; existing 10-year A1–G certificates remain valid. A0 = zero fossil fuels.
-- Heat Pump Grants (pre-2021 build): Up to €14,500 for houses (€12,500 base + €2,000 boiler scrappage) and €11,500 for apartments. Heat pump supply-and-install attracts 9% VAT (second reduced rate; 23% supply-only). Official SEAI Better Energy Homes threshold: HLI ≤ 2.3 W/(K·m²).
+- Heat Pump Grants (pre-2021 build): heat pump up to €14,500 total for houses (€12,500 base + €2,000 boiler scrappage included — never add €2,000 on top of €14,500; €11,500 max for apartments). Heat pump supply-and-install attracts 9% VAT (second reduced rate; 23% supply-only). Official SEAI Better Energy Homes threshold: HLI ≤ 2.3 W/(K·m²).
 - Insulation Grants (pre-2011 build):
   • External Wall Wrap: €3,000–€8,000 (€8,000 detached, €6,000 semi-D/end-terrace, €3,500 mid-terrace, €3,000 apartment).
   • Internal Wall (Dry Lining): €1,500–€4,500 by house type.
