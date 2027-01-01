@@ -15,6 +15,68 @@
   let timerInterval = null;
   let elapsedSeconds = 0;
   const TOTAL_DURATION = 30; // 30-second briefing target
+  let ttsAudio = null;
+  let ttsAbortController = null;
+  let ttsBlobUrl = null;
+  let usingStudioTTS = false;
+
+  function stopStudioAudio() {
+    if (ttsAbortController) {
+      try { ttsAbortController.abort(); } catch (e) {}
+      ttsAbortController = null;
+    }
+    if (ttsAudio) {
+      try { ttsAudio.pause(); } catch (e) {}
+      ttsAudio.removeAttribute('src');
+      try { ttsAudio.load(); } catch (e) {}
+    }
+    if (ttsBlobUrl) {
+      try { URL.revokeObjectURL(ttsBlobUrl); } catch (e) {}
+      ttsBlobUrl = null;
+    }
+    usingStudioTTS = false;
+  }
+
+  function playBrowserFallback(scriptText) {
+    if (!('speechSynthesis' in window)) {
+      isPlaying = false;
+      isPaused = false;
+      stopTimer();
+      updateUIState('stopped');
+      return;
+    }
+    usingStudioTTS = false;
+    window.speechSynthesis.cancel();
+    currentUtterance = new SpeechSynthesisUtterance(scriptText);
+    currentUtterance.rate = 0.96;
+    currentUtterance.pitch = 1.02;
+    if (selectedVoice) currentUtterance.voice = selectedVoice;
+
+    currentUtterance.onstart = () => {
+      isPlaying = true;
+      isPaused = false;
+      updateUIState('playing');
+      setCaptionText(`"${scriptText}"`);
+      startTimer();
+    };
+
+    currentUtterance.onend = () => {
+      isPlaying = false;
+      isPaused = false;
+      stopTimer();
+      updateUIState('stopped');
+      setCaptionText("Briefing complete. Book an on-site survey or ask Aoife a direct question.");
+    };
+
+    currentUtterance.onerror = () => {
+      isPlaying = false;
+      isPaused = false;
+      stopTimer();
+      updateUIState('stopped');
+    };
+
+    window.speechSynthesis.speak(currentUtterance);
+  }
 
   // Audio Context for synthetic Irish intro chime
   let audioCtx = null;
@@ -241,57 +303,89 @@
   const AoifeBriefing = {
     play: function(topicKey) {
       if (topicKey) currentTopic = topicKey;
-      if (!('speechSynthesis' in window)) {
-        alert("Speech synthesis is not supported in your browser. Please review the roadmap cards below.");
-        return;
-      }
 
       if (typeof window.triggerHaptic === 'function') window.triggerHaptic(12);
 
-      // Cancel any ongoing speech
-      window.speechSynthesis.cancel();
+      // Cancel any ongoing studio or browser speech
+      stopStudioAudio();
+      if (typeof window.stopEcoSmartTTS === 'function') window.stopEcoSmartTTS();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       stopTimer();
 
       playIntroChime();
 
       const scriptText = generateScript(currentTopic);
-      setCaptionText(`"${scriptText}"`);
+      isPlaying = true;
+      isPaused = false;
+      updateUIState('playing');
+      setCaptionText("Loading Aoife's Irish studio voice...");
 
-      currentUtterance = new SpeechSynthesisUtterance(scriptText);
-      currentUtterance.rate = 0.96;
-      currentUtterance.pitch = 1.02;
-      if (selectedVoice) currentUtterance.voice = selectedVoice;
+      if (!ttsAudio) {
+        ttsAudio = new Audio();
+        ttsAudio.playsInline = true;
+      }
 
-      currentUtterance.onstart = () => {
-        isPlaying = true;
-        isPaused = false;
-        updateUIState('playing');
-        startTimer();
-      };
+      const controller = new AbortController();
+      ttsAbortController = controller;
 
-      currentUtterance.onend = () => {
-        isPlaying = false;
-        isPaused = false;
-        stopTimer();
-        updateUIState('stopped');
-        setCaptionText("Briefing complete. Book an on-site survey or ask Aoife a direct question.");
-      };
+      fetch('/api/voice-tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: scriptText, persona: 'homeowner' }),
+        signal: controller.signal
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+          return res.blob();
+        })
+        .then((blob) => {
+          if (ttsAbortController !== controller) return;
+          usingStudioTTS = true;
+          ttsBlobUrl = URL.createObjectURL(blob);
+          ttsAudio.src = ttsBlobUrl;
 
-      currentUtterance.onerror = (e) => {
-        isPlaying = false;
-        isPaused = false;
-        stopTimer();
-        updateUIState('stopped');
-      };
+          ttsAudio.onplay = () => {
+            isPlaying = true;
+            isPaused = false;
+            updateUIState('playing');
+            setCaptionText(`"${scriptText}"`);
+            startTimer();
+          };
 
-      // Slight delay so the gentle Celtic chime rings cleanly before speech
-      setTimeout(() => {
-        window.speechSynthesis.speak(currentUtterance);
-      }, 180);
+          ttsAudio.onended = () => {
+            stopStudioAudio();
+            isPlaying = false;
+            isPaused = false;
+            stopTimer();
+            updateUIState('stopped');
+            setCaptionText("Briefing complete. Book an on-site survey or ask Aoife a direct question.");
+          };
+
+          ttsAudio.onerror = () => {
+            if (ttsAbortController === controller) {
+              stopStudioAudio();
+              playBrowserFallback(scriptText);
+            }
+          };
+
+          return ttsAudio.play();
+        })
+        .catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          if (ttsAbortController === controller) {
+            stopStudioAudio();
+            playBrowserFallback(scriptText);
+          }
+        });
     },
 
     pause: function() {
-      if ('speechSynthesis' in window && isPlaying && !isPaused) {
+      if (!isPlaying || isPaused) return;
+      if (usingStudioTTS && ttsAudio) {
+        ttsAudio.pause();
+        isPaused = true;
+        updateUIState('paused');
+      } else if ('speechSynthesis' in window) {
         window.speechSynthesis.pause();
         isPaused = true;
         updateUIState('paused');
@@ -299,7 +393,12 @@
     },
 
     resume: function() {
-      if ('speechSynthesis' in window && isPlaying && isPaused) {
+      if (!isPlaying || !isPaused) return;
+      if (usingStudioTTS && ttsAudio) {
+        ttsAudio.play().catch(() => {});
+        isPaused = false;
+        updateUIState('playing');
+      } else if ('speechSynthesis' in window) {
         window.speechSynthesis.resume();
         isPaused = false;
         updateUIState('playing');
@@ -317,6 +416,7 @@
     },
 
     stop: function() {
+      stopStudioAudio();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }

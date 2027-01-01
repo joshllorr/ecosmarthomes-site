@@ -7,6 +7,8 @@
  * directly to Gemini Live via native WebRTC audio + "events" DataChannel.
  */
 
+import { resolvePersonaVoice } from './_irish-voices.js';
+
 const GEMINI_LIVE_MODEL = 'gemini-live-1';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const TOKEN_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -299,6 +301,7 @@ export default async function handler(req, res) {
   try {
     const { persona: reqPersona, role: reqRole, town, propertyContext } = req.body || {};
     const activePersona = resolvePersona(reqPersona || reqRole);
+    const resolvedVoice = await resolvePersonaVoice(apiKey, activePersona.key, { allowCustomOverride: false });
     const systemInstruction = activePersona.systemInstruction + buildContextSuffix(town, propertyContext);
 
     const basePayload = {
@@ -308,10 +311,11 @@ export default async function handler(req, res) {
       tools: LIVE_TOOLS,
       generation_config: {
         thinking_level: 'low',
-        speech_config: [{ voice: activePersona.voice, language: activePersona.language }]
+        speech_config: [{ voice: resolvedVoice.id }]
       }
     };
 
+    let voiceUsedName = resolvedVoice.displayName || resolvedVoice.id;
     let createRes = await createInteraction(apiKey, basePayload);
 
     // Self-healing retry if a specific voice/language code is rejected by the API
@@ -322,10 +326,30 @@ export default async function handler(req, res) {
           ...basePayload,
           generation_config: {
             thinking_level: 'low',
-            speech_config: [{ voice: 'Fola', language: 'en-US' }]
+            speech_config: [{ voice: 'Sulafat' }]
           }
         };
+        voiceUsedName = 'Sulafat';
         createRes = await createInteraction(apiKey, fallbackPayload);
+        if (createRes.status === 400) {
+          const fbErr = await createRes.text().catch(() => '');
+          if (/voice|language|speech_config/i.test(fbErr)) {
+            voiceUsedName = 'Fola';
+            createRes = await createInteraction(apiKey, {
+              ...basePayload,
+              generation_config: {
+                thinking_level: 'low',
+                speech_config: [{ voice: 'Fola', language: 'en-US' }]
+              }
+            });
+          } else {
+            console.error('[live-token] interactions.create fallback failed:', createRes.status, fbErr.slice(0, 300));
+            return res.status(502).json({
+              success: false,
+              error: 'Could not initialize Gemini Live session.'
+            });
+          }
+        }
       } else {
         console.error('[live-token] interactions.create failed:', createRes.status, errBody.slice(0, 300));
         return res.status(502).json({
@@ -391,6 +415,7 @@ export default async function handler(req, res) {
       expiresAt: tokenData?.expires_at || expireTime,
       persona: activePersona.key,
       advisorName: activePersona.advisorName,
+      voiceUsed: voiceUsedName,
       model: GEMINI_LIVE_MODEL
     });
   } catch (err) {

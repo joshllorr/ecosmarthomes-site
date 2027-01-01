@@ -40,6 +40,8 @@
   let liveLeadLastPostedSignature = '';
   let liveLeadSyncStatus = 'pending'; // 'pending' | 'syncing' | 'synced' | 'error'
   let liveAudioUnavailable = false;
+  let ttsAbortController = null;
+  let ttsBlobUrl = null;
 
   function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
@@ -202,6 +204,7 @@
   }
 
   window.setVoicePersona = function(personaKey, showToast = false) {
+    stopStudioTTS();
     stopLiveCall(true);
     const resolvedKey = resolvePersonaKey(personaKey);
     currentPersona = resolvedKey;
@@ -371,6 +374,7 @@
         </div>
       </div>
       <audio id="voice-live-audio" autoplay playsinline style="display:none;"></audio>
+      <audio id="voice-tts-audio" playsinline style="display:none;"></audio>
     `;
 
     document.body.appendChild(container);
@@ -493,11 +497,35 @@
     orbs.forEach(orb => orb.classList.toggle('speaking', speaking));
   }
 
-  function speakAdvisor(text) {
+  function stopStudioTTS() {
+    if (ttsAbortController) {
+      try { ttsAbortController.abort(); } catch {}
+      ttsAbortController = null;
+    }
+    const ttsAudio = document.getElementById('voice-tts-audio');
+    if (ttsAudio) {
+      try { ttsAudio.pause(); } catch {}
+      ttsAudio.removeAttribute('src');
+      try { ttsAudio.load(); } catch {}
+    }
+    if (ttsBlobUrl) {
+      try { URL.revokeObjectURL(ttsBlobUrl); } catch {}
+      ttsBlobUrl = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    if (!liveSession.active) {
+      isSpeaking = false;
+      updateHologramSpeakingState(false);
+      updateAcousticUI(false);
+    }
+  }
+  window.stopEcoSmartTTS = stopStudioTTS;
+
+  function fallbackBrowserSpeak(text, cfg) {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-
-    const cfg = PERSONA_CONFIGS[currentPersona];
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = customVoiceSettings?.rate || cfg.rate;
     utterance.pitch = customVoiceSettings?.pitch || cfg.pitch;
@@ -516,6 +544,64 @@
     };
 
     window.speechSynthesis.speak(utterance);
+  }
+
+  function speakAdvisor(text) {
+    const spoken = String(text || '').trim();
+    if (!spoken) return;
+
+    stopStudioTTS();
+    const cfg = PERSONA_CONFIGS[currentPersona];
+    const ttsAudio = document.getElementById('voice-tts-audio');
+
+    if (!ttsAudio) {
+      fallbackBrowserSpeak(spoken, cfg);
+      return;
+    }
+
+    const controller = new AbortController();
+    ttsAbortController = controller;
+    updateAcousticUI(true, `Preparing ${cfg.advisorName}'s Irish voice...`);
+
+    fetch('/api/voice-tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: spoken, persona: cfg.key }),
+      signal: controller.signal
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+        return res.blob();
+      })
+      .then((blob) => {
+        if (ttsAbortController !== controller) return;
+        ttsBlobUrl = URL.createObjectURL(blob);
+        ttsAudio.src = ttsBlobUrl;
+
+        ttsAudio.onplay = () => {
+          isSpeaking = true;
+          updateHologramSpeakingState(true);
+          updateAcousticUI(true, `${cfg.advisorName} speaking (Irish Studio)...`);
+        };
+        ttsAudio.onended = () => {
+          stopStudioTTS();
+        };
+        ttsAudio.onerror = () => {
+          if (ttsAbortController === controller) {
+            stopStudioTTS();
+            fallbackBrowserSpeak(spoken, cfg);
+          }
+        };
+
+        return ttsAudio.play();
+      })
+      .catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        if (ttsAbortController === controller) {
+          stopStudioTTS();
+          fallbackBrowserSpeak(spoken, cfg);
+        }
+      });
   }
 
   function collectPropertyContext() {
@@ -952,6 +1038,7 @@
       return;
     }
 
+    stopStudioTTS();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (recognition && isListening) {
       try { recognition.stop(); } catch {}
@@ -1379,6 +1466,7 @@
   };
 
   window.closeVoiceAdvisorModal = function() {
+    stopStudioTTS();
     stopLiveCall(true);
     const modal = document.getElementById('voice-modal');
     if (modal) modal.classList.remove('open');
