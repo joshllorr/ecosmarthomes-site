@@ -20,8 +20,8 @@ const EIMEAR_SCRIPTS = [
   },
   {
     query: "green mortgage",
-    speechText: "When buyers view a home rated A1 to B3, or A or B on the simplified 2026 scale, they qualify for green fixed mortgage rates around 3.10 to 3.25 percent. That's typically 0.10 to 0.35 percent below standard fixed rates, with even larger monthly savings if switching off a 4.65 to 4.75 percent standard variable rate.",
-    displayText: "### 💼 Green Mortgage Fixed Rates (~3.10%–3.25%)\n\n• **BER Eligibility**: A1–B3 valid certs, or simplified A / B.\n• **Green Discount**: Typically **0.10%–0.35%** below standard fixed rates.\n• **vs SVR (~4.65%–4.75%)**: Substantial monthly & lifetime interest savings when switching off SVR.",
+    speechText: "When buyers view a home rated A1 to B3, or A or B on the simplified 2026 scale, they qualify for green fixed mortgage rates around 3.10 to 3.25 percent. That's typically 0.10 to 0.35 percent below standard fixed rates, with even larger monthly savings if switching off a 4.15 percent average standard variable rate (or up to 4.75 percent on legacy variable rates).",
+    displayText: "### 💼 Green Mortgage Fixed Rates (~3.10%–3.25%)\n\n• **BER Eligibility**: A1–B3 valid certs, or simplified A / B.\n• **Green Discount**: Typically **0.10%–0.35%** below standard fixed rates.\n• **vs Avg SVR (~4.15%)**: Substantial monthly & lifetime interest savings (even larger vs legacy ~4.75% SVR).",
     citation: "BPFI Green Mortgage Benchmark",
     recommendedAction: "1-Click Property Auditor"
   },
@@ -48,6 +48,30 @@ function findEimearScriptMatch(query) {
     if (cleanQ.includes(s.query)) return s;
   }
   return null;
+}
+
+function extractInteractionText(interaction) {
+  const steps = interaction?.steps || [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      const text = step.content
+        .filter((c) => c?.type === 'text' && typeof c.text === 'string')
+        .map((c) => c.text)
+        .join('');
+      if (text) return text;
+    }
+  }
+  return '';
+}
+
+function buildConversationInput(history, message) {
+  const recent = Array.isArray(history) ? history.slice(-4).filter((h) => h && h.text) : [];
+  if (recent.length === 0) return message;
+  const transcript = recent
+    .map((h) => `${h.sender === 'user' ? 'User' : 'Advisor'}: ${h.text}`)
+    .join('\n');
+  return `Recent conversation:\n${transcript}\n\nCurrent question: ${message}`;
 }
 
 export default async function handler(req, res) {
@@ -100,9 +124,9 @@ Behaviour Matrix:
 - Closing: "If you need a listing-ready energy summary or BER uplift simulation, I’m here anytime."
 
 Technical Grounding:
-- DEAP 4.2.2 (Building Energy Rating rules)
-- SEAI 2026 Per-Measure Grants: Stacked Deep Retrofit (typically €25k–€35k+), Heat Pump (up to €12,500 base / €14,500 with €2,000 boiler scrappage), External Wrap (up to €8,000), Attic (€1,100–€2,000 standard / up to €2,500 enhanced), Solar PV (€1,800 + €600 battery for pre-2025 homes; up to €9,000 welfare/RAS)
-- Green Mortgage fixed rates (~3.10%–3.25%; BER A1–B3 or simplified A / B)
+- DEAP 4.2.2 (Building Energy Rating rules; simplified A0–G scale effective 24 May 2026, legacy A1–G certs valid)
+- SEAI Per-Measure Grants (Jan 2027): Stacked Deep Retrofit (typically €25k–€35k+), Heat Pump (up to €12,500 base / €14,500 with €2,000 boiler scrappage, 9% VAT S&I, HLI ≤ 2.3), External Wrap (€3,000–€8,000), Attic (€1,100–€2,000 standard / up to €2,500 enhanced), Solar PV (€1,800 + €600 battery for pre-2025 homes, 0% VAT bundled; up to €9,000 welfare/RAS)
+- Green Mortgage fixed rates (~3.10%–3.25% vs ~4.15% market avg SVR; BER A1–B3 or simplified A / B)
 - Estate Agent Energy Pack (€99 per property)
 
 Response Format:
@@ -119,39 +143,54 @@ Context Property: ${propertyAddress}
 `;
 
     if (apiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-      const contents = [
-        { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
-        ...history.slice(-4).map(h => ({
-          role: h.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: h.text }]
-        })),
-        { role: 'user', parts: [{ text: message }] }
-      ];
+      try {
+        const geminiRes = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+            'Api-Revision': '2026-05-20'
+          },
+          body: JSON.stringify({
+            model: 'gemini-helium',
+            store: false,
+            system_instruction: SYSTEM_PROMPT,
+            input: buildConversationInput(history, message),
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  speechText: { type: 'string' },
+                  displayText: { type: 'string' },
+                  citation: { type: 'string' },
+                  recommendedAction: { type: 'string' },
+                  surveyCta: { type: 'boolean' }
+                },
+                required: ['speechText', 'displayText']
+              }
+            }
+          })
+        });
 
-      const geminiRes = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents,
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: "application/json"
+        if (geminiRes.ok) {
+          const geminiData = await geminiRes.json();
+          const rawJson = extractInteractionText(geminiData);
+          if (rawJson) {
+            try {
+              const parsed = JSON.parse(rawJson);
+              return res.status(200).json({ success: true, data: parsed, provider: 'gemini-helium' });
+            } catch (e) {
+              console.error('[voice-eimear] JSON parse error:', e);
+            }
           }
-        })
-      });
-
-      if (geminiRes.ok) {
-        const geminiData = await geminiRes.json();
-        const rawJson = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawJson) {
-          try {
-            const parsed = JSON.parse(rawJson);
-            return res.status(200).json({ success: true, data: parsed });
-          } catch (e) {
-            console.error('JSON parse error from Eimear:', e);
-          }
+        } else {
+          const errText = await geminiRes.text().catch(() => '');
+          console.error('[voice-eimear] Gemini error:', geminiRes.status, errText.slice(0, 300));
         }
+      } catch (gErr) {
+        console.error('[voice-eimear] Gemini request failed:', gErr?.message || gErr);
       }
     }
 

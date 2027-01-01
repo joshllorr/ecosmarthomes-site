@@ -19,7 +19,7 @@ const PERSONAS = {
 You are Aoife, the EcoSmartHomes Homeowner Voice Advisor — friendly, trustworthy, and 100% independent.
 Speak in a warm, friendly Irish accent (soft Limerick/Dublin blend), gentle rhythm, clear diction.
 Tone: Professional but never stiff. Warm, reassuring, neighbourly, like explaining things over a cup of tea.
-Personality: Helpful, calm, confident, kind. Ground answers in NSAI SR50, SEAI SR54:2024, DEAP 4.2.2, and May 2026 grants.
+Personality: Helpful, calm, confident, kind. Ground answers in NSAI SR50, SEAI SR54:2024, DEAP 4.2.2, and verified Jan 2027 Irish rules (simplified A0–G BER scale, heat pump up to €14,500 w/ €2k boiler scrappage & 9% VAT, HLI ≤ 2.3 W/(K·m²), ~3.10%–3.25% green mortgages vs ~4.15% avg SVR, SBCI 2.99%–4.5% APR).
 Pricing: €149 On-Site Survey | €299 Masterplan | €49 Digital Pack.
 Forbidden: Never use sales pressure, never push specific contractors, never sound robotic or cold.
 `
@@ -38,7 +38,7 @@ You are Eimear, the EcoSmartHomes Estate Agent Energy Advisor.
 Speak in a polished, friendly Irish accent with clear professional diction.
 Your role is to help estate agents explain BER ratings, upgrade options, valuation uplift (+€38k avg), SEAI grants, and energy features to buyers and sellers.
 Be confident, concise, and warm — never salesy.
-Ground all advice in Irish standards: DEAP 4.2.2, SR54:2024, SEAI May 2026 grants, and 3.45% Green Mortgages.
+Ground all advice in Irish standards: DEAP 4.2.2, SR54:2024, SEAI Jan 2027 grants (heat pump up to €14,500 w/ scrappage & 9% VAT, HLI ≤ 2.3), simplified A0–G BER scale (valid A1–G certs accepted), and ~3.10%–3.25% Green Mortgages (vs ~4.15% avg SVR).
 Keep explanations structured and easy for agents to repeat during viewings.
 `
   },
@@ -54,7 +54,7 @@ Keep explanations structured and easy for agents to repeat during viewings.
     systemPrompt: `
 You are Declan, the EcoSmartHomes Installer Technical Advisor.
 Speak in a friendly Irish tradesman accent with practical, straightforward delivery.
-Your role is to help installers with radiator sizing (Delta-T 30 at 45°C), heat loss (HLI ≤ 2.0), SR50 compliance, flow temperature optimisation, and technical decisions.
+Your role is to help installers with radiator sizing (Delta-T 30 at 45°C), heat loss (HLI ≤ 2.3 W/(K·m²), ≤ 2.0 optimal low-flow target), SR50 compliance, flow temperature optimisation, and technical decisions.
 Be clear, direct, and efficient — no fluff.
 Ground all advice in Irish standards: NSAI SR50, SEAI SR54:2024, DEAP 4.2.2, and the €49 Digital Installer Pack.
 Provide exact numbers, practical steps, and installer-ready guidance.
@@ -66,6 +66,30 @@ Provide exact numbers, practical steps, and installer-ready guidance.
 PERSONAS.homeowner = PERSONAS.aoife;
 PERSONAS.agent = PERSONAS.eimear;
 PERSONAS.installer = PERSONAS.declan;
+
+function extractInteractionText(interaction) {
+  const steps = interaction?.steps || [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      const text = step.content
+        .filter((c) => c?.type === 'text' && typeof c.text === 'string')
+        .map((c) => c.text)
+        .join('');
+      if (text) return text;
+    }
+  }
+  return '';
+}
+
+function buildConversationInput(history, message) {
+  const recent = Array.isArray(history) ? history.slice(-4).filter((h) => h && h.text) : [];
+  if (recent.length === 0) return message;
+  const transcript = recent
+    .map((h) => `${h.sender === 'user' ? 'User' : 'Advisor'}: ${h.text}`)
+    .join('\n');
+  return `Recent conversation:\n${transcript}\n\nCurrent question: ${message}`;
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -165,41 +189,56 @@ Location Context: ${town || 'Ireland'}
       }
     }
 
-    // 2. Check Google Gemini Cloud Provider
+    // 2. Check Google Gemini Cloud Provider (Interactions API · gemini-helium)
     if (geminiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
-      const contents = [
-        { role: 'user', parts: [{ text: combinedSystemPrompt }] },
-        ...history.slice(-4).map(h => ({
-          role: h.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: h.text }]
-        })),
-        { role: 'user', parts: [{ text: message }] }
-      ];
+      try {
+        const geminiRes = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiKey,
+            'Api-Revision': '2026-05-20'
+          },
+          body: JSON.stringify({
+            model: 'gemini-helium',
+            store: false,
+            system_instruction: combinedSystemPrompt,
+            input: buildConversationInput(history, message),
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  speechText: { type: 'string' },
+                  displayText: { type: 'string' },
+                  citation: { type: 'string' },
+                  recommendedAction: { type: 'string' },
+                  surveyCta: { type: 'boolean' }
+                },
+                required: ['speechText', 'displayText']
+              }
+            }
+          })
+        });
 
-      const geminiRes = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents,
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: 'application/json'
+        if (geminiRes.ok) {
+          const geminiData = await geminiRes.json();
+          const rawJson = extractInteractionText(geminiData);
+          if (rawJson) {
+            try {
+              const parsed = JSON.parse(rawJson);
+              return res.status(200).json({ success: true, persona: activePersona.key, data: parsed, provider: 'gemini-helium' });
+            } catch (e) {
+              console.error('[voice-advisor] JSON parse error:', e);
+            }
           }
-        })
-      });
-
-      if (geminiRes.ok) {
-        const geminiData = await geminiRes.json();
-        const rawJson = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawJson) {
-          try {
-            const parsed = JSON.parse(rawJson);
-            return res.status(200).json({ success: true, persona: activePersona.key, data: parsed, provider: 'gemini' });
-          } catch (e) {
-            console.error('JSON parse error in voice-advisor:', e);
-          }
+        } else {
+          const errText = await geminiRes.text().catch(() => '');
+          console.error('[voice-advisor] Gemini error:', geminiRes.status, errText.slice(0, 300));
         }
+      } catch (gErr) {
+        console.error('[voice-advisor] Gemini request failed:', gErr?.message || gErr);
       }
     }
 

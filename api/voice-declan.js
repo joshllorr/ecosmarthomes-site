@@ -20,8 +20,8 @@ const DECLAN_SCRIPTS = [
   },
   {
     query: "hli rule",
-    speechText: "SEAI rules require the Heat Loss Indicator to be at two point zero Watts per Kelvin per square metre or lower. If the home has solid walls or single glazing, you'll need fabric upgrades first to pass.",
-    displayText: "### 🛡️ SEAI Heat Loss Indicator (HLI) Rule\n\n• **Threshold**: $\\text{HLI} \\le 2.0\\text{ W/K/m}^2$ (or $\\le 2.3$ with committed fabric roadmap).\n• **Seasonal COP**: Guarantees $\\text{SPF} \\ge 3.0$.\n• **Sign-Off**: Requires independent technical advisor assessment.",
+    speechText: "SEAI's Better Energy Homes threshold is a Heat Loss Indicator of two point three Watts per Kelvin per square metre or lower, with two point zero as the optimal low-flow target. If the home has solid walls or single glazing, you'll need fabric upgrades first to pass.",
+    displayText: "### 🛡️ SEAI Heat Loss Indicator (HLI) Rule\n\n• **Official Threshold**: $\\text{HLI} \\le 2.3\\text{ W/K/m}^2$ ($\\le 2.0$ optimal low-flow target).\n• **Seasonal COP**: Guarantees $\\text{SPF} \\ge 3.0$.\n• **Sign-Off**: Requires independent technical advisor assessment where BER isn't already ≤ 2.3.",
     citation: "SEAI Domestic Technical Guidance SR50-2",
     recommendedAction: "Upload Room Data (€49)"
   },
@@ -55,6 +55,30 @@ function findDeclanScriptMatch(query) {
     if (cleanQ.includes(s.query)) return s;
   }
   return null;
+}
+
+function extractInteractionText(interaction) {
+  const steps = interaction?.steps || [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      const text = step.content
+        .filter((c) => c?.type === 'text' && typeof c.text === 'string')
+        .map((c) => c.text)
+        .join('');
+      if (text) return text;
+    }
+  }
+  return '';
+}
+
+function buildConversationInput(history, message) {
+  const recent = Array.isArray(history) ? history.slice(-4).filter((h) => h && h.text) : [];
+  if (recent.length === 0) return message;
+  const transcript = recent
+    .map((h) => `${h.sender === 'user' ? 'User' : 'Advisor'}: ${h.text}`)
+    .join('\n');
+  return `Recent conversation:\n${transcript}\n\nCurrent question: ${message}`;
 }
 
 export default async function handler(req, res) {
@@ -108,7 +132,7 @@ Behaviour Matrix:
 
 Technical Grounding:
 - NSAI SR50 (Heat pump wet central heating design, Delta-T 30°C output factors)
-- SEAI SR54:2024 (Domestic retrofit guidance, chimney sealing, HLI <= 2.0)
+- SEAI SR54:2024 (Domestic retrofit guidance, chimney sealing, official Better Energy Homes HLI <= 2.3 W/(K·m²), <= 2.0 optimal low-flow target)
 - DEAP 4.2.2 (Seasonal COP calculations)
 - Digital Installer Pack (€49 output pack in 24-48h)
 - Contractor Tender Pack (€199 RFP & quote red-liner)
@@ -127,39 +151,54 @@ Location Context: ${town || 'Ireland'}
 `;
 
     if (apiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-      const contents = [
-        { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
-        ...history.slice(-4).map(h => ({
-          role: h.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: h.text }]
-        })),
-        { role: 'user', parts: [{ text: message }] }
-      ];
+      try {
+        const geminiRes = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+            'Api-Revision': '2026-05-20'
+          },
+          body: JSON.stringify({
+            model: 'gemini-helium',
+            store: false,
+            system_instruction: SYSTEM_PROMPT,
+            input: buildConversationInput(history, message),
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  speechText: { type: 'string' },
+                  displayText: { type: 'string' },
+                  citation: { type: 'string' },
+                  recommendedAction: { type: 'string' },
+                  surveyCta: { type: 'boolean' }
+                },
+                required: ['speechText', 'displayText']
+              }
+            }
+          })
+        });
 
-      const geminiRes = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents,
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: "application/json"
+        if (geminiRes.ok) {
+          const geminiData = await geminiRes.json();
+          const rawJson = extractInteractionText(geminiData);
+          if (rawJson) {
+            try {
+              const parsed = JSON.parse(rawJson);
+              return res.status(200).json({ success: true, data: parsed, provider: 'gemini-helium' });
+            } catch (e) {
+              console.error('[voice-declan] JSON parse error:', e);
+            }
           }
-        })
-      });
-
-      if (geminiRes.ok) {
-        const geminiData = await geminiRes.json();
-        const rawJson = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawJson) {
-          try {
-            const parsed = JSON.parse(rawJson);
-            return res.status(200).json({ success: true, data: parsed });
-          } catch (e) {
-            console.error('JSON parse error from Declan:', e);
-          }
+        } else {
+          const errText = await geminiRes.text().catch(() => '');
+          console.error('[voice-declan] Gemini error:', geminiRes.status, errText.slice(0, 300));
         }
+      } catch (gErr) {
+        console.error('[voice-declan] Gemini request failed:', gErr?.message || gErr);
       }
     }
 

@@ -24,6 +24,21 @@ function normalizePhoneForWhatsApp(rawPhone) {
   return digits;
 }
 
+function extractInteractionText(interaction) {
+  const steps = interaction?.steps || [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step?.type === 'model_output' && Array.isArray(step.content)) {
+      const text = step.content
+        .filter((c) => c?.type === 'text' && typeof c.text === 'string')
+        .map((c) => c.text)
+        .join('');
+      if (text) return text;
+    }
+  }
+  return '';
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -154,44 +169,54 @@ export default async function handler(req, res) {
       try {
         const systemPrompt = `You are the Senior Energy Advisory Assistant for EcoSmartHomes Ireland (Phone: 089 981 2266, Hours: Mon-Fri 09:00 - 17:00).
 EcoSmartHomes is 100% independent (we do NOT install equipment, sell hardware, or take contractor commissions).
-SEAI Grant Rules (Verified): Heat Pump up to €12,500; External Wall Wrap up to €8,000; Solar PV up to €1,800; Attic up to €2,500.
-BER Scale: Official 8-band scale (A0 to G) where 'B' unlocks 3.45% Green Mortgages and 'A/A0' achieves NZEB standard.
+SEAI Grant Rules (Verified Jan 2027): Heat Pump up to €14,500 houses (€12,500 + €2,000 boiler scrappage, 9% VAT S&I, HLI ≤ 2.3); External Wall Wrap €3,000–€8,000; Solar PV €1,800 + €600 battery (pre-2025, 0% VAT bundled); Attic €1,100–€2,000 std (up to €2,500 enhanced).
+BER Scale: Official 8-band scale (A0 to G, eff. 24 May 2026; legacy A1–G certs valid) where 'B' unlocks ~3.10%–3.25% Green Mortgages (vs ~4.15% market avg SVR) and 'A/A0' achieves NZEB/ZEB standard.
 
-Generate a warm, concise, professional Irish email draft responding to this expression of interest.
-Lead Info:
+Generate a warm, concise, professional Irish email draft responding to this expression of interest.`;
+
+        const leadInput = `Lead Info:
 - Name: ${leadName}
 - Location: ${town || county || 'Ireland'}
 - Dwelling: ${dwellingType || 'Residential Home'}
 - Current BER: ${currentBer || 'D'}
 - Target Upgrades: ${targetUpgrades || topic || 'Heat Pump / Solar / Insulation'}
 - Message: "${message || 'Inquiry regarding SEAI grants and independent survey'}"
+- Inquiry Type: ${inquiryType}`;
 
-Output ONLY a JSON object:
-{
-  "confidence_score": 0.95,
-  "inquiry_type": "${inquiryType}",
-  "email_subject": "subject line here",
-  "email_body_html": "clean html body here",
-  "requires_human_review": false,
-  "escalation_reason": null
-}`;
-
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
-        const geminiRes = await fetch(url, {
+        const geminiRes = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiApiKey,
+            'Api-Revision': '2026-05-20'
+          },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: systemPrompt }] }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json'
+            model: 'gemini-helium',
+            store: false,
+            system_instruction: systemPrompt,
+            input: leadInput,
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  confidence_score: { type: 'number' },
+                  inquiry_type: { type: 'string' },
+                  email_subject: { type: 'string' },
+                  email_body_html: { type: 'string' },
+                  requires_human_review: { type: 'boolean' },
+                  escalation_reason: { type: 'string', nullable: true }
+                },
+                required: ['email_subject', 'email_body_html']
+              }
             }
           })
         });
 
         if (geminiRes.ok) {
           const geminiData = await geminiRes.json();
-          const rawTextPart = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
+          const rawTextPart = extractInteractionText(geminiData);
           if (rawTextPart) {
             const aiResult = JSON.parse(rawTextPart);
             if (aiResult.email_subject && aiResult.email_body_html) {
@@ -201,9 +226,12 @@ Output ONLY a JSON object:
               if (aiResult.requires_human_review !== undefined) requiresHumanReview = aiResult.requires_human_review;
             }
           }
+        } else {
+          const errText = await geminiRes.text().catch(() => '');
+          console.error('[contact] Gemini error:', geminiRes.status, errText.slice(0, 300));
         }
       } catch (aiErr) {
-        console.warn('Gemini Live Drafting fallback to local template:', aiErr.message);
+        console.warn('[contact] Gemini drafting fallback to local template:', aiErr.message);
       }
     }
 
