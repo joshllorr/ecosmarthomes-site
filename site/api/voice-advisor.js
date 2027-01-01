@@ -88,7 +88,7 @@ export default async function handler(req, res) {
     const openaiKey = process.env.OPENAI_API_KEY || process.env.LLM_API_KEY;
     const openaiBaseUrl = (process.env.OPENAI_BASE_URL || process.env.LLM_BASE_URL || 'http://127.0.0.1:31415/v1').replace(/\/$/, '');
     const openaiModel = process.env.OPENAI_MODEL || process.env.LLM_MODEL || 'auto';
-    const geminiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.GeminiBerAdvisor;
 
     const combinedSystemPrompt = `
 ${activePersona.systemPrompt}

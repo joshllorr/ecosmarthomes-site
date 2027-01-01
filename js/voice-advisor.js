@@ -22,6 +22,40 @@
   let customSystemPrompt = null;
   let customVoiceSettings = null;
 
+  // Gemini Live Interactions WebRTC state
+  const GEMINI_LIVE_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+  let liveSession = {
+    active: false,
+    connecting: false,
+    muted: false,
+    interactionId: null,
+    authToken: null,
+    mediaStream: null,
+    pc: null,
+    dc: null,
+    reconnecting: false,
+    transcripts: new Map()
+  };
+  let liveLeadState = {};
+  let liveLeadLastPostedSignature = '';
+  let liveLeadSyncStatus = 'pending'; // 'pending' | 'syncing' | 'synced' | 'error'
+  let liveAudioUnavailable = false;
+
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatInlineMarkdownSafe(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
   const EIRCODE_REGIONS = {
     'V94': { county: 'Co. Limerick', zone: 'Midwest Zone', solar: 950, avgBer: 'D2', avgGrant: '€26,500' },
     'V95': { county: 'Co. Clare', zone: 'Midwest Zone', solar: 940, avgBer: 'D1', avgGrant: '€24,000' },
@@ -168,10 +202,15 @@
   }
 
   window.setVoicePersona = function(personaKey, showToast = false) {
+    stopLiveCall(true);
     const resolvedKey = resolvePersonaKey(personaKey);
     currentPersona = resolvedKey;
     const cfg = PERSONA_CONFIGS[resolvedKey];
     conversationHistory = [];
+    liveLeadState = {};
+    liveLeadLastPostedSignature = '';
+    liveLeadSyncStatus = 'pending';
+    renderLiveLeadCard();
 
     applyPersonaTheme(cfg);
 
@@ -185,19 +224,21 @@
 
     const chatBody = document.getElementById('voice-chat-body');
     if (chatBody) {
-      chatBody.innerHTML = `<div class="voice-msg advisor">${cfg.welcome}</div>`;
+      chatBody.innerHTML = `<div class="voice-msg advisor">${escapeHtml(cfg.welcome)}</div>`;
     }
 
     const chipContainer = document.querySelector('.quick-prompts-row');
     if (chipContainer) {
       chipContainer.innerHTML = cfg.chips.map(c => `
-        <span class="quick-prompt-chip" data-query="${c.query}">${c.label}</span>
+        <span class="quick-prompt-chip" data-query="${escapeHtml(c.query)}">${escapeHtml(c.label)}</span>
       `).join('');
       attachChipListeners();
     }
 
     const pdfBar = document.getElementById('voice-action-toolbar');
     if (pdfBar) pdfBar.style.display = 'none';
+
+    updateLiveCallUI();
 
     if (showToast && typeof window.showEshToast === 'function') {
       window.showEshToast(cfg.toastMsg, cfg.avatar);
@@ -264,6 +305,22 @@
           </div>
         </div>
 
+        <!-- Gemini Live HD WebRTC Call Bar -->
+        <div class="voice-live-bar" id="voice-live-bar">
+          <div class="voice-live-controls">
+            <button type="button" id="voice-live-call-btn" class="voice-live-call-btn" onclick="window.toggleLiveVoiceCall()">
+              📞 Talk Live with ${escapeHtml(initialCfg.advisorName)}
+            </button>
+            <button type="button" id="voice-live-mute-btn" class="voice-live-mute-btn" onclick="window.toggleLiveMute()">
+              🎙️ Mute
+            </button>
+          </div>
+          <span id="voice-live-badge" class="voice-live-badge">TEXT + VOICE</span>
+        </div>
+
+        <!-- Live Captured Lead / Booking Summary Card -->
+        <div id="voice-live-lead-card" class="voice-live-lead-card" aria-live="polite"></div>
+
         <!-- Instant Eircode Voice Auto-Audit Bar -->
         <div class="eircode-voice-bar" style="background: #001711; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 8px 16px; display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 0.9rem;">📍</span>
@@ -313,6 +370,7 @@
           </div>
         </div>
       </div>
+      <audio id="voice-live-audio" autoplay playsinline style="display:none;"></audio>
     `;
 
     document.body.appendChild(container);
@@ -460,16 +518,586 @@
     window.speechSynthesis.speak(utterance);
   }
 
+  function collectPropertyContext() {
+    if (typeof window.getCurrentDossierData !== 'function') return null;
+    const d = window.getCurrentDossierData();
+    if (!d) return null;
+    return {
+      eircode: d.eircode,
+      address: d.address,
+      county: d.county,
+      yearBuilt: d.yearBuilt,
+      floorArea: d.floorArea,
+      currentBer: d.currentBer,
+      targetBer: d.targetBer,
+      heatLoss: d.heatLoss,
+      hpSize: d.hpSize,
+      grantCap: d.grantCap
+    };
+  }
+
+  function appendChatBubble(role, text, extraHtml = '') {
+    const chatBody = document.getElementById('voice-chat-body');
+    if (!chatBody) return null;
+    const bubble = document.createElement('div');
+    bubble.className = `voice-msg ${role === 'user' ? 'user' : 'advisor'}`;
+    if (extraHtml) {
+      bubble.innerHTML = extraHtml;
+    } else {
+      bubble.textContent = text;
+    }
+    chatBody.appendChild(bubble);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return bubble;
+  }
+
+  function updateLiveCallUI() {
+    const cfg = PERSONA_CONFIGS[currentPersona];
+    const callBtn = document.getElementById('voice-live-call-btn');
+    const muteBtn = document.getElementById('voice-live-mute-btn');
+    const badge = document.getElementById('voice-live-badge');
+
+    if (callBtn) {
+      callBtn.classList.remove('connecting', 'live');
+      if (liveSession.connecting) {
+        callBtn.classList.add('connecting');
+        callBtn.disabled = true;
+        callBtn.innerText = '⏳ Connecting...';
+      } else if (liveSession.active) {
+        callBtn.classList.add('live');
+        callBtn.disabled = false;
+        callBtn.innerText = '🔴 End Live Call';
+      } else {
+        callBtn.disabled = false;
+        callBtn.innerText = `📞 Talk Live with ${cfg.advisorName}`;
+      }
+    }
+
+    if (muteBtn) {
+      muteBtn.classList.toggle('visible', liveSession.active);
+      muteBtn.classList.toggle('muted', liveSession.muted);
+      muteBtn.innerText = liveSession.muted ? '🔇 Muted' : '🎙️ Mute';
+    }
+
+    if (badge) {
+      badge.classList.remove('connecting', 'live');
+      if (liveSession.connecting) {
+        badge.classList.add('connecting');
+        badge.innerText = 'CONNECTING';
+      } else if (liveSession.active) {
+        badge.classList.add('live');
+        badge.innerText = '● HD LIVE AUDIO';
+      } else {
+        badge.innerText = 'TEXT + VOICE';
+      }
+    }
+  }
+
+  function buildWhatsAppLeadUrl() {
+    const cfg = PERSONA_CONFIGS[currentPersona];
+    const lines = [`Hi Joe, live voice enquiry captured by ${cfg.advisorName}:`];
+    const s = liveLeadState;
+    if (s.name) lines.push(`Name: ${s.name}`);
+    if (s.phoneNumber) lines.push(`Phone: ${s.phoneNumber}`);
+    if (s.email) lines.push(`Email: ${s.email}`);
+    if (s.eircode || s.address) lines.push(`Property: ${[s.address, s.eircode].filter(Boolean).join(' ')}`);
+    if (s.dwellingType) lines.push(`Dwelling: ${s.dwellingType}`);
+    if (s.yearBuilt) lines.push(`Year Built: ${s.yearBuilt}`);
+    if (s.currentBer) lines.push(`BER: ${s.currentBer}`);
+    if (s.preferredDate) lines.push(`Preferred Date: ${s.preferredDate}`);
+    if (s.grantInterest) lines.push(`Grants: ${s.grantInterest}`);
+    if (s.reason) lines.push(`Handoff Reason: ${s.reason}`);
+    if (s.notes || s.summary) lines.push(`Notes: ${s.notes || s.summary}`);
+    return `https://wa.me/353899812266?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
+  function renderLiveLeadCard() {
+    const card = document.getElementById('voice-live-lead-card');
+    if (!card) return;
+    const keys = Object.keys(liveLeadState).filter(k => liveLeadState[k] !== undefined && liveLeadState[k] !== null && liveLeadState[k] !== '');
+    if (keys.length === 0) {
+      card.classList.remove('visible');
+      card.innerHTML = '';
+      return;
+    }
+
+    const s = liveLeadState;
+    const fields = [
+      ['Name', s.name],
+      ['Phone', s.phoneNumber],
+      ['Email', s.email],
+      ['Eircode / Address', [s.address, s.eircode].filter(Boolean).join(' · ')],
+      ['Dwelling / Year', [s.dwellingType, s.yearBuilt].filter(Boolean).join(' · ')],
+      ['Current BER', s.currentBer],
+      ['Preferred Date', s.preferredDate],
+      ['Grants', s.grantInterest],
+      ['Report Interest', s.advisoryReportInterest === true ? 'Yes (€149 Survey / Roadmap)' : ''],
+      ['Escalation', s.reason]
+    ].filter(([, v]) => Boolean(v));
+
+    let statusLabel = 'Capturing details...';
+    let statusClass = '';
+    if (liveLeadSyncStatus === 'syncing') {
+      statusLabel = 'Sending to Joe...';
+    } else if (liveLeadSyncStatus === 'synced') {
+      statusLabel = '✅ Synced to Joe';
+      statusClass = 'synced';
+    } else if (liveLeadSyncStatus === 'error') {
+      statusLabel = 'Send via WhatsApp below';
+    }
+
+    const waHref = buildWhatsAppLeadUrl();
+    card.innerHTML = `
+      <div class="voice-live-lead-header">
+        <span class="voice-live-lead-title">📋 Captured Enquiry Details</span>
+        <span class="voice-live-lead-status ${statusClass}">${escapeHtml(statusLabel)}</span>
+      </div>
+      <div class="voice-live-lead-grid">
+        ${fields.map(([label, val]) => `<div class="voice-live-lead-item"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(val)}</div>`).join('')}
+      </div>
+      <div class="voice-live-lead-actions">
+        <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener" class="voice-live-wa-btn">💬 Send to Joe on WhatsApp</a>
+      </div>
+    `;
+    card.classList.add('visible');
+  }
+
+  async function syncLeadToBackend() {
+    const s = liveLeadState;
+    if (!s.phoneNumber && !s.email) return false;
+    const signature = JSON.stringify(s);
+    if (signature === liveLeadLastPostedSignature) return liveLeadSyncStatus === 'synced';
+
+    const cfg = PERSONA_CONFIGS[currentPersona];
+    liveLeadSyncStatus = 'syncing';
+    renderLiveLeadCard();
+
+    const detailLines = [
+      s.eircode ? `Eircode: ${s.eircode}` : null,
+      s.address ? `Address: ${s.address}` : null,
+      s.dwellingType ? `Dwelling: ${s.dwellingType}` : null,
+      s.yearBuilt ? `Year Built: ${s.yearBuilt}` : null,
+      s.preferredDate ? `Preferred Date: ${s.preferredDate}` : null,
+      s.grantInterest ? `Grant Interest: ${s.grantInterest}` : null,
+      s.advisoryReportInterest ? 'Interested in €149 Survey / Advisory Report' : null,
+      s.reason ? `Handoff Reason: ${s.reason}` : null,
+      s.notes || s.summary ? `Notes: ${s.notes || s.summary}` : null
+    ].filter(Boolean);
+
+    try {
+      const resp = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: s.name || 'Live Voice Caller',
+          phone: s.phoneNumber || '',
+          email: s.email || '',
+          county: s.eircode || s.address || '',
+          dwellingType: s.dwellingType || '',
+          currentBer: s.currentBer || '',
+          targetUpgrades: s.grantInterest || '',
+          topic: s.reason ? `Voice Escalation: ${s.reason}` : `Live Voice Enquiry (${cfg.advisorName})`,
+          message: detailLines.join(' | ') || 'Lead captured during live voice call.',
+          source: `Gemini Live Voice Advisor (${cfg.advisorName})`
+        })
+      });
+      if (resp.ok) {
+        liveLeadLastPostedSignature = signature;
+        liveLeadSyncStatus = 'synced';
+        renderLiveLeadCard();
+        return true;
+      }
+      liveLeadSyncStatus = 'error';
+      renderLiveLeadCard();
+      return false;
+    } catch {
+      liveLeadSyncStatus = 'error';
+      renderLiveLeadCard();
+      return false;
+    }
+  }
+
+  function sendLiveEvent(payload) {
+    if (liveSession.dc && liveSession.dc.readyState === 'open') {
+      liveSession.dc.send(JSON.stringify(payload));
+      return true;
+    }
+    return false;
+  }
+
+  function handleLiveFunctionCall(ev) {
+    const args = (ev && typeof ev.arguments === 'object' && ev.arguments !== null) ? ev.arguments : {};
+    const toolName = ev.name || '';
+    const allowedKeys = [
+      'name', 'phoneNumber', 'email', 'eircode', 'address',
+      'dwellingType', 'yearBuilt', 'currentBer', 'preferredDate',
+      'grantInterest', 'advisoryReportInterest', 'reason', 'notes', 'summary'
+    ];
+
+    for (const k of allowedKeys) {
+      if (args[k] !== undefined && args[k] !== null && args[k] !== '') {
+        liveLeadState[k] = args[k];
+      }
+    }
+
+    renderLiveLeadCard();
+    const hasContact = Boolean(liveLeadState.phoneNumber || liveLeadState.email);
+    if (hasContact) {
+      // Dispatch asynchronously so the tool result returns immediately (<1s)
+      syncLeadToBackend();
+    }
+
+    let summary = 'Details noted on screen.';
+    if (toolName === 'hand_off_to_joe') {
+      summary = hasContact
+        ? 'Escalated to Joe and forwarding contact details now.'
+        : 'Escalation card shown. Ask the caller for their phone number or email so Joe can follow up.';
+    } else if (hasContact) {
+      summary = 'Contact and booking details captured and being sent to Joe.';
+    }
+
+    sendLiveEvent({
+      event_type: 'function_result',
+      call_id: ev.call_id,
+      name: toolName,
+      is_error: false,
+      result: {
+        ok: true,
+        captured: true,
+        hasContact,
+        summary
+      }
+    });
+  }
+
+  function handleLiveEvent(raw) {
+    let ev = null;
+    try {
+      ev = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!ev || !ev.event_type) return;
+    const cfg = PERSONA_CONFIGS[currentPersona];
+
+    if (ev.event_type === 'output.transcript.start') {
+      liveSession.transcripts.set(ev.transcript_id, {
+        source: ev.source === 'user' ? 'user' : 'model',
+        parts: []
+      });
+    } else if (ev.event_type === 'output.transcript.delta') {
+      const entry = liveSession.transcripts.get(ev.transcript_id);
+      if (ev.transcription_type === 'interim') {
+        if (ev.text) {
+          const prefix = (ev.source === 'user') ? 'You: ' : `${cfg.advisorName}: `;
+          updateAcousticUI(true, `${prefix}${ev.text}`);
+        }
+      } else if (entry && ev.text) {
+        entry.parts.push(ev.text);
+      }
+    } else if (ev.event_type === 'output.transcript.stop') {
+      const entry = liveSession.transcripts.get(ev.transcript_id);
+      if (entry) {
+        const finalText = entry.parts.join('').trim();
+        if (finalText) {
+          const role = entry.source === 'user' ? 'user' : 'advisor';
+          appendChatBubble(role, finalText);
+          conversationHistory.push({
+            sender: role === 'user' ? 'user' : 'advisor',
+            text: finalText,
+            citation: role === 'advisor' ? 'Gemini Live · Irish SEAI/SR50/DEAP Grounded' : undefined
+          });
+          const pdfBar = document.getElementById('voice-action-toolbar');
+          if (pdfBar) pdfBar.style.display = 'flex';
+        }
+        liveSession.transcripts.delete(ev.transcript_id);
+      }
+    } else if (ev.event_type === 'interaction.status_update') {
+      if (ev.status === 'in_progress' || ev.status === 'requires_action') {
+        updateHologramSpeakingState(true);
+        updateAcousticUI(true, `${cfg.advisorName} speaking...`);
+      } else if (ev.status === 'idle') {
+        updateHologramSpeakingState(false);
+        if (liveSession.active) {
+          updateAcousticUI(true, liveSession.muted ? 'Muted (tap Mute to speak)' : 'Live — Listening...');
+        }
+      }
+    } else if (ev.event_type === 'output.interrupted') {
+      updateHologramSpeakingState(false);
+      if (liveSession.active) {
+        updateAcousticUI(true, 'Listening...');
+      }
+    } else if (ev.event_type === 'function_call') {
+      handleLiveFunctionCall(ev);
+    } else if (ev.event_type === 'interaction.requires_reconnection') {
+      if (liveSession.active && !liveSession.reconnecting && liveSession.mediaStream) {
+        liveSession.reconnecting = true;
+        updateAcousticUI(true, 'Reconnecting live audio...');
+        try {
+          if (liveSession.pc) liveSession.pc.close();
+        } catch {}
+        connectWebRtcLeg(liveSession.interactionId, liveSession.authToken, liveSession.mediaStream)
+          .catch(() => {
+            appendChatBubble('advisor', 'Live audio connection dropped. You can tap Talk Live again or continue typing below.');
+            stopLiveCall(false);
+          })
+          .finally(() => {
+            liveSession.reconnecting = false;
+          });
+      }
+    } else if (ev.event_type === 'interaction.completed' || ev.event_type === 'interaction.cancelled') {
+      stopLiveCall(false);
+    } else if (ev.event_type === 'error') {
+      console.error('[Gemini Live] Server event error:', ev.error);
+      if (!liveSession.reconnecting) {
+        appendChatBubble('advisor', 'Live audio encountered a connection issue. Please try again or continue by text.');
+        stopLiveCall(false);
+      }
+    }
+  }
+
+  function waitForIceGathering(pc, timeoutMs = 2000) {
+    if (pc.iceGatheringState === 'complete') return Promise.resolve();
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        pc.removeEventListener('icegatheringstatechange', onState);
+        resolve();
+      }, timeoutMs);
+      function onState() {
+        if (pc.iceGatheringState === 'complete') {
+          clearTimeout(timer);
+          pc.removeEventListener('icegatheringstatechange', onState);
+          resolve();
+        }
+      }
+      pc.addEventListener('icegatheringstatechange', onState);
+    });
+  }
+
+  async function connectWebRtcLeg(interactionId, authToken, mediaStream) {
+    const pc = new RTCPeerConnection();
+    liveSession.pc = pc;
+
+    mediaStream.getAudioTracks().forEach((track) => {
+      track.enabled = !liveSession.muted;
+      pc.addTrack(track, mediaStream);
+    });
+
+    const audioEl = document.getElementById('voice-live-audio');
+    pc.ontrack = (ev) => {
+      if (audioEl) {
+        audioEl.srcObject = (ev.streams && ev.streams[0]) ? ev.streams[0] : new MediaStream([ev.track]);
+        audioEl.play().catch(() => {});
+      }
+    };
+
+    const dc = pc.createDataChannel('events');
+    liveSession.dc = dc;
+    const cfg = PERSONA_CONFIGS[currentPersona];
+
+    dc.onopen = () => {
+      liveSession.active = true;
+      liveSession.connecting = false;
+      updateLiveCallUI();
+      updateAcousticUI(true, `Connected to ${cfg.advisorName} — say hello!`);
+    };
+
+    dc.onmessage = (msgEv) => {
+      if (typeof msgEv.data === 'string') {
+        handleLiveEvent(msgEv.data);
+      }
+    };
+
+    dc.onerror = () => {
+      if (!liveSession.reconnecting && liveSession.active) {
+        updateAcousticUI(true, 'Live connection interrupted...');
+      }
+    };
+
+    dc.onclose = () => {
+      if (!liveSession.reconnecting && liveSession.active) {
+        stopLiveCall(false);
+      }
+    };
+
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await waitForIceGathering(pc, 2000);
+
+    const sdpRes = await fetch(
+      `${GEMINI_LIVE_API_BASE}/interactions/${encodeURIComponent(interactionId)}:webrtc?auth_token=${encodeURIComponent(authToken)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ offer_sdp: pc.localDescription.sdp })
+      }
+    );
+
+    if (!sdpRes.ok) {
+      throw new Error(`WebRTC negotiation failed (${sdpRes.status})`);
+    }
+
+    const { answer_sdp } = await sdpRes.json();
+    if (!answer_sdp) {
+      throw new Error('Missing answer_sdp from Gemini Live');
+    }
+
+    await pc.setRemoteDescription({ type: 'answer', sdp: answer_sdp });
+  }
+
+  async function startLiveCall() {
+    if (liveSession.active || liveSession.connecting) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === 'undefined') {
+      appendChatBubble('advisor', 'Your browser does not support live WebRTC audio. You can still type or use standard voice below.');
+      return;
+    }
+
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (recognition && isListening) {
+      try { recognition.stop(); } catch {}
+    }
+
+    const cfg = PERSONA_CONFIGS[currentPersona];
+    liveSession.connecting = true;
+    liveSession.muted = false;
+    updateLiveCallUI();
+    updateAcousticUI(true, 'Requesting microphone...');
+
+    let mediaStream = null;
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+    } catch {
+      liveSession.connecting = false;
+      updateLiveCallUI();
+      updateAcousticUI(false);
+      appendChatBubble('advisor', 'Microphone access was blocked. Allow microphone permission to talk live, or type your question below.');
+      return;
+    }
+
+    liveSession.mediaStream = mediaStream;
+    updateAcousticUI(true, `Connecting live to ${cfg.advisorName}...`);
+
+    try {
+      const tokenRes = await fetch('/api/live-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          persona: cfg.key,
+          propertyContext: collectPropertyContext()
+        })
+      });
+
+      const tokenData = await tokenRes.json().catch(() => ({}));
+
+      if (tokenRes.status === 503 && tokenData.configured === false) {
+        liveAudioUnavailable = true;
+        stopLiveCall(false);
+        appendChatBubble('advisor', 'HD Live Voice is almost ready — add GEMINI_API_KEY in Vercel to activate real-time calls. Meanwhile, you can type or use standard voice below.');
+        return;
+      }
+
+      if (!tokenRes.ok || !tokenData.success || !tokenData.interactionId || !tokenData.authToken) {
+        throw new Error(tokenData.error || 'Could not start live session');
+      }
+
+      liveSession.interactionId = tokenData.interactionId;
+      liveSession.authToken = tokenData.authToken;
+
+      await connectWebRtcLeg(tokenData.interactionId, tokenData.authToken, mediaStream);
+    } catch (err) {
+      console.error('[Gemini Live] Start failed:', err);
+      stopLiveCall(false);
+      appendChatBubble('advisor', `Couldn't connect live HD audio right now (${err.message || 'network error'}). You can continue by text below or call Joe on 089 981 2266.`);
+    }
+  }
+
+  function stopLiveCall(sendComplete = true) {
+    const dc = liveSession.dc;
+    const pc = liveSession.pc;
+    const stream = liveSession.mediaStream;
+
+    liveSession.active = false;
+    liveSession.connecting = false;
+    liveSession.reconnecting = false;
+    liveSession.muted = false;
+    liveSession.dc = null;
+    liveSession.pc = null;
+    liveSession.mediaStream = null;
+    liveSession.interactionId = null;
+    liveSession.authToken = null;
+    liveSession.transcripts.clear();
+
+    if (sendComplete && dc && dc.readyState === 'open') {
+      try {
+        dc.send(JSON.stringify({ event_type: 'interaction.complete' }));
+      } catch {}
+    }
+
+    if (dc) {
+      try { dc.close(); } catch {}
+    }
+    if (pc) {
+      try { pc.close(); } catch {}
+    }
+    if (stream) {
+      stream.getTracks().forEach((track) => {
+        try { track.stop(); } catch {}
+      });
+    }
+
+    const audioEl = document.getElementById('voice-live-audio');
+    if (audioEl) {
+      audioEl.srcObject = null;
+    }
+
+    updateHologramSpeakingState(false);
+    updateAcousticUI(false);
+    updateLiveCallUI();
+  }
+
+  window.toggleLiveVoiceCall = function() {
+    if (liveSession.active || liveSession.connecting) {
+      stopLiveCall(true);
+    } else {
+      startLiveCall();
+    }
+  };
+
+  window.toggleLiveMute = function() {
+    if (!liveSession.active || !liveSession.mediaStream) return;
+    liveSession.muted = !liveSession.muted;
+    liveSession.mediaStream.getAudioTracks().forEach((track) => {
+      track.enabled = !liveSession.muted;
+    });
+    updateLiveCallUI();
+    updateAcousticUI(true, liveSession.muted ? 'Muted (tap Mute to speak)' : 'Live — Listening...');
+  };
+
   async function sendUserMessage(text) {
     const chatBody = document.getElementById('voice-chat-body');
     const inputField = document.getElementById('voice-text-input');
     if (inputField) inputField.value = '';
 
-    const userBubble = document.createElement('div');
-    userBubble.className = 'voice-msg user';
-    userBubble.innerText = text;
-    chatBody.appendChild(userBubble);
-    chatBody.scrollTop = chatBody.scrollHeight;
+    appendChatBubble('user', text);
+
+    // Route mid-session text / Eircode audits directly into the active Gemini Live call
+    if (liveSession.active && liveSession.dc && liveSession.dc.readyState === 'open') {
+      conversationHistory.push({ sender: 'user', text });
+      sendLiveEvent({
+        event_type: 'input',
+        content: [{ type: 'text', text }],
+        mode: 'immediate'
+      });
+      const pdfBar = document.getElementById('voice-action-toolbar');
+      if (pdfBar) pdfBar.style.display = 'flex';
+      return;
+    }
 
     const thinkingBubble = document.createElement('div');
     thinkingBubble.className = 'voice-msg advisor thinking';
@@ -478,26 +1106,7 @@
     chatBody.scrollTop = chatBody.scrollHeight;
 
     const cfg = PERSONA_CONFIGS[currentPersona];
-
-    // Auto-inject currently viewed property dossier context if available
-    let propertyContext = null;
-    if (typeof window.getCurrentDossierData === 'function') {
-      const d = window.getCurrentDossierData();
-      if (d) {
-        propertyContext = {
-          eircode: d.eircode,
-          address: d.address,
-          county: d.county,
-          yearBuilt: d.yearBuilt,
-          floorArea: d.floorArea,
-          currentBer: d.currentBer,
-          targetBer: d.targetBer,
-          heatLoss: d.heatLoss,
-          hpSize: d.hpSize,
-          grantCap: d.grantCap
-        };
-      }
-    }
+    const propertyContext = collectPropertyContext();
 
     try {
       const response = await fetch(cfg.apiEndpoint, {
@@ -517,22 +1126,17 @@
       if (response.ok && resData.data) {
         const { speechText, displayText, citation, recommendedAction } = resData.data;
 
-        const advisorBubble = document.createElement('div');
-        advisorBubble.className = 'voice-msg advisor';
-        
-        let formattedHtml = displayText ? displayText.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') : speechText;
-        
+        let formattedHtml = displayText ? formatInlineMarkdownSafe(displayText) : escapeHtml(speechText);
+
         if (citation) {
-          formattedHtml += `<div style="margin-top:8px;font-size:0.75rem;color:#34f5c5;font-family:'IBM Plex Mono',monospace;">📜 Standard: ${citation}</div>`;
+          formattedHtml += `<div style="margin-top:8px;font-size:0.75rem;color:#34f5c5;font-family:'IBM Plex Mono',monospace;">📜 Standard: ${escapeHtml(citation)}</div>`;
         }
 
         if (recommendedAction) {
-          formattedHtml += `<div style="margin-top:8px;"><a href="/checkout/" style="background:#f59e0b;color:#001711;font-weight:800;font-size:0.78rem;padding:4px 10px;border-radius:6px;text-decoration:none;display:inline-block;">👉 ${recommendedAction} →</a></div>`;
+          formattedHtml += `<div style="margin-top:8px;"><a href="/checkout/" style="background:#f59e0b;color:#001711;font-weight:800;font-size:0.78rem;padding:4px 10px;border-radius:6px;text-decoration:none;display:inline-block;">👉 ${escapeHtml(recommendedAction)} →</a></div>`;
         }
 
-        advisorBubble.innerHTML = formattedHtml;
-        chatBody.appendChild(advisorBubble);
-        chatBody.scrollTop = chatBody.scrollHeight;
+        appendChatBubble('advisor', '', formattedHtml);
 
         conversationHistory.push({ sender: 'user', text: text });
         conversationHistory.push({ sender: 'advisor', text: speechText || displayText, citation });
@@ -542,17 +1146,11 @@
 
         if (speechText) speakAdvisor(speechText);
       } else {
-        const errorBubble = document.createElement('div');
-        errorBubble.className = 'voice-msg advisor';
-        errorBubble.innerText = "Apologies, I couldn't reach the advisor network right now. Please feel free to call our team directly at 089 981 2266.";
-        chatBody.appendChild(errorBubble);
+        appendChatBubble('advisor', "Apologies, I couldn't reach the advisor network right now. Please feel free to call our team directly at 089 981 2266.");
       }
     } catch (err) {
       thinkingBubble.remove();
-      const errorBubble = document.createElement('div');
-      errorBubble.className = 'voice-msg advisor';
-      errorBubble.innerText = "Network connection interrupted. Please try again or call us at 089 981 2266.";
-      chatBody.appendChild(errorBubble);
+      appendChatBubble('advisor', "Network connection interrupted. Please try again or call us at 089 981 2266.");
     }
   }
 
@@ -576,12 +1174,12 @@
         qAndAHtml += `
           <div style="margin-bottom: 16px; padding: 14px 16px; background: #f8fafc; border-left: 4px solid #003f2d; border-radius: 6px;">
             <div style="font-weight: 800; font-size: 0.92rem; color: #00241b; margin-bottom: 6px;">
-              💬 Question: "${currentQ}"
+              💬 Question: "${escapeHtml(currentQ)}"
             </div>
             <div style="font-size: 0.86rem; color: #334155; line-height: 1.5; margin-bottom: 6px;">
-              ${item.text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}
+              ${formatInlineMarkdownSafe(item.text)}
             </div>
-            ${item.citation ? `<div style="font-size: 0.72rem; color: #059669; font-family: monospace; font-weight: 700;">📜 Technical Standard: ${item.citation}</div>` : ''}
+            ${item.citation ? `<div style="font-size: 0.72rem; color: #059669; font-family: monospace; font-weight: 700;">📜 Technical Standard: ${escapeHtml(item.citation)}</div>` : ''}
           </div>
         `;
       }
@@ -633,7 +1231,7 @@
   <h2 style="font-size: 1.15rem; color: #00241b; margin: 0 0 10px 0;">📋 Key Inquiries & Engineering Findings</h2>
   ${qAndAHtml}
 
-  <h2 style="font-size: 1.15rem; color: #00241b; margin: 18px 0 8px 0;">💶 2026 Irish Retrofit Grant & Financial Safeguards</h2>
+  <h2 style="font-size: 1.15rem; color: #00241b; margin: 18px 0 8px 0;">💶 2027 Irish Retrofit Grant & Financial Safeguards</h2>
   <div class="grants-grid">
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">SEAI Deep Retrofit Grant</strong>
@@ -652,7 +1250,7 @@
     </div>
     <div class="grant-card">
       <strong style="color: #065f46; font-size: 0.82rem; display: block;">3.10%–3.25% Green Fixed Mortgage</strong>
-      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">~€230/month Saved</span>
+      <span style="font-size: 1.1rem; font-weight: 900; color: #00241b;">~€154–€199/month Saved</span>
       <p style="font-size: 0.72rem; color: #475569; margin: 2px 0 0 0;">Unlocks green fixed rates on BER A1–B3 (or simplified A / B) ratings.</p>
     </div>
   </div>
@@ -741,6 +1339,14 @@
     };
 
     micBtn.onclick = () => {
+      if (liveSession.active) {
+        window.toggleLiveMute();
+        return;
+      }
+      if (!liveAudioUnavailable && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof RTCPeerConnection !== 'undefined') {
+        startLiveCall();
+        return;
+      }
       if (!recognition) {
         alert('Voice input is not supported in this browser. You can type your query in the box.');
         return;
@@ -773,6 +1379,7 @@
   };
 
   window.closeVoiceAdvisorModal = function() {
+    stopLiveCall(true);
     const modal = document.getElementById('voice-modal');
     if (modal) modal.classList.remove('open');
     const overlay = document.getElementById('voice-backdrop-overlay');

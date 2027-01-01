@@ -148,7 +148,7 @@ export default async function handler(req, res) {
     let emailSubject = '';
     let emailBodyHtml = '';
 
-    const geminiApiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+    const geminiApiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.GeminiBerAdvisor;
 
     if (geminiApiKey && !isUnsubscribe && !requiresHumanReview) {
       try {

@@ -931,3 +931,185 @@
   display: block;
   opacity: 1;
 }
+
+/* ===============================
+   Gemini Live HD WebRTC Call Bar
+   =============================== */
+.voice-live-bar {
+  background: linear-gradient(90deg, #001f17 0%, #002c20 100%);
+  border-bottom: 1px solid rgba(52, 245, 197, 0.22);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voice-live-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.voice-live-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--persona-accent, #34f5c5);
+  color: #001711;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.voice-live-call-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.voice-live-call-btn.connecting {
+  background: #f59e0b;
+  color: #001711;
+  cursor: wait;
+}
+
+.voice-live-call-btn.live {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.voice-live-mute-btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.voice-live-mute-btn.visible {
+  display: inline-flex;
+}
+
+.voice-live-mute-btn.muted {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+.voice-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.voice-live-badge.live {
+  color: #34f5c5;
+  background: rgba(52, 245, 197, 0.12);
+  border-color: rgba(52, 245, 197, 0.45);
+}
+
+.voice-live-badge.connecting {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+/* Live Captured Lead / Booking Summary Card */
+.voice-live-lead-card {
+  display: none;
+  background: #001a13;
+  border-bottom: 1px solid rgba(52, 245, 197, 0.35);
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  color: #e2e8f0;
+}
+
+.voice-live-lead-card.visible {
+  display: block;
+}
+
+.voice-live-lead-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.voice-live-lead-title {
+  font-weight: 800;
+  color: #34f5c5;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.voice-live-lead-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.voice-live-lead-status.synced {
+  color: #34d399;
+}
+
+.voice-live-lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  line-height: 1.35;
+}
+
+.voice-live-lead-item strong {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.voice-live-lead-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.voice-live-wa-btn {
+  background: #25d366;
+  color: #001711;
+  font-weight: 800;
+  font-size: 0.72rem;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

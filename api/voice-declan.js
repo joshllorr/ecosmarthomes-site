@@ -87,7 +87,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.GeminiBerAdvisor;
 
     const SYSTEM_PROMPT = `
 === DECLAN — INSTALLER TECHNICAL ADVISOR ===
