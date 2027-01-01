@@ -193,6 +193,7 @@ Generate a warm, concise, professional Irish email draft responding to this expr
           body: JSON.stringify({
             model: 'gemini-helium',
             store: false,
+            generation_config: { thinking_level: 'minimal' },
             system_instruction: systemPrompt,
             input: leadInput,
             response_format: {

@@ -162,6 +162,7 @@ Location Context: ${town || 'Ireland'}
           body: JSON.stringify({
             model: 'gemini-helium',
             store: false,
+            generation_config: { thinking_level: 'minimal' },
             system_instruction: SYSTEM_PROMPT,
             input: buildConversationInput(history, message),
             response_format: {
